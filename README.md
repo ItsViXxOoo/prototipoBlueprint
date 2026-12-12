@@ -1,1 +1,69 @@
-# prototipoBlueprint
+﻿# Blueprint · Gestión para almacenes de barrio
+
+Prototipo navegable de alta fidelidad para un almacén chileno. Seis roles, datos ficticios en CLP y operaciones conectadas mediante estado de React.
+
+## Iniciar
+
+Requiere Node.js 22.12+ (verificado con Node 24).
+
+```powershell
+npm.cmd install
+npm.cmd run dev
+```
+
+Abre la dirección que indique Vite (normalmente http://127.0.0.1:5173). Si el puerto está ocupado, Vite selecciona el siguiente. En macOS/Linux usa `npm` sin `.cmd`.
+
+```powershell
+npm.cmd run build
+npm.cmd test
+npm.cmd run preview
+```
+
+La compilación queda en `dist/`. Para alojamiento estático con BrowserRouter, configura el fallback de rutas hacia `index.html`. Este trabajo no publica ni contrata servicios.
+
+## Qué puedes explorar
+
+- **Landing:** nubes y perspectiva al desplazar; recorrido automático Resumen → Indicadores → Inventario → POS → Resumen. Controles de escenas y pausa. Movimiento reducido, pausa fuera de pantalla y con pestaña oculta. Vista decorativa independiente del estado operativo.
+- **Acceso:** seis tarjetas de rol, sin credenciales.
+- **Dueño:** resumen, ventas, catálogo, precios, sucursales, equipo, configuración y operaciones.
+- **Administrador:** coordinación de la sucursal asignada, pedidos, caja, clientes y aprobaciones.
+- **Supervisor:** caja, incidencias, descuentos, devoluciones y fiados autorizados.
+- **Cajero:** POS, apertura y cierre, sus ventas, consultas y solicitudes.
+- **Bodega:** stock, conteos, mermas, transferencias, recepción parcial y propuestas de reposición.
+- **Superadministrador:** almacenes, estados, planes simulados, soporte y bitácora global.
+
+## Recorrido sugerido de 10 minutos
+
+1. Entra como **Cajero**, abre caja con $20.000 y agrega una leche Colun de $1.290.
+2. Cobra en efectivo, recibe $2.000 y comprueba el vuelto de $710. Consulta el comprobante simulado y el stock (8 → 7).
+3. Prueba tarjeta con **Simular un pago rechazado**. El primer intento no crea venta; el reintento sí.
+4. En Ventas, solicita devolución de una venta creada en el turno. Cambia a **Supervisor**, revisa la solicitud y aprueba con motivo. Stock y cobro se revierten una sola vez.
+5. Como **Bodega**, recibe 12 unidades de la OC-201, indicando lote y vencimiento. El pedido queda parcial. Propón una merma o reposición.
+6. Cambia a **Administrador** y resuelve la propuesta en Autorizaciones. Una reposición aprobada crea un pedido; un ajuste aprobado modifica stock.
+7. Como **Dueño**, edita un precio, crea una sucursal y cambia de ubicación con el selector superior. La nueva sucursal comienza con catálogo y stock cero.
+8. Como **Superadministrador**, suspende un almacén de ejemplo con justificación y revisa la bitácora.
+
+Para probar un fiado o descuento como cajero: crea una solicitud del tipo correspondiente, cambia al supervisor para aprobarla y vuelve al cajero. La autorización se consume en una sola venta. El descuento de demostración es del 10%; el fiado respeta el saldo disponible del cliente.
+
+## Datos y límites deliberados
+
+Todo vive en memoria React. Cambiar de rol mediante la aplicación conserva las operaciones; **recargar la página reinicia la demo**. Cada pestaña tiene su propio estado. No existe autenticación real: las rutas de roles son un selector de experiencias, no una frontera de seguridad para producción.
+
+La demo usa una empresa operativa, dos sucursales iniciales y un catálogo acotado. Permite crear más sucursales. El calendario está situado en diciembre de 2026. Las series horarias e históricos ilustrativos se identifican como ejemplos; las tablas, caja, stock y saldos reflejan las operaciones locales. Los registros históricos iniciales no se pueden devolver porque no contienen detalle de ítems ni turno.
+
+No hay backend, base remota, pagos, SII, facturación, invitaciones enviadas ni contratación. Los planes, incidencias de conexión y cuentas globales son simulados. La imagen de cielo aportada por el componente Skyline usa un recurso público de 21st.dev; si falla, quedan el fondo CSS y las nubes SVG.
+
+## Código
+
+- `src/domain.ts`: roles, permisos, tipos, datos iniciales y validación de cobro.
+- `src/App.tsx`: estado compartido, rutas protegidas por rol y módulos.
+- `src/Landing.tsx`: landing y selector de roles.
+- `src/components/ui/skyline-freelance-hero.tsx`: base Skyline incorporada por OpenCode, conservada y ajustada.
+- `src/components/ui/product-tour.tsx`: recorrido visual independiente.
+- `src/components/ui/index.tsx`: botón de composición shadcn/ui y diálogo Radix con gestión de foco.
+- `src/styles.css`: sistema visual, estados y adaptación móvil.
+- `src/domain.test.ts`: pruebas de permisos, cantidades, pagos, crédito y aislamiento.
+
+React, TypeScript, Vite, Tailwind CSS 4, patrones shadcn/ui, Radix, Lucide, Framer Motion, React Router y Recharts. Gráficos y animación se compilan en archivos separados.
+
+Consulta [decisiones y permisos](docs/DECISIONES.md) y [validación](docs/VALIDACION.md).
