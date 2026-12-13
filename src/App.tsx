@@ -1,3 +1,4 @@
+import { StyledSelect } from "./components/ui/styled-select";
 import {
   useState,
   useEffect,
@@ -373,7 +374,7 @@ function Workspace({
               <span className="demo-pill">DEMO</span>
               <label className="branch-select">
                 <Store size={16} />
-                <select
+                <StyledSelect
                   aria-label="Sucursal activa"
                   value={branch}
                   disabled={role.id !== "owner" && role.id !== "superadmin"}
@@ -382,7 +383,7 @@ function Workspace({
                   {Object.keys(state.branches).map((name) => (
                     <option key={name}>{name}</option>
                   ))}
-                </select>
+                </StyledSelect>
               </label>
               <button
                 aria-label="Ver notificaciones"
@@ -556,14 +557,14 @@ function Dashboard() {
           "Esto es lo que pasa en " + state.business + " · " + branch + "."
         }
       >
-        <select
+        <StyledSelect
           aria-label="Período del resumen"
           value={period}
           onChange={(e) => setPeriod(e.target.value)}
         >
           <option>Hoy</option>
           <option>Esta semana</option>
-        </select>
+        </StyledSelect>
         <Button asChild>
           <Link to={"/app/" + role + "/pos"}>
             <Plus size={16} /> Nueva venta
@@ -874,7 +875,7 @@ function Inventory() {
               setPage(1);
             }}
           />
-          <select
+          <StyledSelect
             aria-label="Categoría de productos"
             value={category}
             onChange={(e) => {
@@ -886,15 +887,15 @@ function Inventory() {
             {[...new Set(ps.map((p) => p.category))].map((c) => (
               <option key={c}>{c}</option>
             ))}
-          </select>
-          <select
+          </StyledSelect>
+          <StyledSelect
             aria-label="Ordenar productos"
             value={sort}
             onChange={(e) => setSort(e.target.value)}
           >
             <option value="name">Nombre A–Z</option>
             <option value="stock">Menor stock</option>
-          </select>
+          </StyledSelect>
         </div>
         <div className="table-scroll">
           <table>
@@ -1108,12 +1109,12 @@ function Inventory() {
                 </Field>
                 <div className="form-grid">
                   <Field label="Categoría">
-                    <select name="category">
+                    <StyledSelect name="category">
                       <option>Despensa</option>
                       <option>Lácteos</option>
                       <option>Aseo</option>
                       <option>Bebidas</option>
-                    </select>
+                    </StyledSelect>
                   </Field>
                   <Field label="Presentación">
                     <input name="unit" required placeholder="1 kg" />
@@ -1520,13 +1521,13 @@ function POS() {
         </div>
         {canDiscount && (
           <Field label="Descuento autorizado">
-            <select
+            <StyledSelect
               value={discountPercent}
               onChange={(e) => setDiscountPercent(Number(e.target.value))}
             >
               <option value="0">Sin descuento</option>
               <option value="10">10% · Política de demostración</option>
-            </select>
+            </StyledSelect>
           </Field>
         )}
         <div className="payment-methods">
@@ -1585,7 +1586,7 @@ function POS() {
         {method === "Fiado" && (
           <>
             <Field label="Cliente">
-              <select
+              <StyledSelect
                 value={customer}
                 onChange={(e) => setCustomer(e.target.value)}
               >
@@ -1597,7 +1598,7 @@ function POS() {
                       {c.name} · Disponible {money(c.limit - c.debt)}
                     </option>
                   ))}
-              </select>
+              </StyledSelect>
             </Field>
             {!canCredit && (
               <div className="info-banner amber">
@@ -1875,10 +1876,10 @@ function Cash() {
         >
           {modal === "movimiento" && (
             <Field label="Tipo de movimiento">
-              <select name="direction">
+              <StyledSelect name="direction">
                 <option value="ingreso">Ingreso</option>
                 <option value="retiro">Retiro</option>
-              </select>
+              </StyledSelect>
             </Field>
           )}
           <Field
@@ -1985,7 +1986,7 @@ function Sales() {
             onChange={setQ}
             placeholder="Buscar número de venta…"
           />
-          <select
+          <StyledSelect
             aria-label="Medio de pago"
             value={filter}
             onChange={(e) => setFilter(e.target.value)}
@@ -1993,7 +1994,7 @@ function Sales() {
             {["Todos", "Efectivo", "Tarjeta", "Fiado", "Mixto"].map((m) => (
               <option key={m}>{m}</option>
             ))}
-          </select>
+          </StyledSelect>
         </div>
         <SaleTable sales={sales} onSelect={setSelected} />
       </section>
@@ -2058,10 +2059,10 @@ function Sales() {
                 }}
               >
                 <Field label="Tipo">
-                  <select name="type">
+                  <StyledSelect name="type">
                     <option>Devolución</option>
                     <option>Anulación</option>
-                  </select>
+                  </StyledSelect>
                 </Field>
                 <Field label="Motivo">
                   <textarea name="reason" minLength={5} required />
@@ -2181,11 +2182,11 @@ function Approvals() {
           }}
         >
           <Field label="Tipo">
-            <select name="type">
+            <StyledSelect name="type">
               <option value="incidencia">Incidencia</option>
               <option value="descuento">Descuento del 10%</option>
               <option value="fiado">Fiado</option>
-            </select>
+            </StyledSelect>
           </Field>
           <Field label="Título">
             <input name="title" required minLength={4} />
@@ -2358,10 +2359,10 @@ function Approvals() {
               el solicitante. Toda resolución queda registrada.
             </div>
             <Field label="Decisión">
-              <select name="decision">
+              <StyledSelect name="decision">
                 <option>Aprobar</option>
                 <option>Rechazar</option>
-              </select>
+              </StyledSelect>
             </Field>
             <Field label="Justificación de la decisión">
               <textarea name="reason" required minLength={5} />
@@ -2749,20 +2750,20 @@ function Purchases() {
           {modal === 0 ? (
             <>
               <Field label="Proveedor">
-                <select name="supplier">
+                <StyledSelect name="supplier">
                   <option>Distribuidora Colun</option>
                   <option>Comercial Abarrotes Sur</option>
                   <option>Distribuidora CCU</option>
-                </select>
+                </StyledSelect>
               </Field>
               <Field label="Producto">
-                <select name="product">
+                <StyledSelect name="product">
                   {state.branches[branch].products.map((p) => (
                     <option value={p.id} key={p.id}>
                       {p.name}
                     </option>
                   ))}
-                </select>
+                </StyledSelect>
               </Field>
             </>
           ) : (
@@ -2921,12 +2922,12 @@ function Calendar() {
               />
             </Field>
             <Field label="Tipo">
-              <select name="type">
+              <StyledSelect name="type">
                 <option>Tarea</option>
                 <option>Entrega</option>
                 <option>Vencimiento</option>
                 {role !== "inventory" && <option>Promoción</option>}
-              </select>
+              </StyledSelect>
             </Field>
           </div>
           <Button className="full">Guardar actividad</Button>
@@ -2954,14 +2955,14 @@ function Reports() {
             : "Información para tomar mejores decisiones en " + branch + "."
         }
       >
-        <select
+        <StyledSelect
           aria-label="Período del reporte"
           value={period}
           onChange={(e) => setPeriod(e.target.value)}
         >
           <option>Hoy</option>
           <option>Semana de ejemplo</option>
-        </select>
+        </StyledSelect>
         <Button
           variant="outline"
           onClick={() =>
@@ -3344,7 +3345,7 @@ function Team() {
             <input name="name" required minLength={3} />
           </Field>
           <Field label="Rol">
-            <select name="role">
+            <StyledSelect name="role">
               {roles
                 .filter((r) => !["owner", "superadmin"].includes(r.id))
                 .map((r) => (
@@ -3352,14 +3353,14 @@ function Team() {
                     {r.name}
                   </option>
                 ))}
-            </select>
+            </StyledSelect>
           </Field>
           <Field label="Sucursal">
-            <select name="branch">
+            <StyledSelect name="branch">
               {Object.keys(state.branches).map((name) => (
                 <option key={name}>{name}</option>
               ))}
-            </select>
+            </StyledSelect>
           </Field>
           <Button className="full">Agregar al equipo</Button>
         </form>
@@ -3711,10 +3712,10 @@ function Platform() {
         onClose={() => setDetail(null)}
       >
         <Field label="Plan de demostración">
-          <select value={plan} onChange={(e) => setPlan(e.target.value)}>
+          <StyledSelect value={plan} onChange={(e) => setPlan(e.target.value)}>
             <option>Esencial</option>
             <option>Crece</option>
-          </select>
+          </StyledSelect>
         </Field>
         <div className="info-banner">
           Integración DTE simulada · Sin credenciales almacenadas.
