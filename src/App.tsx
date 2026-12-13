@@ -981,7 +981,14 @@ function Inventory() {
             ? "Agregar producto"
             : mode === "detalle"
               ? "Detalle del producto"
-              : "Registrar " + mode
+              : (
+                  {
+                    conteo: "Comparar existencias",
+                    merma: "Registrar pérdida de producto",
+                    transferencia: "Trasladar a otra sucursal",
+                    ajuste: "Corregir existencias",
+                  } as Record<string, string>
+                )[mode] || "Registrar movimiento"
         }
         open={!!mode}
         onClose={() => setMode("")}
@@ -1023,7 +1030,16 @@ function Inventory() {
               <div className="action-grid">
                 {["conteo", "merma", "transferencia", "ajuste"].map((m) => (
                   <Button key={m} variant="outline" onClick={() => setMode(m)}>
-                    {m.charAt(0).toUpperCase() + m.slice(1)}
+                    {
+                      (
+                        {
+                          conteo: "Contar existencias",
+                          merma: "Registrar pérdida",
+                          transferencia: "Trasladar a otra sucursal",
+                          ajuste: "Corregir existencias",
+                        } as Record<string, string>
+                      )[m]
+                    }
                   </Button>
                 ))}
               </div>
@@ -1090,7 +1106,17 @@ function Inventory() {
                 s.requests.unshift({
                   id: Date.now(),
                   branch,
-                  title: mode + " · " + selected.name,
+                  title:
+                    (
+                      {
+                        conteo: "Diferencia en conteo",
+                        merma: "Pérdida de producto",
+                        transferencia: "Traslado entre sucursales",
+                        ajuste: "Corrección de existencias",
+                      } as Record<string, string>
+                    )[mode] +
+                    " · " +
+                    selected.name,
                   reason,
                   type: mode,
                   productId: selected.id,
@@ -1729,7 +1755,7 @@ function Cash() {
                 setError("");
               }}
             >
-              {b.open ? "Realizar arqueo y cierre" : "Abrir caja"}
+              {b.open ? "Contar y cerrar caja" : "Abrir caja"}
             </Button>
             {b.open && (
               <Button
@@ -1740,7 +1766,7 @@ function Cash() {
                   setError("");
                 }}
               >
-                Registrar movimiento
+                Entrada o retiro de efectivo
               </Button>
             )}
           </div>
@@ -2159,7 +2185,7 @@ function Approvals() {
         )}
       </section>
       <Modal
-        title="Nueva solicitud"
+        title="Solicitar autorización"
         open={create}
         onClose={() => setCreate(false)}
       >
@@ -2183,7 +2209,7 @@ function Approvals() {
         >
           <Field label="Tipo">
             <StyledSelect name="type">
-              <option value="incidencia">Incidencia</option>
+              <option value="incidencia">Informar un problema</option>
               <option value="descuento">Descuento del 10%</option>
               <option value="fiado">Fiado</option>
             </StyledSelect>
@@ -2372,7 +2398,7 @@ function Approvals() {
                 {error}
               </p>
             )}
-            <Button className="full">Confirmar resolución</Button>
+            <Button className="full">Guardar decisión</Button>
           </form>
         )}
       </Modal>
@@ -2564,7 +2590,7 @@ function Purchases() {
           }}
         >
           <Plus size={16} />{" "}
-          {can(role, "purchase") ? "Nuevo pedido" : "Proponer reposición"}
+          {can(role, "purchase") ? "Crear pedido" : "Solicitar reposición"}
         </Button>
       </Heading>
       <section className="panel">
@@ -2649,7 +2675,7 @@ function Purchases() {
                             setError("");
                           }}
                         >
-                          Recepcionar
+                          Registrar recepción
                         </Button>
                       )}
                     </td>
@@ -2667,7 +2693,13 @@ function Purchases() {
         )}
       </section>
       <Modal
-        title={modal === 0 ? "Preparar reposición" : "Recepcionar mercadería"}
+        title={
+          modal === 0
+            ? can(role, "purchase")
+              ? "Crear pedido a proveedor"
+              : "Solicitar reposición"
+            : "Registrar productos recibidos"
+        }
         open={modal !== null}
         onClose={() => setModal(null)}
       >
@@ -2791,7 +2823,11 @@ function Purchases() {
             </p>
           )}
           <Button className="full">
-            {modal === 0 ? "Guardar reposición" : "Confirmar recepción"}
+            {modal === 0
+              ? can(role, "purchase")
+                ? "Crear pedido"
+                : "Enviar solicitud de reposición"
+              : "Registrar recepción"}
           </Button>
         </form>
       </Modal>
@@ -3027,7 +3063,7 @@ function Reports() {
             icon={<Wallet />}
           />
           <Metric
-            title="Ticket promedio"
+            title="Promedio por venta"
             value={money(
               completed.length
                 ? completed.reduce((n, s) => n + s.total, 0) / completed.length
@@ -3615,7 +3651,7 @@ function Platform() {
                           setReason("");
                         }}
                       >
-                        {s.active ? "Suspender" : "Habilitar"}
+                        {s.active ? "Suspender almacén" : "Reactivar almacén"}
                       </Button>
                     </td>
                   </tr>
@@ -3656,7 +3692,7 @@ function Platform() {
                 }, "Incidencia asignada al equipo de soporte")
               }
             >
-              Asignar revisión
+              Enviar a soporte
             </Button>
           </div>
         ) : (
@@ -3674,7 +3710,7 @@ function Platform() {
         )}
       </section>
       <Modal
-        title="Confirmar cambio de estado"
+        title="Cambiar estado del almacén"
         open={selected !== null}
         onClose={() => setSelected(null)}
       >
