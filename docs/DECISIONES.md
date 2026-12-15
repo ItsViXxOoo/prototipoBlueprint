@@ -98,3 +98,10 @@ El Dashboard operativo muestra la fecha actual en horario de Santiago; el perío
 - La elección de rol añade una vista previa local del destino y las tareas de los siete perfiles. La selección visual no inicia sesión ni cambia los permisos; el acceso directo permanece en cada tarjeta.
 - La barra contextual destaca el nivel y nombre activos. En los resúmenes del Propietario y Administrador General ofrece volver al nivel superior después de elegir una sucursal o marca. Los selectores siguen limitados a asignaciones autorizadas.
 - Configuración reutiliza las mismas secciones para Propietario, Administrador General y Administrador de Sucursal. Solo el Propietario edita; los administradores ven valores y estado de solo lectura. La bitácora comercial queda visible solo para el Propietario. Los servicios externos se presentan como estados simulados o sin conexión.
+
+## Rediseño de navegación · 15 de diciembre de 2026
+
+- El selector de contexto se concentra en el encabezado; se eliminó la barra de tres niveles y el bloque estático del sidebar. Para perfiles con una sola sucursal se muestra el contexto fijo. El Superadministrador conserva un encabezado de plataforma sin acceso a negocios.
+- El menú lateral se agrupa por tareas visibles para cada rol. «Principal» contiene solo la pantalla inicial del perfil; Venta y caja, Inventario y compras, Análisis y Administración conservan los mismos módulos y permisos. Los grupos secundarios se pueden plegar.
+- Elegir organización o marca desde el selector abre su resumen; elegir sucursal mantiene el módulo actual en el nuevo ámbito autorizado. En un resumen consolidado, «Elegir sucursal para vender» abre el selector antes de entrar a POS. Los módulos operativos siguen mostrando la sucursal concreta en el encabezado.
+- Los resúmenes de organización y marca muestran primero la comparación de marcas o sucursales. Los enlaces rápidos dependientes de una caja local aparecen solo en el resumen de sucursal. La serie horaria sigue rotulada como ejemplo.

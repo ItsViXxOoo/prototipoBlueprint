@@ -48,18 +48,47 @@ describe("Recorridos de entrada por rol", () => {
 
   it("ofrece cambios solo cuando hay más de una asignación", () => {
     const owner = renderRoute("/app/owner/dashboard");
-    expect(owner).toContain("Marca comercial activa");
-    expect(owner).not.toContain("Organización activa");
-    expect(owner).not.toContain("Sucursal activa");
+    expect(owner).toContain("Cambiar contexto: Comercial Barrio Vivo");
+    expect(owner).toContain("MARCAS COMERCIALES");
+    expect(owner).toContain("Elegir sucursal para vender");
 
     const general = renderRoute("/app/generalAdmin/dashboard");
-    expect(general).toContain("Sucursal activa");
-    expect(general).not.toContain("Marca comercial activa");
+    expect(general).toContain("Cambiar contexto: La Despensa");
+    expect(general).toContain("SUCURSALES");
+    expect(general).not.toContain("Todas las marcas de Comercial Barrio Vivo");
 
     const admin = renderRoute("/app/admin/dashboard");
-    expect(admin).not.toContain("Sucursal activa");
+    expect(admin).toContain("workspace-context-fixed");
+    expect(admin).not.toContain("Cambiar contexto:");
+    expect(admin).toContain("Vender en");
+    expect(admin).toContain("Providencia");
     const inventory = renderRoute("/app/inventory/inventario");
-    expect(inventory).toContain("Marca comercial activa");
+    expect(inventory).toContain("Cambiar contexto: Providencia");
+    expect(inventory).toContain("La Reina");
+  });
+
+  it("conserva las tareas directas y separa la plataforma del negocio", () => {
+    const cashier = renderRoute("/app/cashier/pos");
+    expect(cashier).toContain('href="/app/cashier/pos"');
+    expect(cashier).toContain("workspace-context-fixed");
+    expect(cashier).not.toContain("MARCAS COMERCIALES");
+    const cashierNav = cashier.split("<nav>")[1].split("</nav>")[0];
+    expect(cashierNav).toContain("VENTA Y CAJA");
+    expect(cashierNav.match(/href="\/app\/cashier\/pos"/g)).toHaveLength(1);
+    const supervisor = renderRoute("/app/supervisor/caja");
+    expect(supervisor).toContain('href="/app/supervisor/caja"');
+    const superadmin = renderRoute("/app/superadmin/plataforma");
+    expect(superadmin).toContain("Plataforma global");
+    expect(superadmin).not.toContain("SUCURSALES");
+  });
+
+  it("prioriza la comparación correcta en los resúmenes consolidados", () => {
+    const owner = renderRoute("/app/owner/dashboard");
+    expect(owner.indexOf("Marcas comerciales")).toBeLessThan(owner.indexOf("Ventas registradas"));
+    expect(owner).not.toContain("quick-links");
+    const general = renderRoute("/app/generalAdmin/dashboard");
+    expect(general.indexOf("Sucursales de la marca")).toBeLessThan(general.indexOf("Ventas registradas"));
+    expect(general).toContain("Elegir sucursal para vender");
   });
 
   it("muestra edición al propietario y consulta a los administradores en Configuración", () => {

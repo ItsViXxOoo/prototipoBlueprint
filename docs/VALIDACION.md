@@ -54,3 +54,10 @@ Los datos viven en memoria y se reinician al recargar. No se probaron servicios 
 - `git diff --check` sin errores de espacios. La navegación contextual conserva los selectores condicionales comprobados por las pruebas previas.
 - Se intentó abrir la aplicación local en Microsoft Edge; la ventana mostró `ERR_CONNECTION_TIMED_OUT` para `127.0.0.1:5174` aunque Vite estaba activo. Por tanto, no hay inspección visual confirmada de esta iteración, incluida la vista móvil.
 - Configuración sí se verificó en Chrome headless contra `vite preview` a 1440×900, 768×1024 y 390×844. Se corrigió el desborde de los badges «Marca» y «Organización» (medían 37×37 px por una regla aplicada al icono); ahora miden su ancho natural, sin desborde horizontal, sin errores de consola. La vista de consulta de Administrador General también se comprobó.
+
+## Rediseño de navegación · 15 de diciembre de 2026
+
+- Compilación TypeScript y producción Vite: correcta. 41 pruebas aprobadas. Las pruebas de rutas comprueban los destinos de los siete roles, el selector de contexto según asignaciones, POS del Cajero, Caja del Supervisor, aislamiento de la plataforma y la prioridad de comparaciones en los resúmenes consolidados.
+- `git diff --check` sin errores de espacios. El modelo organizacional, las reglas de permisos y los datos simulados no se modificaron.
+- Shell verificado en Chrome headless contra `vite preview` a 1440×900 y 390×844: el selector de contexto abre con Organización, Marcas comerciales y Sucursales; al elegir Providencia el encabezado pasa a «Sucursal / Providencia» y el resumen cambia a «Tu sucursal, al día». El botón «Elegir sucursal para vender» abre el selector y este se cierra al hacer clic fuera.
+- Los grupos del sidebar se pliegan y despliegan; «Principal» y el grupo de la tarea activa parten abiertos. En móvil el encabezado ocupa el ancho disponible, el menú abre con fondo oscuro (scrim) y cierra al tocarlo. Sin desborde horizontal (`scrollWidth` = viewport) ni errores de consola en `/demo`, resúmenes de Propietario y Administrador General, Configuración, POS de Cajero y Plataforma. Falta la revisión en el navegador de escritorio del usuario.

@@ -23,7 +23,7 @@ La compilación queda en `dist/`. Para alojamiento estático con BrowserRouter, 
 
 ## Qué puedes explorar
 
-El contexto activo aparece bajo la barra superior. El propietario entra al resumen de su organización y puede bajar a una marca o sucursal; el Administrador General entra al resumen de su marca asignada. Los demás perfiles llegan directamente a su sucursal y módulo principal. Los selectores aparecen solo cuando hay más de una opción autorizada. POS, inventario, caja, clientes y compras siguen operando en una sucursal concreta.
+El contexto activo se elige desde el encabezado. El propietario entra al resumen de su organización y puede bajar a una marca o sucursal; el Administrador General entra al resumen de su marca asignada. Los demás perfiles llegan directamente a su sucursal y módulo principal. El selector aparece cuando hay opciones relevantes; con una sola sucursal se muestra un nombre fijo. El menú lateral agrupa los módulos por tareas. POS, inventario, caja, clientes y compras siguen operando en una sucursal concreta.
 
 - **Landing:** presenta una organización de ejemplo con dos marcas, cuatro sucursales y siete roles. El recorrido visual muestra Resumen de organización → Indicadores → Inventario de Providencia → POS de Providencia → Resumen. Sus datos proceden de la semilla local, pero la animación sigue independiente del estado operativo. Incluye controles de escena, pausa y respeto al movimiento reducido.
 - **Acceso:** siete tarjetas de rol, sin credenciales. Al escoger una se muestra su pantalla inicial y sus tareas; cada tarjeta conserva entrada directa.
@@ -35,7 +35,7 @@ El contexto activo aparece bajo la barra superior. El propietario entra al resum
 - **Bodega:** stock, conteos, mermas, transferencias, recepción parcial y propuestas de reposición.
 - **Superadministrador:** organizaciones, estados, planes simulados, soporte y bitácora global. No accede por defecto a operaciones comerciales.
 
-La barra contextual muestra el nivel activo y permite cambiar entre las marcas o sucursales autorizadas. En los resúmenes se puede volver al nivel superior. Configuración identifica el negocio activo y separa identidad, documentos, conexiones y actividad; solo el Propietario puede guardar los ajustes comerciales.
+El selector del encabezado muestra el nivel activo y permite cambiar entre los ámbitos autorizados. En los resúmenes se puede volver a la marca u organización. Configuración identifica el negocio activo y separa identidad, documentos, conexiones y actividad; solo el Propietario puede guardar los ajustes comerciales.
 
 ## Recorrido sugerido de 10 minutos
 

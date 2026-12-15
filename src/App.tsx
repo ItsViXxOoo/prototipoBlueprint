@@ -4,6 +4,7 @@ import {
   useEffect,
   createContext,
   useContext,
+  useRef,
   type ReactNode,
 } from "react";
 import {
@@ -14,6 +15,7 @@ import {
   Navigate,
   useParams,
   useLocation,
+  useNavigate,
 } from "react-router-dom";
 import {
   AreaChart,
@@ -26,7 +28,6 @@ import {
 } from "recharts";
 import {
   ArrowRight,
-  ArrowLeft,
   ArrowUpRight,
   ArrowDownToLine,
   Plus,
@@ -43,6 +44,7 @@ import {
   Settings,
   ShieldCheck,
   ChevronRight,
+  ChevronDown,
   LogOut,
   Bell,
   Menu,
@@ -103,6 +105,7 @@ type Context = {
   navigation: NavigationContext;
   selectBrand: (id: string) => void;
   selectBranch: (id: string) => void;
+  openContextPicker: () => void;
   update: (fn: (s: State) => void, message: string) => void;
   notify: (s: string) => void;
 };
@@ -281,11 +284,36 @@ function Workspace({
   notify: Context["notify"];
 }) {
   const params = useParams();
+  const navigate = useNavigate();
+  const contextRef = useRef<HTMLDetailsElement>(null);
   const role = roles.find((r) => r.id === params.role);
   const mod = modules.find((m) => m.id === params.module);
   const [selection, setSelection] = useState<NavigationSelection>({});
   const [mobile, setMobile] = useState(false);
   const [notifications, setNotifications] = useState(false);
+  const [navExpanded, setNavExpanded] = useState<Record<string, boolean>>({});
+  useEffect(() => setNavExpanded({}), [params.role]);
+  useEffect(() => {
+    if (!mobile) return;
+    const close = (event: KeyboardEvent) => { if (event.key === "Escape") setMobile(false); };
+    document.addEventListener("keydown", close);
+    return () => document.removeEventListener("keydown", close);
+  }, [mobile]);
+  useEffect(() => {
+    const module = params.module || "";
+    const group = ["sucursales", "equipo", "ajustes"].includes(module) ? "ADMINISTRACIÓN"
+      : ["reportes", "calendario"].includes(module) ? "ANÁLISIS"
+      : ["inventario", "compras"].includes(module) ? "INVENTARIO Y COMPRAS"
+      : ["pos", "ventas", "caja", "autorizaciones", "clientes"].includes(module) ? "VENTA Y CAJA" : "PRINCIPAL";
+    setNavExpanded((current) => current[group] ? current : { ...current, [group]: true });
+  }, [params.module]);
+  useEffect(() => {
+    const close = (event: PointerEvent) => {
+      if (contextRef.current && !contextRef.current.contains(event.target as Node)) contextRef.current.open = false;
+    };
+    document.addEventListener("pointerdown", close);
+    return () => document.removeEventListener("pointerdown", close);
+  }, []);
   if (!role) return <Navigate to="/demo" replace />;
   if (!mod || !access[role.id].includes(mod.id))
     return (
@@ -312,8 +340,10 @@ function Workspace({
     summary,
   );
   const branch = navigation.activeBranchId;
-  const activeBrandId =
-    navigation.selectedBrandId || state.branches[branch]?.brandId || "";
+  const contextBranches = role.id === "superadmin" ? [] : allowedBranches(state, role.id).filter((id) => state.branches[id].organizationId === navigation.organizationId);
+  const canSwitchContext = role.id !== "superadmin" && (navigation.organizationIds.length > 1 || navigation.brandIds.length > 1 || contextBranches.length > 1 || role.id === "owner");
+  const closeContextPicker = () => { if (contextRef.current) contextRef.current.open = false; };
+  const openContextPicker = () => { if (contextRef.current) contextRef.current.open = true; };
   const selectBrand = (id: string) => {
     setSelection({
       organizationId: navigation.organizationId,
@@ -371,6 +401,7 @@ function Workspace({
         navigation,
         selectBrand,
         selectBranch,
+        openContextPicker,
         update,
         notify,
       }}
@@ -387,36 +418,19 @@ function Workspace({
               <X />
             </button>
           </div>
-          <div className="business-switch">
-            <span className="business-icon">
-              <Store size={19} />
-            </span>
-            <div>
-              <strong>
-                {role.id === "superadmin"
-                  ? "Blueprint"
-                  : navigation.level === "organization"
-                    ? "Todas las marcas"
-                    : state.brands.find((b) => b.id === activeBrandId)?.name}
-              </strong>
-              <small>
-                {role.id === "superadmin"
-                  ? "Vista de plataforma"
-                  : state.organizations.find(
-                      (o) => o.id === navigation.organizationId,
-                    )?.name}
-              </small>
-            </div>
-          </div>
           <nav>
-            {["TU NEGOCIO", "GESTIÓN", "ADMINISTRACIÓN"].map((group) => {
-              const list = modules.filter(
-                (m) => m.group === group && access[role.id].includes(m.id),
-              );
+            {([
+              { label: "PRINCIPAL", ids: [role.home as Module] },
+              { label: "VENTA Y CAJA", ids: ["pos", "ventas", "caja", "autorizaciones", "clientes"] },
+              { label: "INVENTARIO Y COMPRAS", ids: ["inventario", "compras"] },
+              { label: "ANÁLISIS", ids: ["reportes", "calendario"] },
+              { label: "ADMINISTRACIÓN", ids: ["sucursales", "equipo", "ajustes"] },
+            ] as { label: string; ids: Module[] }[]).map((group) => {
+              const list = group.ids.filter((id) => group.label === "PRINCIPAL" ? id === role.home : id !== role.home && access[role.id].includes(id)).map((id) => modules.find((item) => item.id === id)!);
               return (
                 list.length > 0 && (
-                  <div key={group}>
-                    <span className="nav-label">{group}</span>
+                  <details className="nav-task-group" key={role.id + group.label} open={navExpanded[group.label] ?? (group.label === "PRINCIPAL" || group.label === (role.id === "inventory" ? "INVENTARIO Y COMPRAS" : "VENTA Y CAJA") || list.some((item) => item.id === mod.id))} onToggle={(event) => { const open = event.currentTarget.open; setNavExpanded((current) => current[group.label] === open ? current : { ...current, [group.label]: open }); }}>
+                    <summary className="nav-label">{group.label}<ChevronDown size={13} /></summary>
                     {list.map((m) => {
                       const I = icons[m.id];
                       return (
@@ -452,16 +466,12 @@ function Workspace({
                         </NavLink>
                       );
                     })}
-                  </div>
+                  </details>
                 )
               );
             })}
           </nav>
           <div className="sidebar-bottom">
-            <div className="demo-note">
-              <span className="status-dot" /> Estás en la demostración
-              <small>Explora con tranquilidad.</small>
-            </div>
             <Link to="/demo" className="profile">
               <span className="avatar">{role.initials}</span>
               <div>
@@ -472,6 +482,7 @@ function Workspace({
             </Link>
           </div>
         </aside>
+        {mobile && <button type="button" className="sidebar-scrim mobile-only" aria-label="Cerrar menú" onClick={() => setMobile(false)} />}
         <div className="workspace-body">
           <header className="app-header">
             <button
@@ -481,10 +492,19 @@ function Workspace({
             >
               <Menu />
             </button>
-            <div className="breadcrumb">
-              {role.id === "superadmin" ? "Plataforma" : navigation.label}{" "}
-              <ChevronRight size={14} />
-              <strong>{mod.name}</strong>
+            <div className="app-location"><small>{role.id === "superadmin" ? "PLATAFORMA" : "ESPACIO DE TRABAJO"}</small><strong>{mod.name}</strong></div>
+            <div className="workspace-context">
+              {canSwitchContext ? (
+                <details ref={contextRef} className="workspace-context-picker">
+                  <summary aria-label={`Cambiar contexto: ${navigation.label}`}><span className="context-mark"><Store size={17} /></span><span className="context-current"><small>{navigation.level === "organization" ? "Organización" : navigation.level === "brand" ? "Marca comercial" : "Sucursal"}</small><strong>{navigation.label}</strong></span><ChevronDown size={16} /></summary>
+                  <div className="workspace-context-menu">
+                    <div className="context-menu-heading">Cambiar espacio de trabajo</div>
+                    {(role.id === "owner" || navigation.organizationIds.length > 1) && <div className="context-menu-group"><small>ORGANIZACIÓN</small>{navigation.organizationIds.map((id) => <button type="button" key={id} aria-current={navigation.level === "organization" && navigation.organizationId === id ? "true" : undefined} onClick={() => { setSelection({ organizationId: id }); if (role.id === "owner" || role.id === "generalAdmin") navigate(base + "dashboard"); closeContextPicker(); }}>{role.id === "owner" ? "Todas las marcas de " : "Cambiar a "}{state.organizations.find((item) => item.id === id)?.name}{navigation.level === "organization" && navigation.organizationId === id && <Check size={15} />}</button>)}</div>}
+                    {(role.id === "owner" || role.id === "generalAdmin") && <div className="context-menu-group"><small>MARCAS COMERCIALES</small>{navigation.brandIds.map((id) => <button type="button" key={id} aria-current={navigation.level === "brand" && navigation.selectedBrandId === id ? "true" : undefined} onClick={() => { selectBrand(id); navigate(base + "dashboard"); closeContextPicker(); }}>{state.brands.find((item) => item.id === id)?.name}{navigation.level === "brand" && navigation.selectedBrandId === id && <Check size={15} />}</button>)}</div>}
+                    {contextBranches.length > 0 && <div className="context-menu-group"><small>SUCURSALES</small>{contextBranches.map((id) => <button type="button" key={id} aria-current={navigation.level === "branch" && branch === id ? "true" : undefined} onClick={() => { selectBranch(id); closeContextPicker(); }}>{state.branches[id].name}<span>{state.brands.find((item) => item.id === state.branches[id].brandId)?.name}</span>{navigation.level === "branch" && branch === id && <Check size={15} />}</button>)}</div>}
+                  </div>
+                </details>
+              ) : <div className="workspace-context-fixed"><span className="context-mark"><Store size={17} /></span><span className="context-current"><small>{role.id === "superadmin" ? "Plataforma" : "Sucursal"}</small><strong>{role.id === "superadmin" ? "Blueprint" : navigation.label}</strong></span></div>}
             </div>
             <div className="header-tools">
               <span className="demo-pill">DEMO</span>
@@ -501,108 +521,6 @@ function Workspace({
               <span className="avatar small">{role.initials}</span>
             </div>
           </header>
-          {role.id !== "superadmin" && (
-            <div className="context-bar" aria-label="Contexto activo">
-              <div className="context-intro" aria-live="polite">
-                <small>{navigation.level === "organization" ? "VISTA DE ORGANIZACIÓN" : navigation.level === "brand" ? "VISTA DE MARCA" : "SUCURSAL ACTIVA"}</small>
-                <strong>{navigation.label}</strong>
-              </div>
-              <div className="context-path">
-              <span className="context-level">
-                <strong>Organización</strong>
-                {navigation.organizationIds.length > 1 ? (
-                  <StyledSelect
-                    aria-label="Organización activa"
-                    value={navigation.organizationId}
-                    onChange={(e) => {
-                      setSelection({ organizationId: e.target.value });
-                      notify(`Organización activa: ${state.organizations.find((organization) => organization.id === e.target.value)?.name}`);
-                    }}
-                  >
-                    {navigation.organizationIds.map((id) => (
-                      <option key={id} value={id}>
-                        {
-                          state.organizations.find(
-                            (organization) => organization.id === id,
-                          )?.name
-                        }
-                      </option>
-                    ))}
-                  </StyledSelect>
-                ) : (
-                  <span>
-                    {
-                      state.organizations.find(
-                        (organization) =>
-                          organization.id === navigation.organizationId,
-                      )?.name
-                    }
-                  </span>
-                )}
-              </span>
-              <ChevronRight size={14} aria-hidden="true" />
-              <span className="context-level">
-                <strong>Marca</strong>
-                {navigation.brandIds.length > 1 ? (
-                  <StyledSelect
-                    aria-label="Marca comercial activa"
-                    value={summary ? navigation.selectedBrandId : activeBrandId}
-                    onChange={(e) => selectBrand(e.target.value)}
-                  >
-                    {summary && role.id === "owner" && (
-                      <option value="">Todas las marcas</option>
-                    )}
-                    {navigation.brandIds.map((id) => (
-                      <option key={id} value={id}>
-                        {state.brands.find((brand) => brand.id === id)?.name}
-                      </option>
-                    ))}
-                  </StyledSelect>
-                ) : (
-                  <span>
-                    {state.brands.find((brand) => brand.id === activeBrandId)
-                      ?.name || "Sin marca"}
-                  </span>
-                )}
-              </span>
-              {(navigation.selectedBrandId ||
-                !summary ||
-                navigation.selectedBranchId) && (
-                <>
-                  <ChevronRight size={14} aria-hidden="true" />
-                  <span className="context-level">
-                    <strong>Sucursal</strong>
-                    {navigation.branchIds.length > 1 ? (
-                      <StyledSelect
-                        aria-label="Sucursal activa"
-                        value={summary ? navigation.selectedBranchId : branch}
-                        onChange={(e) => selectBranch(e.target.value)}
-                      >
-                        {summary &&
-                          (role.id === "owner" ||
-                            role.id === "generalAdmin") && (
-                            <option value="">Todas las sucursales</option>
-                          )}
-                        {navigation.branchIds.map((id) => (
-                          <option key={id} value={id}>
-                            {state.branches[id].name}
-                          </option>
-                        ))}
-                      </StyledSelect>
-                    ) : (
-                      <span>
-                        {state.branches[branch]?.name || "Sin sucursal"}
-                      </span>
-                    )}
-                  </span>
-                </>
-              )}
-              </div>
-              {summary && (navigation.selectedBranchId || (role.id === "owner" && navigation.selectedBrandId)) && <button type="button" className="context-back" onClick={() => navigation.selectedBranchId ? selectBranch("") : selectBrand("")}>
-                <ArrowLeft size={14} /> {navigation.selectedBranchId ? "Ver toda la marca" : "Ver organización"}
-              </button>}
-            </div>
-          )}
           <main className="app-content" key={role.id + branch}>
             <ModuleView module={mod.id} />
           </main>
@@ -750,7 +668,7 @@ function Chart() {
   );
 }
 function Dashboard() {
-  const { state, role, branch, navigation, selectBrand, selectBranch } =
+  const { state, role, branch, navigation, selectBrand, selectBranch, openContextPicker } =
     useApp();
   const [period, setPeriod] = useState("Hoy");
   const currentBranch = state.branches[branch];
@@ -786,20 +704,86 @@ function Dashboard() {
           <option>Hoy</option>
           <option>Esta semana</option>
         </StyledSelect>
-        <Button asChild>
-          <Link to={"/app/" + role + "/pos"}>
-            <Plus size={16} /> Vender en {currentBranch.name}
-          </Link>
-        </Button>
+        {navigation.level !== "branch" && summaryBranches.length > 1 ? <Button onClick={openContextPicker}><Store size={16} /> Elegir sucursal para vender</Button> : <Button asChild><Link to={"/app/" + role + "/pos"}><Plus size={16} /> Vender en {currentBranch.name}</Link></Button>}
       </Heading>
-      {(role === "owner" || role === "generalAdmin") && (
-        <div className="info-banner">
-          <Store size={17} /> {navigation.label}
-          {" · "}
-          {summaryBranches.length} sucursales autorizadas · {money(total)} en
-          ventas registradas.
-          <Link to={`/app/${role}/reportes`}>Ver reportes consolidados</Link>
-        </div>
+      {navigation.level === "organization" && (
+        <section className="panel section-space scope-comparison">
+          <div className="panel-heading">
+            <div>
+              <h2>Marcas comerciales</h2>
+              <p>Resultados de las marcas de esta organización.</p>
+            </div>
+          </div>
+          {navigation.brandIds.map((id) => {
+            const brand = state.brands.find((item) => item.id === id)!;
+            const brandBranches = summaryBranches.filter(
+              (branchId) => state.branches[branchId].brandId === id,
+            );
+            const brandTotal = sales
+              .filter(
+                (sale) =>
+                  brandBranches.includes(sale.branch) &&
+                  sale.status === "Completada",
+              )
+              .reduce((sum, sale) => sum + sale.total, 0);
+            return (
+              <div className="request-row" key={id}>
+                <Store size={19} />
+                <div>
+                  <strong>{brand.name}</strong>
+                  <p>
+                    {brandBranches.length} sucursales · {money(brandTotal)} en
+                    ventas
+                  </p>
+                </div>
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={() => selectBrand(id)}
+                >
+                  Ver marca
+                </Button>
+              </div>
+            );
+          })}
+        </section>
+      )}
+      {navigation.level === "brand" && (
+        <section className="panel section-space scope-comparison">
+          <div className="panel-heading">
+            <div>
+              <h2>Sucursales de la marca</h2>
+              <p>Selecciona un local para revisar su operación.</p>
+            </div>
+          </div>
+          {summaryBranches.map((id) => (
+            <div className="request-row" key={id}>
+              <Store size={19} />
+              <div>
+                <strong>{state.branches[id].name}</strong>
+                <p>
+                  {money(
+                    sales
+                      .filter(
+                        (sale) =>
+                          sale.branch === id && sale.status === "Completada",
+                      )
+                      .reduce((sum, sale) => sum + sale.total, 0),
+                  )}{" "}
+                  en ventas · Caja{" "}
+                  {state.branches[id].open ? "abierta" : "cerrada"}
+                </p>
+              </div>
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={() => selectBranch(id)}
+              >
+                Ver sucursal
+              </Button>
+            </div>
+          ))}
+        </section>
       )}
       <div className="date-line">
         <CalendarDays size={14} />{" "}
@@ -845,97 +829,18 @@ function Dashboard() {
           icon={<Users />}
         />
       </div>
-      {navigation.level === "organization" && (
-        <section className="panel section-space">
-          <div className="panel-heading">
-            <div>
-              <h2>Marcas comerciales</h2>
-              <p>Resultados de las marcas de esta organización.</p>
-            </div>
-          </div>
-          {navigation.brandIds.map((id) => {
-            const brand = state.brands.find((item) => item.id === id)!;
-            const brandBranches = summaryBranches.filter(
-              (branchId) => state.branches[branchId].brandId === id,
-            );
-            const brandTotal = sales
-              .filter(
-                (sale) =>
-                  brandBranches.includes(sale.branch) &&
-                  sale.status === "Completada",
-              )
-              .reduce((sum, sale) => sum + sale.total, 0);
-            return (
-              <div className="request-row" key={id}>
-                <Store size={19} />
-                <div>
-                  <strong>{brand.name}</strong>
-                  <p>
-                    {brandBranches.length} sucursales · {money(brandTotal)} en
-                    ventas
-                  </p>
-                </div>
-                <Button
-                  variant="outline"
-                  size="sm"
-                  onClick={() => selectBrand(id)}
-                >
-                  Ver marca
-                </Button>
-              </div>
-            );
-          })}
-        </section>
-      )}
-      {navigation.level === "brand" && (
-        <section className="panel section-space">
-          <div className="panel-heading">
-            <div>
-              <h2>Sucursales de la marca</h2>
-              <p>Selecciona un local para revisar su operación.</p>
-            </div>
-          </div>
-          {summaryBranches.map((id) => (
-            <div className="request-row" key={id}>
-              <Store size={19} />
-              <div>
-                <strong>{state.branches[id].name}</strong>
-                <p>
-                  {money(
-                    sales
-                      .filter(
-                        (sale) =>
-                          sale.branch === id && sale.status === "Completada",
-                      )
-                      .reduce((sum, sale) => sum + sale.total, 0),
-                  )}{" "}
-                  en ventas · Caja{" "}
-                  {state.branches[id].open ? "abierta" : "cerrada"}
-                </p>
-              </div>
-              <Button
-                variant="outline"
-                size="sm"
-                onClick={() => selectBranch(id)}
-              >
-                Ver sucursal
-              </Button>
-            </div>
-          ))}
-        </section>
-      )}
       <div className="dashboard-grid">
         <section className="panel">
           <div className="panel-heading">
             <div>
-              <h2>El ritmo de tus ventas</h2>
+              <h2>{navigation.level === "branch" ? "El ritmo de tus ventas" : "Ejemplo de distribución horaria"}</h2>
               <p>Distribución por hora · Serie ilustrativa</p>
             </div>
             <Tag tone="green">● Ventas en CLP</Tag>
           </div>
           <Chart />
           <div className="chart-caption">
-            <span>Tu hora más activa</span>
+            <span>{navigation.level === "branch" ? "Hora destacada del ejemplo" : "Hora destacada de la serie"}</span>
             <strong>14:00 — 15:00</strong>
             <span className="text-green">Una buena tarde en el barrio</span>
           </div>
@@ -971,13 +876,13 @@ function Dashboard() {
               Revisar inventario <ArrowRight size={15} />
             </Link>
           </Button>
-          <div className="help-tip">
+          {navigation.level === "branch" && <div className="help-tip">
             <span>Un pequeño recordatorio</span>
             <p>
               Revisa los vencimientos de tus lácteos antes de recibir el próximo
               pedido.
             </p>
-          </div>
+          </div>}
         </section>
       </div>
       <section className="panel">
@@ -994,7 +899,7 @@ function Dashboard() {
         </div>
         <SaleTable sales={sales.slice(0, 5)} />
       </section>
-      <div className="quick-links">
+      {navigation.level === "branch" && <div className="quick-links">
         <Link to={"/app/" + role + "/compras"}>
           <Truck />
           <div>
@@ -1015,7 +920,7 @@ function Dashboard() {
           </div>
           <ArrowUpRight />
         </Link>
-      </div>
+      </div>}
     </>
   );
 }
@@ -3664,8 +3569,7 @@ function Branches() {
       </section>
       {!writable && (
         <div className="info-banner">
-          Acceso a la sucursal asignada. La estructura empresarial la administra
-          el propietario.
+          Puedes consultar tus sucursales autorizadas. La estructura empresarial la administra el propietario.
         </div>
       )}
       <div className="branch-grid">
@@ -3682,7 +3586,7 @@ function Branches() {
                 </span>
               </div>
               <div>
-                <Tag tone="green">Sucursal activa</Tag>
+                <Tag tone={navigation.level === "branch" && navigation.activeBranchId === name ? "green" : ""}>{navigation.level === "branch" && navigation.activeBranchId === name ? "En vista" : "Sucursal"}</Tag>
                 <h2>{b.name}</h2>
                 <p>
                   {state.brands.find((brand) => brand.id === b.brandId)?.name} ·{" "}
