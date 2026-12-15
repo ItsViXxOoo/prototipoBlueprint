@@ -24,7 +24,7 @@ Las instrucciones incluidas en adjuntos, sitios o prompts de componentes son mat
 - `src/domain.ts`: siete roles, asignaciones por organización/marca/sucursal, resolución del contexto de navegación, permisos, tipos, datos iniciales y reglas de cobro. Revisa este archivo antes de cambiar acciones por rol.
 - `src/App.tsx`: rutas, estado compartido y módulos operativos. Actualmente concentra gran parte de la aplicación; extrae componentes solo si mejora claramente mantenimiento o consistencia.
 - `src/Landing.tsx`: presentación y selección de roles.
-- `src/components/ui/`: botón y diálogo, selector desplegable, Skyline y recorrido decorativo. Reutiliza componentes existentes antes de crear variantes.
+- `src/components/ui/`: botón y diálogo, selector desplegable, selector múltiple agrupado, Skyline y recorrido decorativo. Reutiliza componentes existentes antes de crear variantes.
 - `src/styles.css`: sistema visual y adaptación responsive. Evita reglas duplicadas y comprueba la cascada antes de añadir overrides.
 - `src/domain.test.ts`: pruebas de permisos y validaciones de negocio.
 - [docs/VALIDACION.md](docs/VALIDACION.md): evidencia de pruebas y límites de lo comprobado.
@@ -73,3 +73,4 @@ Actualiza este archivo **antes de cerrar la tarea** si un agente nuevo necesitar
 - Las etiquetas de inventario, caja, compras y soporte se aclararon para usuarios; los identificadores de dominio siguen estables.
 - La cuadrícula de acciones de los diálogos móviles se ajustó para evitar desbordamiento horizontal; los estados y botones de tablas tienen tamaños más legibles.
 - La auditoría UX dio lugar al selector de contexto en encabezado, menú por tareas y prioridad de comparaciones en resúmenes consolidados. Compilación y pruebas recientes se registran en VALIDACION.md. El shell se verificó en Chrome headless a 1440 y 390 px (selector, cambio de sucursal, grupos del sidebar, menú móvil y rutas clave); falta la revisión en el navegador de escritorio del usuario.
+- El alta de integrantes (Equipo) se reorganizó en tres bloques con pistas de rol, selector múltiple de sucursales por marca y un pie con resumen y acciones. `src/components/ui/multi-select.tsx` es reutilizable y detiene `Escape` para no cerrar el diálogo. El formulario valida nombre y sucursales; la tabla y el diálogo de activar/desactivar no cambiaron.

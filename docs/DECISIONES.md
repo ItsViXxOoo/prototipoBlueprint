@@ -105,3 +105,10 @@ El Dashboard operativo muestra la fecha actual en horario de Santiago; el perío
 - El menú lateral se agrupa por tareas visibles para cada rol. «Principal» contiene solo la pantalla inicial del perfil; Venta y caja, Inventario y compras, Análisis y Administración conservan los mismos módulos y permisos. Los grupos secundarios se pueden plegar.
 - Elegir organización o marca desde el selector abre su resumen; elegir sucursal mantiene el módulo actual en el nuevo ámbito autorizado. En un resumen consolidado, «Elegir sucursal para vender» abre el selector antes de entrar a POS. Los módulos operativos siguen mostrando la sucursal concreta en el encabezado.
 - Los resúmenes de organización y marca muestran primero la comparación de marcas o sucursales. Los enlaces rápidos dependientes de una caja local aparecen solo en el resumen de sucursal. La serie horaria sigue rotulada como ejemplo.
+
+## Alta de integrantes · 15 de diciembre de 2026
+
+- El alta de Equipo se divide en Persona, Rol y alcance y Sucursales autorizadas. El resumen vivo y las acciones comparten un pie que se fija en móvil para no separar la decisión del botón.
+- El rol se elige con el selector existente más una pista de una línea (`teamHint` en `roles`); solo aparecen los roles que `canManageRole` permite al perfil activo. La matriz de permisos no cambia.
+- Las sucursales se eligen en un selector múltiple agrupado por marca (`src/components/ui/multi-select.tsx`), con contador, «Todas» y «Limpiar». Si el alcance tiene una sola sucursal, se muestra como dato fijo.
+- El formulario valida nombre y al menos una sucursal, conserva los guards de `canInScope`/`canManageRole` y limita la selección a `navigation.scopeBranchIds`. La cuenta sigue siendo ficticia: no se envían invitaciones.

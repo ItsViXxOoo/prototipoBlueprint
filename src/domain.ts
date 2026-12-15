@@ -7,6 +7,7 @@ export const roles = [
     initials: "VL",
     description:
       "Una mirada completa a tu organización, tus marcas y tu equipo.",
+    teamHint: "Ve toda la organización, sus marcas y su equipo.",
     scope: "Toda la organización",
     home: "dashboard",
   },
@@ -17,6 +18,7 @@ export const roles = [
     person: "Francisca Morales",
     initials: "FM",
     description: "Coordina las marcas asignadas, sus equipos y resultados.",
+    teamHint: "Coordina marcas, equipos y resultados.",
     scope: "Marca La Despensa",
     home: "dashboard",
   },
@@ -28,6 +30,7 @@ export const roles = [
     initials: "CR",
     description:
       "Coordina la operación diaria y resuelve lo que tu sucursal necesita.",
+    teamHint: "Opera una sucursal de punta a punta.",
     scope: "Sucursal Providencia",
     home: "dashboard",
   },
@@ -39,6 +42,7 @@ export const roles = [
     initials: "AS",
     description:
       "Supervisa turnos, revisa cierres y autoriza operaciones de caja.",
+    teamHint: "Abre y cierra caja y autoriza diferencias.",
     scope: "Cajas de Providencia",
     home: "caja",
   },
@@ -50,6 +54,7 @@ export const roles = [
     initials: "JM",
     description:
       "Atiende a tus vecinos, registra ventas y administra tu turno.",
+    teamHint: "Cobra, registra fiado y cierra su turno.",
     scope: "Providencia · Caja 01",
     home: "pos",
   },
@@ -61,6 +66,7 @@ export const roles = [
     initials: "DP",
     description:
       "Mantén el stock al día, recibe mercadería y organiza la reposición.",
+    teamHint: "Repone, cuenta stock y recibe compras.",
     scope: "Providencia y La Reina",
     home: "inventario",
   },
@@ -72,6 +78,7 @@ export const roles = [
     initials: "BP",
     description:
       "Administra almacenes, planes y soporte de toda la plataforma.",
+    teamHint: "Administra la plataforma, no las sucursales.",
     scope: "Plataforma global",
     home: "plataforma",
   },

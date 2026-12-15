@@ -1,10 +1,15 @@
 import { StyledSelect } from "./components/ui/styled-select";
 import {
+  MultiSelect,
+  type MultiSelectGroup,
+} from "./components/ui/multi-select";
+import {
   useState,
   useEffect,
   createContext,
   useContext,
   useRef,
+  type FormEvent,
   type ReactNode,
 } from "react";
 import {
@@ -3889,15 +3894,91 @@ function Team() {
   const { state, role, branch, navigation, update } = useApp();
   const [open, setOpen] = useState(false);
   const [selected, setSelected] = useState<number | null>(null);
+  const [name, setName] = useState("");
+  const [targetRole, setTargetRole] = useState<Role>("cashier");
+  const [branchIds, setBranchIds] = useState<string[]>([]);
+  const [formError, setFormError] = useState("");
   const visibleBranches = navigation.scopeBranchIds;
+  const canManageTeam = canInScope(state, role, "team", branch);
+  const assignableRoles = roles.filter((r) => canManageRole(role, r.id));
+  const roleInfo = roles.find((r) => r.id === targetRole);
+  const trimmedName = name.trim();
+  const branchGroups: MultiSelectGroup[] = state.brands
+    .map((brand) => ({
+      label: brand.name,
+      options: visibleBranches
+        .filter((id) => state.branches[id].brandId === brand.id)
+        .map((id) => ({ value: id, label: state.branches[id].name })),
+    }))
+    .filter((group) => group.options.length > 0);
+  const branchSummary =
+    branchIds
+      .map((id) => state.branches[id]?.name)
+      .filter(Boolean)
+      .join(", ") || "Sin sucursal";
+  const initials =
+    trimmedName
+      .split(/\s+/)
+      .filter(Boolean)
+      .map((part) => part[0])
+      .join("")
+      .slice(0, 2)
+      .toUpperCase() || "";
+  const canSubmit = trimmedName.length >= 3;
+
+  function openForm() {
+    setName("");
+    setTargetRole((assignableRoles[0]?.id ?? "cashier") as Role);
+    setBranchIds(
+      visibleBranches.includes(branch) ? [branch] : visibleBranches.slice(0, 1),
+    );
+    setFormError("");
+    setOpen(true);
+  }
+
+  function submitMember(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (!canManageTeam) return;
+    if (trimmedName.length < 3) {
+      setFormError("Escribe el nombre del integrante (mínimo 3 caracteres).");
+      return;
+    }
+    if (!branchIds.length) {
+      setFormError("Selecciona al menos una sucursal autorizada.");
+      return;
+    }
+    if (!canManageRole(role, targetRole)) {
+      setFormError("Tu perfil no puede asignar ese rol.");
+      return;
+    }
+    const allowedSelection = branchIds.filter((id) =>
+      visibleBranches.includes(id),
+    );
+    if (!allowedSelection.length) {
+      setFormError("Esas sucursales no están dentro de tu alcance.");
+      return;
+    }
+    update((s) => {
+      s.team.push({
+        id: Date.now(),
+        name: trimmedName,
+        role: targetRole,
+        branch: allowedSelection[0],
+        branchIds: allowedSelection,
+        active: true,
+      });
+    }, "Integrante agregado sin enviar invitaciones");
+    setOpen(false);
+  }
+
   return (
     <>
       <Heading
         title="Equipo y permisos"
         description="Las herramientas correctas para cada persona."
       >
-        {canInScope(state, role, "team", branch) && (
-          <Button onClick={() => setOpen(true)}>
+        {canManageTeam && (
+          <Button onClick={openForm}>
             <Plus size={16} /> Agregar integrante
           </Button>
         )}
@@ -3969,68 +4050,127 @@ function Team() {
         </div>
       </section>
       <Modal
-        title="Agregar integrante de ejemplo"
+        title="Agregar integrante"
+        description="Asigna un rol y las sucursales donde podrá operar. Cuenta ficticia: no se envía invitación."
         open={open}
         onClose={() => setOpen(false)}
       >
-        <form
-          onSubmit={(e) => {
-            e.preventDefault();
-            if (!canInScope(state, role, "team", branch)) return;
-            const f = new FormData(e.currentTarget);
-            const targetRole = String(f.get("role")) as Role;
-            const branchIds = f
-              .getAll("branches")
-              .map(String)
-              .filter((id) => visibleBranches.includes(id));
-            if (!canManageRole(role, targetRole) || branchIds.length === 0)
-              return;
-            update((s) => {
-              s.team.push({
-                id: Date.now(),
-                name: String(f.get("name")),
-                role: targetRole,
-                branch: branchIds[0],
-                branchIds,
-                active: true,
-              });
-            }, "Integrante agregado sin enviar invitaciones");
-            setOpen(false);
-          }}
-        >
-          <Field label="Nombre de ejemplo">
-            <input name="name" required minLength={3} />
-          </Field>
-          <Field label="Rol">
-            <StyledSelect name="role">
-              {roles
-                .filter((r) => canManageRole(role, r.id))
-                .map((r) => (
+        <form className="member-form" onSubmit={submitMember}>
+          <section className="form-block">
+            <div className="form-block-heading">
+              <span className="form-step">1</span>
+              <div>
+                <strong>Persona</strong>
+                <small>Solo se usa en esta demostración</small>
+              </div>
+            </div>
+            <Field label="Nombre y apellido">
+              <input
+                name="name"
+                required
+                minLength={3}
+                autoComplete="off"
+                placeholder="Ej.: Camila Rojas"
+                value={name}
+                onChange={(event) => setName(event.target.value)}
+              />
+            </Field>
+          </section>
+          <section className="form-block">
+            <div className="form-block-heading">
+              <span className="form-step">2</span>
+              <div>
+                <strong>Rol y alcance</strong>
+                <small>Define qué puede hacer en el almacén</small>
+              </div>
+            </div>
+            <Field label="Rol">
+              <StyledSelect
+                name="role"
+                aria-label="Rol del integrante"
+                value={targetRole}
+                onChange={(event) => setTargetRole(event.target.value as Role)}
+              >
+                {assignableRoles.map((r) => (
                   <option key={r.id} value={r.id}>
                     {r.name}
                   </option>
                 ))}
-            </StyledSelect>
-          </Field>
-          <fieldset className="field">
-            <legend>Sucursales autorizadas</legend>
-            {visibleBranches.map((id) => (
-              <label className="checkbox-line" key={id}>
-                <input
-                  type="checkbox"
-                  name="branches"
-                  value={id}
-                  defaultChecked={id === branch}
-                />
-                {
-                  state.brands.find((b) => b.id === state.branches[id].brandId)
-                    ?.name
-                }{" "}
-                · {state.branches[id].name}
-              </label>
-            ))}
-          </fieldset>
-          <Button className="full">Agregar al equipo</Button>
+              </StyledSelect>
+            </Field>
+            {roleInfo && (
+              <p className="field-help">
+                <strong>{roleInfo.short}</strong> · {roleInfo.teamHint}
+              </p>
+            )}
+            <p className="field-help muted">
+              Solo puedes asignar roles por debajo del tuyo; la matriz de
+              permisos se mantiene.
+            </p>
+          </section>
+          <section className="form-block">
+            <div className="form-block-heading">
+              <span className="form-step">3</span>
+              <div>
+                <strong>Sucursales autorizadas</strong>
+                <small>Verá solo las sucursales marcadas</small>
+              </div>
+            </div>
+            {visibleBranches.length > 1 ? (
+              <MultiSelect
+                groups={branchGroups}
+                value={branchIds}
+                onChange={(next) => {
+                  setBranchIds(next);
+                  if (next.length) setFormError("");
+                }}
+                label="Sucursales autorizadas"
+                placeholder="Seleccionar sucursales"
+              />
+            ) : (
+              <div className="member-branch-single">
+                <Store size={16} />
+                <div>
+                  <strong>{branchSummary}</strong>
+                  <small>Única sucursal en tu alcance</small>
+                </div>
+              </div>
+            )}
+            {branchIds.length === 0 && (
+              <p className="field-help warn">
+                Selecciona al menos una sucursal.
+              </p>
+            )}
+          </section>
+          <div className="member-footer">
+            <div className="member-summary" aria-live="polite">
+              <span className="avatar">
+                {initials || <Users size={16} aria-hidden="true" />}
+              </span>
+              <div>
+                <small>SE AGREGARÁ AL EQUIPO</small>
+                <strong>{trimmedName || "Nombre del integrante"}</strong>
+                <span>
+                  {roleInfo?.short || "Rol sin definir"} · {branchSummary}
+                </span>
+              </div>
+            </div>
+            {formError && (
+              <p className="error member-error" role="alert">
+                {formError}
+              </p>
+            )}
+            <div className="member-buttons">
+              <Button
+                variant="outline"
+                type="button"
+                onClick={() => setOpen(false)}
+              >
+                Cancelar
+              </Button>
+              <Button disabled={!canSubmit}>Agregar integrante</Button>
+            </div>
+          </div>
         </form>
       </Modal>
       <Modal
