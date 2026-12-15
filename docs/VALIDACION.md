@@ -1,4 +1,4 @@
-﻿# Validación del prototipo
+# Validación del prototipo
 
 Fecha: 11 de diciembre de 2026.
 
@@ -29,3 +29,28 @@ Fecha: 11 de diciembre de 2026.
 Son comprobaciones manuales representativas, no una suite E2E exhaustiva. El respeto a movimiento reducido, la pausa al ocultar la pestaña y el aislamiento del recorrido decorativo se revisaron en código. No se simuló la preferencia de movimiento reducido mediante el navegador.
 
 Los datos viven en memoria y se reinician al recargar. No se probaron servicios externos porque no forman parte del prototipo. Los supuestos de permisos y las limitaciones de investigación están en DECISIONES.md.
+
+## Actualización del 15 de diciembre de 2026
+
+- Compilación TypeScript y producción Vite: correcta tras la migración organizacional.
+- Pruebas unitarias: 23 aprobadas. Cubren siete roles, asignaciones por organización/marca/sucursal, restricciones del Superadministrador, escalamiento de solicitudes, aislamiento de stock y configuración entre organizaciones, además de las validaciones comerciales previas.
+- Se conservan los módulos de POS, inventario, caja, compras, clientes, fiados y reportes; la compilación los integra sin errores de tipos.
+- No se logró verificar visualmente esta actualización: el navegador integrado no pudo conectar con el servidor local y la herramienta del navegador de escritorio dejó de responder. Las comprobaciones manuales de la sección anterior corresponden a la implementación previa y no se atribuyen a esta actualización.
+
+## Navegación contextual · 15 de diciembre de 2026
+
+- Compilación TypeScript y producción Vite: correcta.
+- 36 pruebas aprobadas. Las nuevas comprueban los ámbitos iniciales, descenso autorizado de organización a marca y sucursal, marca sin locales, entradas renderizadas de los siete roles, bloqueo de POS al Superadministrador y aparición de selectores solo cuando existe más de una asignación.
+- `git diff --check` sin errores de espacios. No se realizó una nueva inspección visual en navegador por la limitación de acceso local indicada arriba; el diseño se revisó mediante código y renderizado de rutas.
+
+## Portada actualizada · 15 de diciembre de 2026
+
+- La prueba de renderizado de la portada comprueba siete roles, Comercial Barrio Vivo, La Despensa y ausencia del texto antiguo de seis roles.
+- Los productos e indicadores del recorrido visual se derivan de los datos iniciales sin escribir en el estado operativo. La inspección visual en navegador sigue pendiente por el problema de acceso local indicado arriba.
+
+## Entrada, contexto y Configuración · 15 de diciembre de 2026
+
+- Compilación TypeScript y Vite correcta; 39 pruebas aprobadas. Las nuevas pruebas comprueban las siete entradas directas, la vista previa inicial y la diferencia entre edición de Propietario y consulta de Administrador General en Configuración.
+- `git diff --check` sin errores de espacios. La navegación contextual conserva los selectores condicionales comprobados por las pruebas previas.
+- Se intentó abrir la aplicación local en Microsoft Edge; la ventana mostró `ERR_CONNECTION_TIMED_OUT` para `127.0.0.1:5174` aunque Vite estaba activo. Por tanto, no hay inspección visual confirmada de esta iteración, incluida la vista móvil.
+- Configuración sí se verificó en Chrome headless contra `vite preview` a 1440×900, 768×1024 y 390×844. Se corrigió el desborde de los badges «Marca» y «Organización» (medían 37×37 px por una regla aplicada al icono); ahora miden su ancho natural, sin desborde horizontal, sin errores de consola. La vista de consulta de Administrador General también se comprobó.

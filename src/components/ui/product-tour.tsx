@@ -1,4 +1,4 @@
-﻿import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   AnimatePresence,
   motion,
@@ -23,89 +23,50 @@ import {
   Users,
   Wallet,
 } from "lucide-react";
-import { money } from "../../domain";
+import { initialState, money, seedProducts } from "../../domain";
+const PREVIEW_STATE = initialState();
+const PREVIEW_SALES = PREVIEW_STATE.sales.filter(
+  (sale) => sale.status === "Completada",
+);
+const PREVIEW_TOTAL = PREVIEW_SALES.reduce(
+  (total, sale) => total + sale.total,
+  0,
+);
+const PREVIEW_LOW_STOCK = Object.values(PREVIEW_STATE.branches).reduce(
+  (total, branch) =>
+    total +
+    branch.products.filter((product) => product.stock < product.min).length,
+  0,
+);
 const SCENES = [
   {
-    label: "Tu negocio",
-    title: "El día, de un vistazo.",
-    description: "Ventas, caja y pendientes. Todo conectado.",
+    label: "Organización",
+    title: "Todas tus marcas, en una mirada.",
+    description: "Empieza por el conjunto y entra al local que necesites.",
     icon: LayoutDashboard,
   },
   {
-    label: "Tus números",
-    title: "Decide con las cuentas claras.",
-    description: "Identifica qué se vende y qué falta reponer.",
+    label: "Indicadores",
+    title: "Las cuentas claras en cada nivel.",
+    description: "Ventas y stock de la organización, la marca o el local.",
     icon: Wallet,
   },
   {
-    label: "Tu inventario",
+    label: "Inventario",
     title: "Que no falte lo de siempre.",
     description: "Anticípate al stock bajo y a los vencimientos.",
     icon: Package,
   },
   {
-    label: "Tu punto de venta",
+    label: "Punto de venta",
     title: "Una atención más simple.",
     description: "Del producto al vuelto, en unos pocos pasos.",
     icon: ShoppingBasket,
   },
 ] as const;
-const ITEMS = [
-  {
-    name: "Leche entera Colun",
-    unit: "1 L",
-    emoji: "🥛",
-    price: 1290,
-    stock: 8,
-    min: 12,
-    category: "Lácteos",
-  },
-  {
-    name: "Pan marraqueta",
-    unit: "1 kg",
-    emoji: "🥖",
-    price: 2190,
-    stock: 18,
-    min: 5,
-    category: "Panadería",
-  },
-  {
-    name: "Arroz Tucapel",
-    unit: "1 kg",
-    emoji: "🍚",
-    price: 1590,
-    stock: 42,
-    min: 10,
-    category: "Despensa",
-  },
-  {
-    name: "Huevos de campo",
-    unit: "12 unidades",
-    emoji: "🥚",
-    price: 3490,
-    stock: 6,
-    min: 10,
-    category: "Despensa",
-  },
-  {
-    name: "Coca-Cola original",
-    unit: "1,5 L",
-    emoji: "🥤",
-    price: 2690,
-    stock: 32,
-    min: 12,
-    category: "Bebidas",
-  },
-  {
-    name: "Yogur Soprole",
-    unit: "125 g",
-    emoji: "🍓",
-    price: 490,
-    stock: 4,
-    min: 12,
-    category: "Lácteos",
-  },
-];
+const ITEMS = [1, 3, 2, 5, 4, 8].map((id) =>
+  seedProducts.find((product) => product.id === id)!,
+);
 const bars = [24, 36, 32, 51, 45, 69, 61, 84, 72, 95, 78, 88];
 export function ProductTour({
   brandName = "Blueprint",
@@ -117,7 +78,9 @@ export function ProductTour({
   const inView = useInView(ref, { amount: 0.25 });
   const [scene, setScene] = useState(0);
   const [paused, setPaused] = useState(false);
-  const [visible, setVisible] = useState(!document.hidden);
+  const [visible, setVisible] = useState(
+    () => typeof document === "undefined" || !document.hidden,
+  );
   useEffect(() => {
     const onVisibility = () => setVisible(!document.hidden);
     document.addEventListener("visibilitychange", onVisibility);
@@ -153,9 +116,12 @@ export function ProductTour({
             <em>.</em>
           </div>
           <div className="tour-business">
-            <span>DP</span>
+            <span>{scene < 2 ? "BV" : "DP"}</span>
             <div>
-              Almacén Don Pedro<small>Providencia, Santiago</small>
+              {scene < 2 ? "Comercial Barrio Vivo" : "Almacén Don Pedro"}
+              <small>
+                {scene < 2 ? "2 marcas · 4 sucursales" : "Sucursal Providencia"}
+              </small>
             </div>
             <ChevronRight size={12} />
           </div>
@@ -188,9 +154,20 @@ export function ProductTour({
             <p>Las herramientas que tu equipo necesita.</p>
           </div>
           <div className="tour-profile">
-            <span>VL</span>
+            <span>{scene === 3 ? "JM" : scene === 2 ? "DP" : "VL"}</span>
             <div>
-              Vicente López<small>Propietario</small>
+              {scene === 3
+                ? "Javiera Muñoz"
+                : scene === 2
+                  ? "Diego Pérez"
+                  : "Vicente López"}
+              <small>
+                {scene === 3
+                  ? "Cajera"
+                  : scene === 2
+                    ? "Inventario"
+                    : "Propietario"}
+              </small>
             </div>
             <span className="tour-online" />
           </div>
@@ -198,18 +175,20 @@ export function ProductTour({
         <div className="tour-main">
           <div className="tour-topbar">
             <span>
-              Mi negocio <ChevronRight size={12} />{" "}
+              {scene < 2 ? "Organización" : "Almacén Don Pedro"}{" "}
+              <ChevronRight size={12} />{" "}
               <b>
                 {scene === 2
                   ? "Inventario"
                   : scene === 3
                     ? "Punto de venta"
-                    : "Resumen"}
+                    : "Resumen general"}
               </b>
             </span>
             <span className="tour-demo">VISTA DE EJEMPLO</span>
             <span className="tour-branch">
-              <Store size={12} /> Providencia
+              <Store size={12} />{" "}
+              {scene < 2 ? "Todas las marcas" : "Providencia"}
             </span>
           </div>
           <AnimatePresence initial={false} mode="wait">
@@ -238,7 +217,9 @@ export function ProductTour({
               <span className="tour-online" />{" "}
               {scene === 3
                 ? "Stock y caja conectados"
-                : "Tu negocio, en un solo lugar"}
+                : scene < 2
+                  ? "Organización · 2 marcas · 4 sucursales"
+                  : "Inventario por sucursal"}
             </span>
             <span>Datos ficticios · CLP</span>
           </div>
@@ -303,8 +284,9 @@ export function ProductTour({
         </div>
       </div>
       <p className="sr-only">
-        Vista decorativa con datos ficticios de un almacén chileno. Las escenas
-        no realizan ventas ni modifican el inventario de la demostración.
+        Vista decorativa con datos ficticios de una organización chilena con dos
+        marcas y cuatro sucursales. Las escenas no realizan ventas ni modifican
+        el inventario de la demostración.
         {reduced
           ? " La reproducción automática está desactivada por tu preferencia de movimiento reducido."
           : ""}
@@ -317,34 +299,32 @@ function Overview({ focus, reduced }: { focus: boolean; reduced: boolean }) {
     <>
       <div className="tour-heading">
         <div>
-          <small>VIERNES 11 DE DICIEMBRE</small>
-          <h3>
-            ¡Buen día, Vicente! <span>☀️</span>
-          </h3>
-          <p>Un buen día empieza con las cuentas claras.</p>
+          <small>ORGANIZACIÓN · COMERCIAL BARRIO VIVO</small>
+          <h3>Resumen de la organización</h3>
+          <p>Dos marcas y cuatro sucursales, en una mirada.</p>
         </div>
         <div className="tour-fake-button">
-          <PlusMark /> Nueva venta
+          <Store size={13} /> Ver marcas
         </div>
       </div>
       <div className={"tour-metrics " + (focus ? "is-highlighted" : "")}>
         {[
           {
-            label: "Ventas de hoy",
-            value: "$284.590",
-            detail: "+12,8% respecto a ayer",
+            label: "Ventas registradas",
+            value: money(PREVIEW_TOTAL),
+            detail: "En 4 sucursales",
             icon: Wallet,
           },
           {
-            label: "Ventas realizadas",
-            value: "48",
-            detail: "Ticket promedio · $5.929",
+            label: "Transacciones",
+            value: String(PREVIEW_SALES.length),
+            detail: "2 marcas comerciales",
             icon: ShoppingBasket,
           },
           {
             label: "Productos por reponer",
-            value: "3",
-            detail: "Revisa tus existencias",
+            value: String(PREVIEW_LOW_STOCK),
+            detail: "En toda la organización",
             icon: Package,
           },
         ].map((m, i) => (
@@ -360,7 +340,7 @@ function Overview({ focus, reduced }: { focus: boolean; reduced: boolean }) {
             </div>
             <strong>{m.value}</strong>
             <small className={i === 0 ? "positive" : i === 2 ? "warning" : ""}>
-              {i === 0 && <ArrowUpRight size={12} />} {m.detail}
+              {m.detail}
             </small>
           </motion.div>
         ))}
@@ -370,7 +350,7 @@ function Overview({ focus, reduced }: { focus: boolean; reduced: boolean }) {
           <div className="tour-card-heading">
             <strong>El ritmo de tus ventas</strong>
             <span>
-              <i /> Hoy
+              <i /> Serie ilustrativa
             </span>
           </div>
           <div className="tour-chart">
@@ -407,9 +387,9 @@ function Overview({ focus, reduced }: { focus: boolean; reduced: boolean }) {
             </div>
           </div>
           <div className="tour-chart-foot">
-            <span>Tu hora más activa</span>
-            <b>14:00 – 15:00</b>
-            <span>↗ Una buena tarde</span>
+            <span>Vista de ejemplo</span>
+            <b>Por hora</b>
+            <span>Ventas en CLP</span>
           </div>
           {focus && (
             <motion.div
@@ -420,7 +400,7 @@ function Overview({ focus, reduced }: { focus: boolean; reduced: boolean }) {
             >
               <ArrowUpRight size={15} />
               <span>
-                Vas por buen camino<strong>12,8% más que ayer</strong>
+                Mira el conjunto<strong>Baja al detalle de cada local</strong>
               </span>
             </motion.div>
           )}
@@ -428,7 +408,7 @@ function Overview({ focus, reduced }: { focus: boolean; reduced: boolean }) {
         <div className="tour-alerts">
           <div className="tour-card-heading">
             <strong>Por reponer</strong>
-            <span className="tour-count">3</span>
+            <span className="tour-count">{PREVIEW_LOW_STOCK}</span>
           </div>
           {[ITEMS[0], ITEMS[3], ITEMS[5]].map((p) => (
             <div className="tour-alert" key={p.name}>
@@ -436,7 +416,7 @@ function Overview({ focus, reduced }: { focus: boolean; reduced: boolean }) {
               <div>
                 <strong>{p.name}</strong>
                 <small>
-                  Quedan {p.stock} · Mín. {p.min}
+                  Providencia · Quedan {p.stock} · Mín. {p.min}
                 </small>
               </div>
               <ChevronRight size={12} />
@@ -465,7 +445,7 @@ function InventoryScene({ reduced }: { reduced: boolean }) {
     <>
       <div className="tour-heading">
         <div>
-          <small>CADA PRODUCTO EN SU LUGAR</small>
+          <small>ALMACÉN DON PEDRO · PROVIDENCIA</small>
           <h3>Tu inventario, al día.</h3>
           <p>Anticípate a lo que tus vecinos necesitan.</p>
         </div>
@@ -476,12 +456,18 @@ function InventoryScene({ reduced }: { reduced: boolean }) {
       <div className="tour-inventory-summary">
         <span>
           <Package size={15} />
-          <b>124</b> productos
+          <b>{PREVIEW_STATE.branches.Providencia.products.length}</b> productos
         </span>
         <span>
-          <i /> 3 por reponer
+          <i />{" "}
+          {
+            PREVIEW_STATE.branches.Providencia.products.filter(
+              (product) => product.stock < product.min,
+            ).length
+          }{" "}
+          por reponer
         </span>
-        <span>2 próximos a vencer</span>
+        <span>Existencias de Providencia</span>
       </div>
       <div className="tour-inventory-search">
         <Search size={14} />
@@ -545,7 +531,7 @@ function POSScene({ reduced }: { reduced: boolean }) {
     <>
       <div className="tour-heading">
         <div>
-          <small>LISTO PARA ATENDER</small>
+          <small>ALMACÉN DON PEDRO · CAJA 01 · PROVIDENCIA</small>
           <h3>Cerca de tus vecinos.</h3>
           <p>Una venta sencilla, de principio a fin.</p>
         </div>

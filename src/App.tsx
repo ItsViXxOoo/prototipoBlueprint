@@ -26,6 +26,7 @@ import {
 } from "recharts";
 import {
   ArrowRight,
+  ArrowLeft,
   ArrowUpRight,
   ArrowDownToLine,
   Plus,
@@ -60,9 +61,18 @@ import {
   roles,
   modules,
   access,
-  can,
+  canInScope,
+  allowedBranches,
+  canManageRole,
+  approvalRoleForRequest,
+  addProductToBrand,
+  updateBrandProductIdentity,
+  resolveNavigationContext,
+  type NavigationContext,
+  type NavigationSelection,
   money,
   initialState,
+  seedProducts,
   validateCheckout,
   type State,
   type Role,
@@ -90,6 +100,9 @@ type Context = {
   state: State;
   role: Role;
   branch: string;
+  navigation: NavigationContext;
+  selectBrand: (id: string) => void;
+  selectBranch: (id: string) => void;
   update: (fn: (s: State) => void, message: string) => void;
   notify: (s: string) => void;
 };
@@ -198,6 +211,19 @@ export default function App() {
     setState((prev) => {
       const next = structuredClone(prev);
       fn(next);
+      next.requests.forEach((request) => {
+        if (request.status !== "Pendiente" || request.assignedTo) return;
+        const source = next.branches[request.branch];
+        if (!source) return;
+        request.organizationId = source.organizationId;
+        request.brandId = source.brandId;
+        request.assignedTo = approvalRoleForRequest(
+          next,
+          request.by,
+          request.type,
+          request.branch,
+        );
+      });
       next.audit.unshift("Ahora · " + message);
       return next;
     });
@@ -208,6 +234,7 @@ export default function App() {
       <Routes>
         <Route path="/" element={<Landing />} />
         <Route path="/demo" element={<RolePicker />} />
+        <Route path="/app/:role" element={<RoleHomeRedirect />} />
         <Route
           path="/app/:role/:module"
           element={<Workspace state={state} update={update} notify={notify} />}
@@ -237,6 +264,13 @@ export default function App() {
     </>
   );
 }
+function RoleHomeRedirect() {
+  const { role: roleId } = useParams();
+  const role = roles.find((item) => item.id === roleId);
+  return (
+    <Navigate to={role ? `/app/${role.id}/${role.home}` : "/demo"} replace />
+  );
+}
 function Workspace({
   state,
   update,
@@ -249,7 +283,7 @@ function Workspace({
   const params = useParams();
   const role = roles.find((r) => r.id === params.role);
   const mod = modules.find((m) => m.id === params.module);
-  const [chosenBranch, setBranch] = useState("Providencia");
+  const [selection, setSelection] = useState<NavigationSelection>({});
   const [mobile, setMobile] = useState(false);
   const [notifications, setNotifications] = useState(false);
   if (!role) return <Navigate to="/demo" replace />;
@@ -268,13 +302,79 @@ function Workspace({
         </Button>
       </div>
     );
-  const branch =
-    role.id === "owner" || role.id === "superadmin"
-      ? chosenBranch
-      : "Providencia";
+  const summary = ["dashboard", "reportes", "sucursales", "equipo"].includes(
+    mod.id,
+  );
+  const navigation = resolveNavigationContext(
+    state,
+    role.id,
+    selection,
+    summary,
+  );
+  const branch = navigation.activeBranchId;
+  const activeBrandId =
+    navigation.selectedBrandId || state.branches[branch]?.brandId || "";
+  const selectBrand = (id: string) => {
+    setSelection({
+      organizationId: navigation.organizationId,
+      brandId: id,
+      branchId: "",
+    });
+    notify(
+      id
+        ? `Marca activa: ${state.brands.find((brand) => brand.id === id)?.name}`
+        : "Mostrando todas las marcas autorizadas",
+    );
+  };
+  const selectBranch = (id: string) => {
+    setSelection({
+      organizationId: navigation.organizationId,
+      brandId: id ? state.branches[id].brandId : navigation.selectedBrandId,
+      branchId: id,
+    });
+    notify(
+      id
+        ? `Sucursal activa: ${state.branches[id].name}`
+        : "Mostrando todas las sucursales autorizadas",
+    );
+  };
+  const organizationSettings = state.branches[branch]
+    ? state.settingsByOrganization[state.branches[branch].organizationId]
+    : undefined;
+  const contextAlerts = organizationSettings?.lowStock
+    ? navigation.scopeBranchIds.flatMap((id) =>
+        state.branches[id].products
+          .filter((product) => product.stock < product.min)
+          .map((product) => ({ ...product, branchId: id })),
+      )
+    : [];
+  if (role.id !== "superadmin" && !branch && mod.id !== "sucursales")
+    return (
+      <div className="not-found">
+        <ShieldCheck size={42} />
+        <h1>Sin sucursales asignadas</h1>
+        <p>Necesitas una sucursal autorizada para usar este módulo.</p>
+        <Button asChild>
+          <Link to={role.id === "owner" ? "/app/owner/sucursales" : "/demo"}>
+            {role.id === "owner" ? "Administrar sucursales" : "Elegir otro rol"}
+          </Link>
+        </Button>
+      </div>
+    );
   const base = "/app/" + role.id + "/";
   return (
-    <Ctx.Provider value={{ state, role: role.id, branch, update, notify }}>
+    <Ctx.Provider
+      value={{
+        state,
+        role: role.id,
+        branch,
+        navigation,
+        selectBrand,
+        selectBranch,
+        update,
+        notify,
+      }}
+    >
       <div className="workspace">
         <aside className={"sidebar " + (mobile ? "mobile-open" : "")}>
           <div className="sidebar-brand">
@@ -292,11 +392,19 @@ function Workspace({
               <Store size={19} />
             </span>
             <div>
-              <strong>{state.business}</strong>
+              <strong>
+                {role.id === "superadmin"
+                  ? "Blueprint"
+                  : navigation.level === "organization"
+                    ? "Todas las marcas"
+                    : state.brands.find((b) => b.id === activeBrandId)?.name}
+              </strong>
               <small>
                 {role.id === "superadmin"
                   ? "Vista de plataforma"
-                  : "Mi empresa"}
+                  : state.organizations.find(
+                      (o) => o.id === navigation.organizationId,
+                    )?.name}
               </small>
             </div>
           </div>
@@ -322,14 +430,21 @@ function Workspace({
                           {m.id === "autorizaciones" &&
                             state.requests.filter(
                               (q) =>
-                                q.branch === branch && q.status === "Pendiente",
+                                q.status === "Pendiente" &&
+                                q.assignedTo === role.id &&
+                                allowedBranches(state, role.id).includes(
+                                  q.branch,
+                                ),
                             ).length > 0 && (
                               <i className="nav-count">
                                 {
                                   state.requests.filter(
                                     (q) =>
-                                      q.branch === branch &&
-                                      q.status === "Pendiente",
+                                      q.status === "Pendiente" &&
+                                      q.assignedTo === role.id &&
+                                      allowedBranches(state, role.id).includes(
+                                        q.branch,
+                                      ),
                                   ).length
                                 }
                               </i>
@@ -367,35 +482,127 @@ function Workspace({
               <Menu />
             </button>
             <div className="breadcrumb">
-              Mi negocio <ChevronRight size={14} />
+              {role.id === "superadmin" ? "Plataforma" : navigation.label}{" "}
+              <ChevronRight size={14} />
               <strong>{mod.name}</strong>
             </div>
             <div className="header-tools">
               <span className="demo-pill">DEMO</span>
-              <label className="branch-select">
-                <Store size={16} />
-                <StyledSelect
-                  aria-label="Sucursal activa"
-                  value={branch}
-                  disabled={role.id !== "owner" && role.id !== "superadmin"}
-                  onChange={(e) => setBranch(e.target.value)}
+              {role.id !== "superadmin" && branch && (
+                <button
+                  aria-label="Ver notificaciones"
+                  className="notification-button"
+                  onClick={() => setNotifications(true)}
                 >
-                  {Object.keys(state.branches).map((name) => (
-                    <option key={name}>{name}</option>
-                  ))}
-                </StyledSelect>
-              </label>
-              <button
-                aria-label="Ver notificaciones"
-                className="notification-button"
-                onClick={() => setNotifications(true)}
-              >
-                <Bell size={19} />
-                <i />
-              </button>
+                  <Bell size={19} />
+                  {contextAlerts.length > 0 && <i />}
+                </button>
+              )}
               <span className="avatar small">{role.initials}</span>
             </div>
           </header>
+          {role.id !== "superadmin" && (
+            <div className="context-bar" aria-label="Contexto activo">
+              <div className="context-intro" aria-live="polite">
+                <small>{navigation.level === "organization" ? "VISTA DE ORGANIZACIÓN" : navigation.level === "brand" ? "VISTA DE MARCA" : "SUCURSAL ACTIVA"}</small>
+                <strong>{navigation.label}</strong>
+              </div>
+              <div className="context-path">
+              <span className="context-level">
+                <strong>Organización</strong>
+                {navigation.organizationIds.length > 1 ? (
+                  <StyledSelect
+                    aria-label="Organización activa"
+                    value={navigation.organizationId}
+                    onChange={(e) => {
+                      setSelection({ organizationId: e.target.value });
+                      notify(`Organización activa: ${state.organizations.find((organization) => organization.id === e.target.value)?.name}`);
+                    }}
+                  >
+                    {navigation.organizationIds.map((id) => (
+                      <option key={id} value={id}>
+                        {
+                          state.organizations.find(
+                            (organization) => organization.id === id,
+                          )?.name
+                        }
+                      </option>
+                    ))}
+                  </StyledSelect>
+                ) : (
+                  <span>
+                    {
+                      state.organizations.find(
+                        (organization) =>
+                          organization.id === navigation.organizationId,
+                      )?.name
+                    }
+                  </span>
+                )}
+              </span>
+              <ChevronRight size={14} aria-hidden="true" />
+              <span className="context-level">
+                <strong>Marca</strong>
+                {navigation.brandIds.length > 1 ? (
+                  <StyledSelect
+                    aria-label="Marca comercial activa"
+                    value={summary ? navigation.selectedBrandId : activeBrandId}
+                    onChange={(e) => selectBrand(e.target.value)}
+                  >
+                    {summary && role.id === "owner" && (
+                      <option value="">Todas las marcas</option>
+                    )}
+                    {navigation.brandIds.map((id) => (
+                      <option key={id} value={id}>
+                        {state.brands.find((brand) => brand.id === id)?.name}
+                      </option>
+                    ))}
+                  </StyledSelect>
+                ) : (
+                  <span>
+                    {state.brands.find((brand) => brand.id === activeBrandId)
+                      ?.name || "Sin marca"}
+                  </span>
+                )}
+              </span>
+              {(navigation.selectedBrandId ||
+                !summary ||
+                navigation.selectedBranchId) && (
+                <>
+                  <ChevronRight size={14} aria-hidden="true" />
+                  <span className="context-level">
+                    <strong>Sucursal</strong>
+                    {navigation.branchIds.length > 1 ? (
+                      <StyledSelect
+                        aria-label="Sucursal activa"
+                        value={summary ? navigation.selectedBranchId : branch}
+                        onChange={(e) => selectBranch(e.target.value)}
+                      >
+                        {summary &&
+                          (role.id === "owner" ||
+                            role.id === "generalAdmin") && (
+                            <option value="">Todas las sucursales</option>
+                          )}
+                        {navigation.branchIds.map((id) => (
+                          <option key={id} value={id}>
+                            {state.branches[id].name}
+                          </option>
+                        ))}
+                      </StyledSelect>
+                    ) : (
+                      <span>
+                        {state.branches[branch]?.name || "Sin sucursal"}
+                      </span>
+                    )}
+                  </span>
+                </>
+              )}
+              </div>
+              {summary && (navigation.selectedBranchId || (role.id === "owner" && navigation.selectedBrandId)) && <button type="button" className="context-back" onClick={() => navigation.selectedBranchId ? selectBranch("") : selectBrand("")}>
+                <ArrowLeft size={14} /> {navigation.selectedBranchId ? "Ver toda la marca" : "Ver organización"}
+              </button>}
+            </div>
+          )}
           <main className="app-content" key={role.id + branch}>
             <ModuleView module={mod.id} />
           </main>
@@ -413,32 +620,35 @@ function Workspace({
         onClose={() => setNotifications(false)}
       >
         <div className="notification-list">
-          {state.branches[branch].products
-            .filter((p) => state.settings.lowStock && p.stock < p.min)
-            .map((p) => (
-              <Link
-                key={p.id}
-                onClick={() => setNotifications(false)}
-                to={base + "inventario"}
-              >
-                <span className="product-emoji">{p.emoji}</span>
-                <div>
-                  <strong>{p.name}</strong>
-                  <p>
-                    Quedan {p.stock} unidades. Mínimo: {p.min}.
-                  </p>
-                </div>
-                <ChevronRight size={16} />
-              </Link>
-            ))}
-          {(!state.settings.lowStock ||
-            state.branches[branch].products.every((p) => p.stock >= p.min)) && (
+          {contextAlerts.map((p) => (
+            <Link
+              key={p.branchId + ":" + p.id}
+              onClick={() => {
+                selectBranch(p.branchId);
+                setNotifications(false);
+              }}
+              to={base + "inventario"}
+            >
+              <span className="product-emoji">{p.emoji}</span>
+              <div>
+                <strong>{p.name}</strong>
+                <p>
+                  {state.branches[p.branchId].name} · Quedan {p.stock} unidades.
+                  Mínimo: {p.min}.
+                </p>
+              </div>
+              <ChevronRight size={16} />
+            </Link>
+          ))}
+          {contextAlerts.length === 0 && (
             <Empty
               title={
-                state.settings.lowStock ? "Todo al día" : "Avisos desactivados"
+                organizationSettings?.lowStock
+                  ? "Todo al día"
+                  : "Avisos desactivados"
               }
               text={
-                state.settings.lowStock
+                organizationSettings?.lowStock
                   ? "No hay alertas de reposición."
                   : "Puedes reactivarlos desde Configuración."
               }
@@ -540,10 +750,19 @@ function Chart() {
   );
 }
 function Dashboard() {
-  const { state, role, branch } = useApp();
+  const { state, role, branch, navigation, selectBrand, selectBranch } =
+    useApp();
   const [period, setPeriod] = useState("Hoy");
-  const products = state.branches[branch].products;
-  const sales = state.sales.filter((s) => s.branch === branch);
+  const currentBranch = state.branches[branch];
+  const summaryBranches = navigation.scopeBranchIds;
+  const products = summaryBranches.flatMap((id) =>
+    state.branches[id].products.map((product) => ({
+      ...product,
+      branchId: id,
+      branchName: state.branches[id].name,
+    })),
+  );
+  const sales = state.sales.filter((s) => summaryBranches.includes(s.branch));
   const total = sales
     .filter((s) => s.status === "Completada")
     .reduce((n, s) => n + s.total, 0);
@@ -551,11 +770,13 @@ function Dashboard() {
     <>
       <Heading
         title={
-          role === "owner" ? "¡Buen día, Vicente! ☀️" : "Tu sucursal, al día"
+          navigation.level === "organization"
+            ? "Resumen de la organización"
+            : navigation.level === "brand"
+              ? "Resumen de la marca"
+              : "Tu sucursal, al día"
         }
-        description={
-          "Esto es lo que pasa en " + state.business + " · " + branch + "."
-        }
+        description={"Esto es lo que pasa en " + navigation.label + "."}
       >
         <StyledSelect
           aria-label="Período del resumen"
@@ -567,16 +788,27 @@ function Dashboard() {
         </StyledSelect>
         <Button asChild>
           <Link to={"/app/" + role + "/pos"}>
-            <Plus size={16} /> Nueva venta
+            <Plus size={16} /> Vender en {currentBranch.name}
           </Link>
         </Button>
       </Heading>
+      {(role === "owner" || role === "generalAdmin") && (
+        <div className="info-banner">
+          <Store size={17} /> {navigation.label}
+          {" · "}
+          {summaryBranches.length} sucursales autorizadas · {money(total)} en
+          ventas registradas.
+          <Link to={`/app/${role}/reportes`}>Ver reportes consolidados</Link>
+        </div>
+      )}
       <div className="date-line">
-        <CalendarDays size={14} /> Viernes, 11 de diciembre de 2026{" "}
+        <CalendarDays size={14} />{" "}
+        {new Intl.DateTimeFormat("es-CL", {
+          dateStyle: "full",
+          timeZone: "America/Santiago",
+        }).format(new Date())}{" "}
         <span>•</span>{" "}
-        {period === "Hoy"
-          ? "Resumen de hoy"
-          : "Semana del 7 al 11 de diciembre"}
+        {period === "Hoy" ? "Resumen de hoy" : "Semana ilustrativa"}
       </div>
       <div className="metrics">
         <Metric
@@ -584,7 +816,7 @@ function Dashboard() {
           value={money(total + (period === "Hoy" ? 0 : 1249800))}
           detail={
             period === "Hoy"
-              ? "Operaciones de esta sucursal"
+              ? `Operaciones de ${navigation.label}`
               : "Incluye histórico de ejemplo"
           }
           icon={<Wallet />}
@@ -606,13 +838,92 @@ function Dashboard() {
           title="Fiados pendientes"
           value={money(
             state.customers
-              .filter((c) => c.branch === branch)
+              .filter((c) => summaryBranches.includes(c.branch))
               .reduce((n, c) => n + c.debt, 0),
           )}
           detail="Saldos de tus clientes"
           icon={<Users />}
         />
       </div>
+      {navigation.level === "organization" && (
+        <section className="panel section-space">
+          <div className="panel-heading">
+            <div>
+              <h2>Marcas comerciales</h2>
+              <p>Resultados de las marcas de esta organización.</p>
+            </div>
+          </div>
+          {navigation.brandIds.map((id) => {
+            const brand = state.brands.find((item) => item.id === id)!;
+            const brandBranches = summaryBranches.filter(
+              (branchId) => state.branches[branchId].brandId === id,
+            );
+            const brandTotal = sales
+              .filter(
+                (sale) =>
+                  brandBranches.includes(sale.branch) &&
+                  sale.status === "Completada",
+              )
+              .reduce((sum, sale) => sum + sale.total, 0);
+            return (
+              <div className="request-row" key={id}>
+                <Store size={19} />
+                <div>
+                  <strong>{brand.name}</strong>
+                  <p>
+                    {brandBranches.length} sucursales · {money(brandTotal)} en
+                    ventas
+                  </p>
+                </div>
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={() => selectBrand(id)}
+                >
+                  Ver marca
+                </Button>
+              </div>
+            );
+          })}
+        </section>
+      )}
+      {navigation.level === "brand" && (
+        <section className="panel section-space">
+          <div className="panel-heading">
+            <div>
+              <h2>Sucursales de la marca</h2>
+              <p>Selecciona un local para revisar su operación.</p>
+            </div>
+          </div>
+          {summaryBranches.map((id) => (
+            <div className="request-row" key={id}>
+              <Store size={19} />
+              <div>
+                <strong>{state.branches[id].name}</strong>
+                <p>
+                  {money(
+                    sales
+                      .filter(
+                        (sale) =>
+                          sale.branch === id && sale.status === "Completada",
+                      )
+                      .reduce((sum, sale) => sum + sale.total, 0),
+                  )}{" "}
+                  en ventas · Caja{" "}
+                  {state.branches[id].open ? "abierta" : "cerrada"}
+                </p>
+              </div>
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={() => selectBranch(id)}
+              >
+                Ver sucursal
+              </Button>
+            </div>
+          ))}
+        </section>
+      )}
       <div className="dashboard-grid">
         <section className="panel">
           <div className="panel-heading">
@@ -640,12 +951,16 @@ function Dashboard() {
             .filter((p) => p.stock < p.min)
             .slice(0, 3)
             .map((p) => (
-              <Link to={"/app/" + role + "/inventario"} key={p.id}>
+              <Link
+                to={"/app/" + role + "/inventario"}
+                key={p.branchId + ":" + p.id}
+                onClick={() => selectBranch(p.branchId)}
+              >
                 <span className="product-emoji">{p.emoji}</span>
                 <div>
                   <strong>{p.name}</strong>
                   <small>
-                    Quedan {p.stock} · Mínimo {p.min}
+                    {p.branchName} · Quedan {p.stock} · Mínimo {p.min}
                   </small>
                 </div>
                 <ChevronRight size={16} />
@@ -794,6 +1109,12 @@ function Inventory() {
   const [mode, setMode] = useState("");
   const [error, setError] = useState("");
   const ps = state.branches[branch].products;
+  const incomingTransfers = state.requests.filter(
+    (request) =>
+      request.type === "transferencia" &&
+      request.destinationBranchId === branch &&
+      request.status === "En tránsito",
+  );
   const filtered = ps
     .filter(
       (p) =>
@@ -817,7 +1138,7 @@ function Inventory() {
         title="Inventario"
         description="Cada producto en su lugar. Cada existencia, bajo control."
       >
-        {can(role, "catalog") && (
+        {canInScope(state, role, "catalog", branch) && (
           <Button
             onClick={() => {
               setMode("nuevo");
@@ -828,6 +1149,59 @@ function Inventory() {
           </Button>
         )}
       </Heading>
+      {incomingTransfers.length > 0 &&
+        canInScope(state, role, "stock", branch) && (
+          <section className="panel section-space">
+            <div className="panel-heading">
+              <h2>Traslados por recibir</h2>
+            </div>
+            {incomingTransfers.map((request) => (
+              <div className="request-row" key={request.id}>
+                <Package size={20} />
+                <div>
+                  <strong>{request.title}</strong>
+                  <p>
+                    {request.quantity} unidades desde{" "}
+                    {state.branches[request.branch]?.name}
+                  </p>
+                </div>
+                <Button
+                  variant="outline"
+                  onClick={() =>
+                    update((s) => {
+                      const transfer = s.requests.find(
+                        (r) => r.id === request.id,
+                      );
+                      if (
+                        !transfer ||
+                        transfer.status !== "En tránsito" ||
+                        !transfer.destinationBranchId
+                      )
+                        return;
+                      const sourceProduct = s.branches[
+                        transfer.branch
+                      ].products.find((p) => p.id === transfer.productId);
+                      if (!sourceProduct) return;
+                      const destination =
+                        s.branches[transfer.destinationBranchId];
+                      let destinationProduct = destination.products.find(
+                        (p) => p.id === sourceProduct.id,
+                      );
+                      if (!destinationProduct) {
+                        destinationProduct = { ...sourceProduct, stock: 0 };
+                        destination.products.push(destinationProduct);
+                      }
+                      destinationProduct.stock += transfer.quantity || 0;
+                      transfer.status = "Recibida";
+                    }, "Traslado recibido y stock actualizado")
+                  }
+                >
+                  Confirmar recepción
+                </Button>
+              </div>
+            ))}
+          </section>
+        )}
       <div className="inventory-summary">
         <span>
           <Package size={18} />
@@ -846,7 +1220,7 @@ function Inventory() {
           próximos a vencer
         </span>
       </div>
-      {!can(role, "stock") && (
+      {!canInScope(state, role, "stock", branch) && (
         <div className="info-banner">
           <ShieldCheck size={16} /> Acceso de consulta: puedes revisar precios y
           existencias.
@@ -1014,7 +1388,7 @@ function Inventory() {
                 Stock mínimo<strong>{selected.min} unidades</strong>
               </span>
             </div>
-            {can(role, "catalog") && (
+            {canInScope(state, role, "catalog", branch) && (
               <Button
                 variant="outline"
                 className="full"
@@ -1026,7 +1400,7 @@ function Inventory() {
                 Editar producto y precio
               </Button>
             )}
-            {can(role, "stock") && (
+            {canInScope(state, role, "stock", branch) && (
               <div className="action-grid">
                 {["conteo", "merma", "transferencia", "ajuste"].map((m) => (
                   <Button key={m} variant="outline" onClick={() => setMode(m)}>
@@ -1052,10 +1426,21 @@ function Inventory() {
               const f = new FormData(e.currentTarget);
               const qty = Number(f.get("qty"));
               const reason = String(f.get("reason") || "");
+              const destinationBranchId = String(
+                f.get("destinationBranchId") || "",
+              );
               if (mode === "nuevo") {
-                if (!can(role, "catalog")) return;
+                if (!canInScope(state, role, "catalog", branch)) return;
                 const price = Number(f.get("price"));
-                if (ps.some((p) => p.code === String(f.get("code")))) {
+                if (
+                  Object.values(state.branches).some(
+                    (candidate) =>
+                      candidate.brandId === state.branches[branch].brandId &&
+                      candidate.products.some(
+                        (p) => p.code === String(f.get("code")),
+                      ),
+                  )
+                ) {
                   setError("Ese código de barras ya existe.");
                   return;
                 }
@@ -1064,7 +1449,7 @@ function Inventory() {
                   return;
                 }
                 update((s) => {
-                  s.branches[branch].products.push({
+                  addProductToBrand(s, branch, {
                     id: Date.now(),
                     name: String(f.get("name")).trim(),
                     category: String(f.get("category")),
@@ -1081,7 +1466,18 @@ function Inventory() {
                 setMode("");
                 return;
               }
-              if (!selected || !can(role, "stock")) return;
+              if (!selected || !canInScope(state, role, "stock", branch))
+                return;
+              if (
+                mode === "transferencia" &&
+                (!destinationBranchId ||
+                  destinationBranchId === branch ||
+                  state.branches[destinationBranchId]?.brandId !==
+                    state.branches[branch].brandId)
+              ) {
+                setError("Selecciona otra sucursal de la misma marca.");
+                return;
+              }
               if (
                 !Number.isInteger(qty) ||
                 qty < 0 ||
@@ -1121,6 +1517,8 @@ function Inventory() {
                   type: mode,
                   productId: selected.id,
                   quantity: qty,
+                  destinationBranchId:
+                    mode === "transferencia" ? destinationBranchId : undefined,
                   status: "Pendiente",
                   by: role,
                 });
@@ -1198,20 +1596,35 @@ function Inventory() {
               />
             </Field>
             {mode !== "nuevo" && (
-              <Field label="Motivo del movimiento">
-                <textarea
-                  name="reason"
-                  required
-                  minLength={5}
-                  placeholder={
-                    mode === "transferencia"
-                      ? "Destino: " +
-                        (branch === "Providencia" ? "Ñuñoa" : "Providencia") +
-                        ". Describe el motivo."
-                      : "Describe la diferencia o el motivo del movimiento."
-                  }
-                />
-              </Field>
+              <>
+                {mode === "transferencia" && (
+                  <Field label="Sucursal de destino">
+                    <StyledSelect name="destinationBranchId" required>
+                      <option value="">Seleccionar sucursal</option>
+                      {Object.entries(state.branches)
+                        .filter(
+                          ([id, destination]) =>
+                            id !== branch &&
+                            destination.brandId ===
+                              state.branches[branch].brandId,
+                        )
+                        .map(([id, destination]) => (
+                          <option key={id} value={id}>
+                            {destination.name}
+                          </option>
+                        ))}
+                    </StyledSelect>
+                  </Field>
+                )}
+                <Field label="Motivo del movimiento">
+                  <textarea
+                    name="reason"
+                    required
+                    minLength={5}
+                    placeholder="Describe la diferencia o el motivo del movimiento."
+                  />
+                </Field>
+              </>
             )}
             {error && (
               <p role="alert" className="error">
@@ -1260,7 +1673,8 @@ function POS() {
       r.type === "descuento" &&
       r.status === "Aprobada",
   );
-  const canDiscount = can(role, "approve") || !!discountAuthorization;
+  const canDiscount =
+    canInScope(state, role, "approve", branch) || !!discountAuthorization;
   const b = state.branches[branch];
   const creditAuthorization = state.requests.find(
     (r) =>
@@ -1269,7 +1683,8 @@ function POS() {
       r.by === role &&
       r.status === "Aprobada",
   );
-  const canCredit = can(role, "credit") || !!creditAuthorization;
+  const canCredit =
+    canInScope(state, role, "credit", branch) || !!creditAuthorization;
   const subtotal = Object.entries(cart).reduce(
     (n, [id, qty]) =>
       n + (b.products.find((p) => p.id === +id)?.price ?? 0) * qty,
@@ -1289,7 +1704,7 @@ function POS() {
     setCart({ ...cart, [p.id]: (cart[p.id] || 0) + 1 });
   };
   const complete = () => {
-    if (!can(role, "sale") || !b.open) {
+    if (!canInScope(state, role, "sale", branch) || !b.open) {
       setError("La caja debe estar abierta.");
       return;
     }
@@ -1665,7 +2080,12 @@ function POS() {
                 {receipt.id} · {receipt.method}
               </p>
               <p>
-                {state.business} · {branch}
+                {
+                  state.brands.find(
+                    (brand) => brand.id === state.branches[branch].brandId,
+                  )?.name
+                }{" "}
+                · {state.branches[branch].name}
               </p>
               {receipt.items.map((i) => (
                 <div key={i.id}>
@@ -1680,7 +2100,13 @@ function POS() {
                 <p>Descuento aplicado: -{money(receipt.discount!)}</p>
               )}
               <small>COMPROBANTE SIMULADO · SIN VALIDEZ TRIBUTARIA</small>
-              <p>{state.settings.receipt}</p>
+              <p>
+                {
+                  state.settingsByOrganization[
+                    state.branches[branch].organizationId
+                  ].receipt
+                }
+              </p>
             </div>
             <Button className="full" onClick={() => setReceipt(null)}>
               Nueva venta <ArrowRight size={16} />
@@ -2108,11 +2534,12 @@ function Approvals() {
   const [selected, setSelected] = useState<number | null>(null);
   const [error, setError] = useState("");
   const list = state.requests.filter(
-    (r) => r.branch === branch && (can(role, "approve") || r.by === role),
+    (r) => r.branch === branch && (r.assignedTo === role || r.by === role),
   );
   const current = state.requests.find((r) => r.id === selected);
-  const allowed = (type: string) =>
-    can(role, "approve") &&
+  const allowed = (type: string, assignedTo?: Role) =>
+    canInScope(state, role, "approve", branch) &&
+    assignedTo === role &&
     (role !== "supervisor" ||
       ["incidencia", "descuento", "fiado", "ingreso", "retiro"].includes(
         type,
@@ -2122,7 +2549,7 @@ function Approvals() {
     <>
       <Heading
         title={
-          can(role, "approve")
+          canInScope(state, role, "approve", branch)
             ? "Autorizaciones e incidencias"
             : "Mis solicitudes"
         }
@@ -2168,7 +2595,7 @@ function Approvals() {
               >
                 {r.status}
               </Tag>
-              {r.status === "Pendiente" && allowed(r.type) && (
+              {r.status === "Pendiente" && allowed(r.type, r.assignedTo) && (
                 <Button
                   variant="outline"
                   size="sm"
@@ -2234,7 +2661,7 @@ function Approvals() {
               e.preventDefault();
               const f = new FormData(e.currentTarget);
               const approve = f.get("decision") === "Aprobar";
-              if (!allowed(current.type)) return;
+              if (!allowed(current.type, current.assignedTo)) return;
               if (approve && current.type.startsWith("venta:")) {
                 const sale = state.sales.find(
                   (x) => x.id === current.type.split(":")[1],
@@ -2294,6 +2721,18 @@ function Approvals() {
               }
               if (
                 approve &&
+                current.type === "transferencia" &&
+                (!current.destinationBranchId ||
+                  state.branches[current.destinationBranchId]?.brandId !==
+                    state.branches[branch].brandId)
+              ) {
+                setError(
+                  "El destino del traslado ya no pertenece a esta marca.",
+                );
+                return;
+              }
+              if (
+                approve &&
                 current.type === "retiro" &&
                 (current.quantity ?? 0) >
                   state.branches[branch].fund + state.branches[branch].cash
@@ -2314,17 +2753,8 @@ function Approvals() {
                       product.stock = r.quantity;
                     if (r.type === "merma") product.stock -= r.quantity;
                     if (r.type === "transferencia") {
-                      const destination =
-                        branch === "Providencia" ? "Ñuñoa" : "Providencia";
-                      let dest = s.branches[destination].products.find(
-                        (x) => x.id === product.id,
-                      );
-                      if (!dest) {
-                        dest = { ...product, stock: 0 };
-                        s.branches[destination].products.push(dest);
-                      }
                       product.stock -= r.quantity;
-                      dest.stock += r.quantity;
+                      r.status = "En tránsito";
                     }
                   }
                   if (r.type === "reposicion" && r.productId && r.quantity) {
@@ -2420,7 +2850,7 @@ function Customers() {
         title="Clientes y fiados"
         description="La confianza del barrio, con cuentas claras."
       >
-        {can(role, "customer") && (
+        {canInScope(state, role, "customer", branch) && (
           <Button
             onClick={() => {
               setModal(0);
@@ -2433,7 +2863,7 @@ function Customers() {
       </Heading>
       <div className="info-banner">
         <Users size={18} />{" "}
-        {can(role, "credit")
+        {canInScope(state, role, "credit", branch)
           ? "Puedes gestionar fiados dentro del límite de cada cliente."
           : "Puedes consultar saldos y registrar abonos autorizados; los fiados requieren al supervisor."}
       </div>
@@ -2506,7 +2936,7 @@ function Customers() {
               return;
             }
             if (modal === 0) {
-              if (!can(role, "customer")) return;
+              if (!canInScope(state, role, "customer", branch)) return;
               update((s) => {
                 s.customers.push({
                   id: Date.now(),
@@ -2590,7 +3020,9 @@ function Purchases() {
           }}
         >
           <Plus size={16} />{" "}
-          {can(role, "purchase") ? "Crear pedido" : "Solicitar reposición"}
+          {canInScope(state, role, "purchase", branch)
+            ? "Crear pedido"
+            : "Solicitar reposición"}
         </Button>
       </Heading>
       <section className="panel">
@@ -2665,7 +3097,7 @@ function Purchases() {
                       </Tag>
                     </td>
                     <td>
-                      {can(role, "receive") && (
+                      {canInScope(state, role, "receive", branch) && (
                         <Button
                           variant="outline"
                           size="sm"
@@ -2695,7 +3127,7 @@ function Purchases() {
       <Modal
         title={
           modal === 0
-            ? can(role, "purchase")
+            ? canInScope(state, role, "purchase", branch)
               ? "Crear pedido a proveedor"
               : "Solicitar reposición"
             : "Registrar productos recibidos"
@@ -2713,7 +3145,7 @@ function Purchases() {
               return;
             }
             if (modal === 0) {
-              if (can(role, "purchase"))
+              if (canInScope(state, role, "purchase", branch))
                 update((s) => {
                   s.purchases.unshift({
                     id: Date.now(),
@@ -2824,7 +3256,7 @@ function Purchases() {
           )}
           <Button className="full">
             {modal === 0
-              ? can(role, "purchase")
+              ? canInScope(state, role, "purchase", branch)
                 ? "Crear pedido"
                 : "Enviar solicitud de reposición"
               : "Registrar recepción"}
@@ -2844,7 +3276,7 @@ function Calendar() {
         title="Calendario"
         description="Anticípate a las entregas, vencimientos y tareas de tu negocio."
       >
-        {can(role, "event") && (
+        {canInScope(state, role, "event", branch) && (
           <Button onClick={() => setModal(true)}>
             <Plus size={16} /> Nueva actividad
           </Button>
@@ -2930,7 +3362,7 @@ function Calendar() {
         <form
           onSubmit={(e) => {
             e.preventDefault();
-            if (!can(role, "event")) return;
+            if (!canInScope(state, role, "event", branch)) return;
             const f = new FormData(e.currentTarget);
             update((s) => {
               s.events.push({
@@ -2973,14 +3405,32 @@ function Calendar() {
   );
 }
 function Reports() {
-  const { state, role, branch } = useApp();
+  const { state, role, navigation } = useApp();
   const [period, setPeriod] = useState("Hoy");
   const inventory = role === "inventory";
+  const scopeBranches = navigation.scopeBranchIds;
+  const scopeLabel = navigation.label;
   const sales = state.sales.filter(
-    (s) => s.branch === branch && (role !== "cashier" || s.cashier === role),
+    (s) =>
+      scopeBranches.includes(s.branch) &&
+      (role !== "cashier" || s.cashier === role),
   );
   const completed = sales.filter((s) => s.status === "Completada");
-  const products = state.branches[branch].products;
+  const products = Array.from(
+    scopeBranches
+      .reduce((result, id) => {
+        state.branches[id].products.forEach((product) => {
+          const key = `${state.branches[id].brandId}:${product.code}`;
+          const existing = result.get(key);
+          if (existing) {
+            existing.stock += product.stock;
+            existing.min += product.min;
+          } else result.set(key, { ...product, reportKey: key });
+        });
+        return result;
+      }, new Map<string, Product & { reportKey: string }>())
+      .values(),
+  );
   return (
     <>
       <Heading
@@ -2988,7 +3438,7 @@ function Reports() {
         description={
           role === "cashier"
             ? "Solo las ventas de tu turno y usuario."
-            : "Información para tomar mejores decisiones en " + branch + "."
+            : "Información para tomar mejores decisiones en " + scopeLabel + "."
         }
       >
         <StyledSelect
@@ -3006,12 +3456,17 @@ function Reports() {
               "reporte-demo.csv",
               inventory
                 ? [
-                    ["Producto", "Stock", "Mínimo"],
+                    ["Producto", "Stock del ámbito", "Mínimo del ámbito"],
                     ...products.map((p) => [p.name, p.stock, p.min]),
                   ]
                 : [
-                    ["Venta", "Total", "Medio"],
-                    ...sales.map((s) => [s.id, s.total, s.method]),
+                    ["Venta", "Sucursal", "Total", "Medio"],
+                    ...sales.map((s) => [
+                      s.id,
+                      state.branches[s.branch]?.name || s.branch,
+                      s.total,
+                      s.method,
+                    ]),
                   ],
             )
           }
@@ -3020,12 +3475,12 @@ function Reports() {
         </Button>
       </Heading>
       <div className="info-banner">
-        Ámbito: {branch} ·{" "}
+        Ámbito: {scopeLabel} ·{" "}
         {inventory
           ? "Stock y logística"
           : role === "cashier"
             ? "Ventas propias"
-            : "Ventas de la sucursal"}{" "}
+            : "Ventas del ámbito autorizado"}{" "}
         · {period}. La serie horaria es ilustrativa; las tablas reflejan tus
         operaciones locales.
       </div>
@@ -3047,7 +3502,8 @@ function Reports() {
             title="Recepciones pendientes"
             value={String(
               state.purchases.filter(
-                (p) => p.branch === branch && p.status !== "Recibido",
+                (p) =>
+                  scopeBranches.includes(p.branch) && p.status !== "Recibido",
               ).length,
             )}
             detail="Pedidos por completar"
@@ -3093,7 +3549,7 @@ function Reports() {
         {inventory ? (
           <div className="stock-bars">
             {products.map((p) => (
-              <div key={p.id}>
+              <div key={p.reportKey}>
                 <span>{p.name}</span>
                 <div>
                   <i
@@ -3120,15 +3576,28 @@ function Reports() {
   );
 }
 function Branches() {
-  const { state, role, branch, update } = useApp();
+  const { state, role, navigation, update } = useApp();
   const [edit, setEdit] = useState<string | null>(null);
+  const [createBrand, setCreateBrand] = useState(false);
+  const [createEntity, setCreateEntity] = useState(false);
   const [error, setError] = useState("");
-  const writable = role === "owner" || role === "superadmin";
+  const writable = role === "owner";
+  const visibleBranches = navigation.scopeBranchIds;
+  const organizationId = navigation.organizationId;
+  const visibleBrands = state.brands.filter(
+    (brand) =>
+      brand.organizationId === organizationId &&
+      (!navigation.selectedBrandId ||
+        brand.id === navigation.selectedBrandId) &&
+      (role === "owner" ||
+        state.assignments[role].brandIds.includes(brand.id) ||
+        visibleBranches.some((id) => state.branches[id].brandId === brand.id)),
+  );
   return (
     <>
       <Heading
         title="Sucursales"
-        description="Cada local tiene su ritmo. Tu negocio tiene una sola dirección."
+        description="Consulta los locales de tus marcas autorizadas."
       >
         {writable && (
           <Button
@@ -3141,6 +3610,58 @@ function Branches() {
           </Button>
         )}
       </Heading>
+      <section className="panel section-space">
+        <div className="panel-heading">
+          <div>
+            <h2>
+              {
+                state.organizations.find(
+                  (organization) => organization.id === organizationId,
+                )?.name
+              }
+            </h2>
+            <p>Marcas comerciales y sucursales autorizadas</p>
+          </div>
+          {writable && (
+            <Button variant="outline" onClick={() => setCreateBrand(true)}>
+              <Plus size={16} /> Nueva marca
+            </Button>
+          )}
+        </div>
+        {visibleBrands.map((brand) => (
+          <div className="request-row" key={brand.id}>
+            <Store size={19} />
+            <div>
+              <strong>{brand.name}</strong>
+              <p>
+                {
+                  Object.values(state.branches).filter(
+                    (item) => item.brandId === brand.id,
+                  ).length
+                }{" "}
+                sucursales
+              </p>
+            </div>
+          </div>
+        ))}
+        {writable && (
+          <div className="request-row">
+            <ShieldCheck size={19} />
+            <div>
+              <strong>Empresas y contribuyentes</strong>
+              <p>
+                {state.legalEntities
+                  .filter((entity) => entity.organizationId === organizationId)
+                  .map((entity) => entity.name)
+                  .join(" · ")}
+              </p>
+            </div>
+            <Button variant="outline" onClick={() => setCreateEntity(true)}>
+              Agregar empresa
+            </Button>
+          </div>
+        )}
+      </section>
       {!writable && (
         <div className="info-banner">
           Acceso a la sucursal asignada. La estructura empresarial la administra
@@ -3149,16 +3670,28 @@ function Branches() {
       )}
       <div className="branch-grid">
         {Object.entries(state.branches)
-          .filter(([name]) => writable || name === branch)
+          .filter(([id]) => visibleBranches.includes(id))
           .map(([name, b], i) => (
             <article className="panel branch-card" key={name}>
               <div className={"branch-art branch-art-" + i}>
                 <Store size={55} />
-                <span>{state.business.toUpperCase()}</span>
+                <span>
+                  {state.brands
+                    .find((brand) => brand.id === b.brandId)
+                    ?.name.toUpperCase()}
+                </span>
               </div>
               <div>
                 <Tag tone="green">Sucursal activa</Tag>
-                <h2>{name}</h2>
+                <h2>{b.name}</h2>
+                <p>
+                  {state.brands.find((brand) => brand.id === b.brandId)?.name} ·{" "}
+                  {
+                    state.legalEntities.find(
+                      (entity) => entity.id === b.legalEntityId,
+                    )?.name
+                  }
+                </p>
                 <p>{b.address || "Dirección de demostración"} · Santiago</p>
                 <div className="detail-grid">
                   <span>
@@ -3185,8 +3718,22 @@ function Branches() {
             </article>
           ))}
       </div>
+      {visibleBranches.length === 0 && (
+        <Empty
+          title="Esta marca aún no tiene sucursales"
+          text={
+            writable
+              ? "Crea el primer local para comenzar a operar."
+              : "Solicita al propietario que asigne o cree una sucursal."
+          }
+        />
+      )}
       <Modal
-        title={edit === "" ? "Crear sucursal" : "Sucursal · " + edit}
+        title={
+          edit === ""
+            ? "Crear sucursal"
+            : "Sucursal · " + (state.branches[edit || ""]?.name || "")
+        }
         open={edit !== null}
         onClose={() => setEdit(null)}
       >
@@ -3196,16 +3743,51 @@ function Branches() {
               e.preventDefault();
               if (!writable) return;
               const f = new FormData(e.currentTarget);
-              const name = edit || String(f.get("name")).trim();
-              if (!edit && state.branches[name]) {
-                setError("Ya existe una sucursal con ese nombre.");
+              const name = String(f.get("name") || "").trim();
+              const brandId = String(f.get("brandId") || "");
+              const legalEntityId = String(f.get("legalEntityId") || "");
+              const selectedOrganizationId = edit
+                ? state.branches[edit]?.organizationId
+                : state.brands.find((brand) => brand.id === brandId)
+                    ?.organizationId;
+              if (
+                !selectedOrganizationId ||
+                state.legalEntities.find(
+                  (entity) => entity.id === legalEntityId,
+                )?.organizationId !== selectedOrganizationId
+              ) {
+                setError(
+                  "Selecciona una empresa legal de la misma organización.",
+                );
                 return;
               }
+              if (
+                !edit &&
+                Object.values(state.branches).some(
+                  (b) =>
+                    b.brandId === brandId &&
+                    b.name.toLowerCase() === name.toLowerCase(),
+                )
+              ) {
+                setError("Ya existe una sucursal con ese nombre en la marca.");
+                return;
+              }
+              const id = edit || `${brandId}-${Date.now()}`;
               update(
                 (s) => {
                   if (!edit)
-                    s.branches[name] = {
-                      products: s.branches.Providencia.products.map((p) => ({
+                    s.branches[id] = {
+                      id,
+                      name,
+                      organizationId: s.brands.find((b) => b.id === brandId)!
+                        .organizationId,
+                      brandId,
+                      legalEntityId,
+                      products: (
+                        Object.values(s.branches).find(
+                          (b) => b.brandId === brandId,
+                        )?.products || seedProducts
+                      ).map((p) => ({
                         ...p,
                         stock: 0,
                       })),
@@ -3216,9 +3798,10 @@ function Branches() {
                       counted: null,
                       movements: [],
                     };
-                  s.branches[name].address = String(f.get("address"));
-                  s.branches[name].hours = String(f.get("hours"));
-                  s.branches[name].warehouse = String(f.get("warehouse"));
+                  s.branches[id].address = String(f.get("address"));
+                  s.branches[id].hours = String(f.get("hours"));
+                  s.branches[id].warehouse = String(f.get("warehouse"));
+                  if (edit) s.branches[id].legalEntityId = legalEntityId;
                 },
                 edit
                   ? "Sucursal actualizada"
@@ -3228,10 +3811,50 @@ function Branches() {
             }}
           >
             {!edit && (
-              <Field label="Nombre de la sucursal">
-                <input name="name" required minLength={3} />
-              </Field>
+              <>
+                <Field label="Nombre de la sucursal">
+                  <input name="name" required minLength={3} />
+                </Field>
+                <Field label="Marca comercial">
+                  <StyledSelect
+                    name="brandId"
+                    required
+                    defaultValue={navigation.selectedBrandId || undefined}
+                  >
+                    {state.brands
+                      .filter(
+                        (b) =>
+                          b.organizationId === organizationId &&
+                          state.assignments.owner.organizationIds.includes(
+                            b.organizationId,
+                          ),
+                      )
+                      .map((b) => (
+                        <option key={b.id} value={b.id}>
+                          {b.name}
+                        </option>
+                      ))}
+                  </StyledSelect>
+                </Field>
+              </>
             )}
+            <Field label="Empresa o contribuyente responsable">
+              <StyledSelect
+                name="legalEntityId"
+                defaultValue={
+                  edit
+                    ? state.branches[edit]?.legalEntityId
+                    : state.legalEntities[0]?.id
+                }
+                disabled={!writable}
+              >
+                {state.legalEntities.map((entity) => (
+                  <option key={entity.id} value={entity.id}>
+                    {entity.name}
+                  </option>
+                ))}
+              </StyledSelect>
+            </Field>
             <Field label="Dirección">
               <input
                 name="address"
@@ -3276,21 +3899,100 @@ function Branches() {
           </form>
         )}
       </Modal>
+      <Modal
+        title="Crear marca comercial"
+        open={createBrand}
+        onClose={() => setCreateBrand(false)}
+      >
+        <form
+          onSubmit={(event) => {
+            event.preventDefault();
+            if (!writable) return;
+            const form = new FormData(event.currentTarget);
+            const name = String(form.get("name")).trim();
+            if (
+              state.brands.some(
+                (brand) =>
+                  brand.organizationId === organizationId &&
+                  brand.name.toLowerCase() === name.toLowerCase(),
+              )
+            )
+              return;
+            update((next) => {
+              next.brands.push({
+                id: `marca-${Date.now()}`,
+                organizationId,
+                name,
+              });
+            }, "Marca comercial creada");
+            setCreateBrand(false);
+          }}
+        >
+          <Field label="Nombre de la marca">
+            <input name="name" required minLength={3} />
+          </Field>
+          <Button className="full">Crear marca</Button>
+        </form>
+      </Modal>
+      <Modal
+        title="Agregar empresa o contribuyente"
+        open={createEntity}
+        onClose={() => setCreateEntity(false)}
+      >
+        <form
+          onSubmit={(event) => {
+            event.preventDefault();
+            if (!writable) return;
+            const form = new FormData(event.currentTarget);
+            const name = String(form.get("name")).trim();
+            const taxId = String(form.get("taxId")).trim();
+            if (
+              state.legalEntities.some(
+                (entity) =>
+                  entity.organizationId === organizationId &&
+                  entity.taxId === taxId,
+              )
+            )
+              return;
+            update((next) => {
+              next.legalEntities.push({
+                id: `empresa-${Date.now()}`,
+                organizationId,
+                name,
+                taxId,
+              });
+            }, "Empresa legal agregada");
+            setCreateEntity(false);
+          }}
+        >
+          <Field label="Razón social">
+            <input name="name" required minLength={3} />
+          </Field>
+          <Field label="RUT de demostración">
+            <input name="taxId" required minLength={8} />
+          </Field>
+          <div className="info-banner">
+            Datos locales de ejemplo. No se consultan servicios tributarios.
+          </div>
+          <Button className="full">Agregar empresa</Button>
+        </form>
+      </Modal>
     </>
   );
 }
 
 function Team() {
-  const { state, role, branch, update } = useApp();
+  const { state, role, branch, navigation, update } = useApp();
   const [open, setOpen] = useState(false);
   const [selected, setSelected] = useState<number | null>(null);
+  const visibleBranches = navigation.scopeBranchIds;
   return (
     <>
       <Heading
         title="Equipo y permisos"
         description="Las herramientas correctas para cada persona."
       >
-        {can(role, "team") && (
+        {canInScope(state, role, "team", branch) && (
           <Button onClick={() => setOpen(true)}>
             <Plus size={16} /> Agregar integrante
           </Button>
@@ -3298,7 +4000,7 @@ function Team() {
       </Heading>
       <div className="info-banner">
         <ShieldCheck size={17} />{" "}
-        {can(role, "team")
+        {canInScope(state, role, "team", branch)
           ? "Los roles siguen la matriz del reporte. Las cuentas son ficticias y no se envían invitaciones."
           : "Consulta de tu equipo asignado. No puedes asignar roles superiores ni cambiar permisos."}
       </div>
@@ -3316,7 +4018,9 @@ function Team() {
             </thead>
             <tbody>
               {state.team
-                .filter((p) => role !== "admin" || p.branch === branch)
+                .filter((p) =>
+                  p.branchIds.some((id) => visibleBranches.includes(id)),
+                )
                 .map((p) => (
                   <tr key={p.id}>
                     <td>
@@ -3332,22 +4036,27 @@ function Team() {
                       </div>
                     </td>
                     <td>{roles.find((r) => r.id === p.role)?.short}</td>
-                    <td>{p.branch}</td>
+                    <td>
+                      {p.branchIds
+                        .map((id) => state.branches[id]?.name || id)
+                        .join(", ")}
+                    </td>
                     <td>
                       <Tag tone={p.active ? "green" : ""}>
                         {p.active ? "Activo" : "Inactivo"}
                       </Tag>
                     </td>
                     <td>
-                      {can(role, "team") && (
-                        <Button
-                          size="sm"
-                          variant="ghost"
-                          onClick={() => setSelected(p.id)}
-                        >
-                          {p.active ? "Desactivar" : "Reactivar"}
-                        </Button>
-                      )}
+                      {canInScope(state, role, "team", branch) &&
+                        canManageRole(role, p.role) && (
+                          <Button
+                            size="sm"
+                            variant="ghost"
+                            onClick={() => setSelected(p.id)}
+                          >
+                            {p.active ? "Desactivar" : "Reactivar"}
+                          </Button>
+                        )}
                     </td>
                   </tr>
                 ))}
@@ -3363,14 +4072,22 @@ function Team() {
         <form
           onSubmit={(e) => {
             e.preventDefault();
-            if (!can(role, "team")) return;
+            if (!canInScope(state, role, "team", branch)) return;
             const f = new FormData(e.currentTarget);
+            const targetRole = String(f.get("role")) as Role;
+            const branchIds = f
+              .getAll("branches")
+              .map(String)
+              .filter((id) => visibleBranches.includes(id));
+            if (!canManageRole(role, targetRole) || branchIds.length === 0)
+              return;
             update((s) => {
               s.team.push({
                 id: Date.now(),
                 name: String(f.get("name")),
-                role: String(f.get("role")) as Role,
-                branch: String(f.get("branch")),
+                role: targetRole,
+                branch: branchIds[0],
+                branchIds,
                 active: true,
               });
             }, "Integrante agregado sin enviar invitaciones");
@@ -3383,7 +4100,7 @@ function Team() {
           <Field label="Rol">
             <StyledSelect name="role">
               {roles
-                .filter((r) => !["owner", "superadmin"].includes(r.id))
+                .filter((r) => canManageRole(role, r.id))
                 .map((r) => (
                   <option key={r.id} value={r.id}>
                     {r.name}
@@ -3391,13 +4108,24 @@ function Team() {
                 ))}
             </StyledSelect>
           </Field>
-          <Field label="Sucursal">
-            <StyledSelect name="branch">
-              {Object.keys(state.branches).map((name) => (
-                <option key={name}>{name}</option>
-              ))}
-            </StyledSelect>
-          </Field>
+          <fieldset className="field">
+            <legend>Sucursales autorizadas</legend>
+            {visibleBranches.map((id) => (
+              <label className="checkbox-line" key={id}>
+                <input
+                  type="checkbox"
+                  name="branches"
+                  value={id}
+                  defaultChecked={id === branch}
+                />
+                {
+                  state.brands.find((b) => b.id === state.branches[id].brandId)
+                    ?.name
+                }{" "}
+                · {state.branches[id].name}
+              </label>
+            ))}
+          </fieldset>
           <Button className="full">Agregar al equipo</Button>
         </form>
       </Modal>
@@ -3416,9 +4144,16 @@ function Team() {
           </Button>
           <Button
             onClick={() => {
-              if (!can(role, "team")) return;
+              if (!canInScope(state, role, "team", branch)) return;
               update((s) => {
                 const p = s.team.find((p) => p.id === selected)!;
+                if (
+                  !canManageRole(role, p.role) ||
+                  !p.branchIds.some((id) =>
+                    allowedBranches(s, role).includes(id),
+                  )
+                )
+                  return;
                 p.active = !p.active;
               }, "Estado del integrante actualizado");
               setSelected(null);
@@ -3434,105 +4169,102 @@ function Team() {
 function SettingsPage() {
   const { state, role, branch, update } = useApp();
   const [tab, setTab] = useState("General");
+  const [saved, setSaved] = useState(false);
+  const editable = role === "owner";
+  const activeBranch = state.branches[branch];
+  const brand = state.brands.find((item) => item.id === activeBranch.brandId);
+  const organization = state.organizations.find((item) => item.id === activeBranch.organizationId);
+  const settings = state.settingsByOrganization[activeBranch.organizationId];
+  const settingTabs = [
+    { id: "General", detail: "Identidad y avisos", icon: SlidersHorizontal },
+    { id: "Documentos y pagos", detail: "Comprobantes y cobros", icon: ReceiptText },
+    { id: "Integraciones", detail: "Servicios simulados", icon: Globe },
+    ...(editable ? [{ id: "Bitácora", detail: "Cambios registrados", icon: ShieldCheck }] : []),
+  ];
   return (
     <>
       <Heading
         title="Configuración"
-        description="Haz que el sistema trabaje a la manera de tu negocio."
-      />
+        description={`Ajustes visibles para ${brand?.name} y ${organization?.name}.`}
+      ><Tag tone={editable ? "green" : ""}>{editable ? "Puedes editar" : "Acceso de consulta"}</Tag></Heading>
+      <section className="settings-summary panel">
+        <span className="settings-summary-icon"><Settings size={22} /></span>
+        <div><small>CONTEXTO DE CONFIGURACIÓN</small><h2>{brand?.name}</h2><p>{organization?.name} · {activeBranch.name}</p></div>
+        <span className="settings-summary-access"><ShieldCheck size={16} /> {editable ? "Edición autorizada" : "Solo lectura"}</span>
+      </section>
       <section className="panel settings-panel">
-        <div className="tabs">
-          {(role === "admin"
-            ? ["General", "Documentos y pagos", "Integraciones"]
-            : ["General", "Documentos y pagos", "Integraciones", "Bitácora"]
-          ).map((t) => (
-            <button
-              key={t}
-              className={tab === t ? "active" : ""}
-              onClick={() => setTab(t)}
-            >
-              {t}
-            </button>
-          ))}
+        <div className="settings-tabs" role="tablist" aria-label="Secciones de configuración">
+          {settingTabs.map((item) => {
+            const Icon = item.icon;
+            return <button type="button" role="tab" aria-selected={tab === item.id} key={item.id} className={tab === item.id ? "active" : ""} onClick={() => { setTab(item.id); setSaved(false); }}>
+              <Icon size={19} /><span><strong>{item.id}</strong><small>{item.detail}</small></span>
+            </button>;
+          })}
         </div>
-        <div className="settings-inner">
+        <div className="settings-inner" role="tabpanel">
           {tab === "General" ? (
             <form
+              onChange={() => setSaved(false)}
               onSubmit={(e) => {
                 e.preventDefault();
-                if (role === "admin") return;
+                if (!editable) return;
                 const f = new FormData(e.currentTarget);
                 update((s) => {
-                  s.business = String(f.get("name"));
-                  s.settings.receipt = String(f.get("receipt"));
-                  s.settings.lowStock = f.get("alerts") === "on";
+                  const brand = s.brands.find(
+                    (item) => item.id === s.branches[branch].brandId,
+                  );
+                  if (brand) brand.name = String(f.get("name"));
+                  const settings =
+                    s.settingsByOrganization[s.branches[branch].organizationId];
+                  settings.receipt = String(f.get("receipt"));
+                  settings.lowStock = f.get("alerts") === "on";
                 }, "Preferencias guardadas");
+                setSaved(true);
               }}
             >
-              <h2>Datos de tu negocio</h2>
-              <p className="muted">Información visible en la demostración.</p>
-              <Field label="Nombre comercial">
-                <input
-                  name="name"
-                  defaultValue={state.business}
-                  required
-                  disabled={role === "admin"}
-                />
-              </Field>
-              <Field label="Mensaje del comprobante">
-                <textarea
-                  name="receipt"
-                  disabled={role === "admin"}
-                  defaultValue={state.settings.receipt}
-                  required
-                />
-              </Field>
-              <label className="checkbox-line">
-                <input
-                  name="alerts"
-                  disabled={role === "admin"}
-                  type="checkbox"
-                  defaultChecked={state.settings.lowStock}
-                />{" "}
-                Mostrar alertas de stock bajo
-              </label>
-              {role !== "admin" ? (
-                <Button>Guardar cambios</Button>
-              ) : (
-                <p className="info-banner">
-                  Los parámetros globales los gestiona el propietario. Tu acceso
-                  es de consulta.
-                </p>
-              )}
+              {!editable && <div className="settings-readonly"><ShieldCheck size={19} /><div><strong>Vista de consulta</strong><span>El propietario gestiona estos ajustes. Puedes revisar cómo están configurados para tu ámbito.</span></div></div>}
+              <div className="settings-section">
+                <div className="settings-section-title"><span><Store size={19} /></span><div><h2>Identidad comercial</h2><p>El nombre que identifica a esta marca en la demostración.</p></div><Tag>Marca</Tag></div>
+                {editable ? <Field label="Nombre de la marca"><input name="name" defaultValue={brand?.name} required minLength={3} /></Field> : <div className="settings-value"><small>NOMBRE DE LA MARCA</small><strong>{brand?.name}</strong></div>}
+              </div>
+              <div className="settings-section">
+                <div className="settings-section-title"><span><ReceiptText size={19} /></span><div><h2>Mensaje del comprobante</h2><p>Se muestra en los comprobantes locales de ejemplo.</p></div><Tag>Organización</Tag></div>
+                {editable ? <Field label="Texto para el cliente"><textarea name="receipt" defaultValue={settings.receipt} required /></Field> : <div className="settings-value"><small>MENSAJE ACTUAL</small><strong>{settings.receipt}</strong></div>}
+              </div>
+              <div className="settings-section">
+                <div className="settings-section-title"><span><Bell size={19} /></span><div><h2>Avisos de existencias</h2><p>Identifica productos bajo el mínimo en las sucursales autorizadas.</p></div><Tag>Organización</Tag></div>
+                {editable ? <label className="settings-toggle"><input name="alerts" type="checkbox" defaultChecked={settings.lowStock} /><span>Mostrar alertas de stock bajo</span><small>{settings.lowStock ? "Activadas actualmente" : "Desactivadas actualmente"}</small></label> : <div className="settings-value"><small>ESTADO ACTUAL</small><strong>{settings.lowStock ? "Alertas activadas" : "Alertas desactivadas"}</strong></div>}
+              </div>
+              {editable && <div className="settings-actions"><Button>Guardar cambios</Button>{saved && <span role="status"><Check size={16} /> Cambios guardados en esta demostración</span>}</div>}
             </form>
           ) : tab === "Documentos y pagos" ? (
             <>
-              <h2>Ventas claras, documentos identificados</h2>
-              <div className="request-row">
-                <ReceiptText />
-                <div>
+              <div className="settings-tab-heading"><span><ReceiptText size={20} /></span><div><h2>Documentos y cobros</h2><p>Así se presentan las ventas de ejemplo en la sucursal activa.</p></div></div>
+              <div className="settings-service-grid">
+                <div className="settings-service">
+                  <ReceiptText size={21} />
+                  <Tag tone="green">Disponible</Tag>
                   <strong>Comprobante de demostración</strong>
-                  <p>Sin folios reales ni validez tributaria.</p>
+                  <p>Se genera para visualizar una venta. No usa folios reales ni tiene validez tributaria.</p>
                 </div>
-                <Tag tone="green">Habilitado</Tag>
-              </div>
-              <div className="request-row">
-                <Wallet />
-                <div>
-                  <strong>Efectivo, tarjeta, mixto y fiado autorizado</strong>
-                  <p>Todos los pagos son simulados.</p>
+                <div className="settings-service">
+                  <Wallet size={21} />
+                  <Tag tone="green">Disponible</Tag>
+                  <strong>Medios de cobro</strong>
+                  <p>Efectivo, tarjeta, pago mixto y fiado autorizado. Todos los pagos son simulados.</p>
                 </div>
               </div>
             </>
           ) : tab === "Integraciones" ? (
             <>
-              <h2>Estado de las conexiones</h2>
+              <div className="settings-tab-heading"><span><Globe size={20} /></span><div><h2>Conexiones de la demostración</h2><p>Estado de los servicios relacionados con esta operación local.</p></div></div>
+              <div className="settings-service-list">
               {[
                 "Servicio de Impuestos Internos",
                 "Terminal de pago",
                 "Lector de código de barras",
               ].map((n) => (
-                <div className="request-row" key={n}>
+                <div className="settings-service-row" key={n}>
                   <Globe />
                   <div>
                     <strong>{n}</strong>
@@ -3542,19 +4274,17 @@ function SettingsPage() {
                         : "No hay credenciales ni conexiones reales."}
                     </p>
                   </div>
-                  <Tag>Simulado</Tag>
+                  <Tag>{n === "Lector de código de barras" ? "Entrada manual" : "Sin conexión"}</Tag>
                 </div>
               ))}
+              </div>
             </>
           ) : (
             <>
-              <h2>Actividad de la demostración</h2>
-              {state.audit.map((a, i) => (
-                <div className="activity-row" key={i}>
-                  <span className="status-dot" />
-                  {a}
-                </div>
-              ))}
+              <div className="settings-tab-heading"><span><ShieldCheck size={20} /></span><div><h2>Actividad de la demostración</h2><p>Acciones registradas durante esta sesión local.</p></div></div>
+              <div className="settings-audit-list">{state.audit.length ? state.audit.map((a, i) => (
+                <div className="activity-row" key={i}><span className="status-dot" />{a}</div>
+              )) : <div className="settings-empty">Todavía no hay cambios registrados en esta sesión.</div>}</div>
             </>
           )}
         </div>
@@ -3790,7 +4520,7 @@ function ProductEditor({
         <form
           onSubmit={(e) => {
             e.preventDefault();
-            if (!can(role, "catalog")) return;
+            if (!canInScope(state, role, "catalog", branch)) return;
             const f = new FormData(e.currentTarget);
             const price = Number(f.get("price")),
               cost = Number(f.get("cost")),
@@ -3806,8 +4536,12 @@ function ProductEditor({
               return;
             }
             if (
-              state.branches[branch].products.some(
-                (p) => p.id !== product.id && p.code === code,
+              Object.values(state.branches).some(
+                (candidate) =>
+                  candidate.brandId === state.branches[branch].brandId &&
+                  candidate.products.some(
+                    (p) => p.id !== product.id && p.code === code,
+                  ),
               )
             ) {
               setError("El código de barras ya está en uso.");
@@ -3817,11 +4551,13 @@ function ProductEditor({
               const p = s.branches[branch].products.find(
                 (p) => p.id === product.id,
               )!;
-              p.name = String(f.get("name")).trim();
+              updateBrandProductIdentity(s, branch, product.id, {
+                name: String(f.get("name")).trim(),
+                code,
+              });
               p.price = price;
               p.cost = cost;
               p.min = min;
-              p.code = code;
             }, "Producto y precio actualizados");
             setError("");
             onClose();

@@ -1093,7 +1093,7 @@ export const SkylineFreelanceHero = React.forwardRef<
               <Check /> Sin registro
             </span>
             <span>
-              <Check /> Seis roles para explorar
+              <Check /> Siete roles para explorar
             </span>
             <span>
               <Check /> Hecho para Chile

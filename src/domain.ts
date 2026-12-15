@@ -6,8 +6,18 @@ export const roles = [
     person: "Vicente López",
     initials: "VL",
     description:
-      "Una mirada completa a tu negocio, tus sucursales y tu equipo.",
-    scope: "Toda la empresa",
+      "Una mirada completa a tu organización, tus marcas y tu equipo.",
+    scope: "Toda la organización",
+    home: "dashboard",
+  },
+  {
+    id: "generalAdmin",
+    name: "Administrador General",
+    short: "Administrador General",
+    person: "Francisca Morales",
+    initials: "FM",
+    description: "Coordina las marcas asignadas, sus equipos y resultados.",
+    scope: "Marca La Despensa",
     home: "dashboard",
   },
   {
@@ -51,7 +61,7 @@ export const roles = [
     initials: "DP",
     description:
       "Mantén el stock al día, recibe mercadería y organiza la reposición.",
-    scope: "Bodega de Providencia",
+    scope: "Providencia y La Reina",
     home: "inventario",
   },
   {
@@ -100,6 +110,7 @@ export const modules: { id: Module; name: string; group: string }[] = [
 ];
 export const access: Record<Role, Module[]> = {
   owner: modules.filter((m) => m.id !== "plataforma").map((m) => m.id),
+  generalAdmin: modules.filter((m) => m.id !== "plataforma").map((m) => m.id),
   admin: [
     "dashboard",
     "pos",
@@ -142,25 +153,220 @@ export const access: Record<Role, Module[]> = {
     "reportes",
     "autorizaciones",
   ],
-  superadmin: modules.map((m) => m.id),
+  superadmin: ["plataforma"],
 };
 export function can(role: Role, action: string) {
-  if (role === "owner" || role === "superadmin") return true;
+  if (role === "superadmin") return action === "platform";
+  if (role === "owner")
+    return [
+      "stock",
+      "catalog",
+      "purchase",
+      "receive",
+      "approve",
+      "team",
+      "settings",
+      "customer",
+      "credit",
+      "cash",
+      "sale",
+      "event",
+    ].includes(action);
   const rights: Record<string, Role[]> = {
-    stock: ["admin", "inventory"],
-    catalog: [],
-    purchase: ["admin"],
-    receive: ["admin", "inventory"],
-    approve: ["admin", "supervisor"],
-    team: [],
-    settings: ["admin"],
-    customer: ["admin"],
-    credit: ["admin", "supervisor"],
-    cash: ["admin", "supervisor", "cashier"],
-    sale: ["admin", "supervisor", "cashier"],
-    event: ["admin", "inventory"],
+    stock: ["generalAdmin", "admin", "inventory"],
+    catalog: ["generalAdmin", "admin"],
+    purchase: ["generalAdmin", "admin"],
+    receive: ["generalAdmin", "admin", "inventory"],
+    approve: ["generalAdmin", "admin", "supervisor"],
+    team: ["generalAdmin", "admin"],
+    settings: ["generalAdmin", "admin"],
+    customer: ["generalAdmin", "admin"],
+    credit: ["generalAdmin", "admin", "supervisor"],
+    cash: ["generalAdmin", "admin", "supervisor", "cashier"],
+    sale: ["generalAdmin", "admin", "supervisor", "cashier"],
+    event: ["generalAdmin", "admin", "inventory"],
   };
   return rights[action]?.includes(role) ?? false;
+}
+export interface Organization {
+  id: string;
+  name: string;
+}
+export interface CommercialBrand {
+  id: string;
+  organizationId: string;
+  name: string;
+}
+export interface LegalEntity {
+  id: string;
+  organizationId: string;
+  name: string;
+  taxId: string;
+}
+export interface RoleAssignment {
+  organizationIds: string[];
+  brandIds: string[];
+  branchIds: string[];
+  delegatedActions: string[];
+}
+export function allowedBranches(state: State, role: Role): string[] {
+  const assignment = state.assignments[role];
+  if (!assignment || role === "superadmin") return [];
+  return Object.entries(state.branches)
+    .filter(
+      ([id, branch]) =>
+        assignment.branchIds.includes(id) ||
+        assignment.brandIds.includes(branch.brandId) ||
+        assignment.organizationIds.includes(branch.organizationId),
+    )
+    .map(([id]) => id);
+}
+export type NavigationLevel = "organization" | "brand" | "branch" | "platform";
+export interface NavigationSelection {
+  organizationId?: string;
+  brandId?: string;
+  branchId?: string;
+}
+export interface NavigationContext {
+  level: NavigationLevel;
+  organizationId: string;
+  selectedBrandId: string;
+  selectedBranchId: string;
+  activeBranchId: string;
+  scopeBranchIds: string[];
+  label: string;
+  organizationIds: string[];
+  brandIds: string[];
+  branchIds: string[];
+}
+export function resolveNavigationContext(
+  state: State,
+  role: Role,
+  selection: NavigationSelection = {},
+  summary = true,
+): NavigationContext {
+  const empty: NavigationContext = {
+    level: "platform",
+    organizationId: "",
+    selectedBrandId: "",
+    selectedBranchId: "",
+    activeBranchId: "",
+    scopeBranchIds: [],
+    label: "Plataforma Blueprint",
+    organizationIds: [],
+    brandIds: [],
+    branchIds: [],
+  };
+  if (role === "superadmin") return empty;
+  const assignment = state.assignments[role];
+  const permittedBranches = allowedBranches(state, role);
+  const organizationIds = state.organizations
+    .filter(
+      (organization) =>
+        assignment.organizationIds.includes(organization.id) ||
+        state.brands.some(
+          (brand) =>
+            brand.organizationId === organization.id &&
+            assignment.brandIds.includes(brand.id),
+        ) ||
+        permittedBranches.some(
+          (id) => state.branches[id].organizationId === organization.id,
+        ),
+    )
+    .map((organization) => organization.id);
+  const organizationId =
+    selection.organizationId &&
+    organizationIds.includes(selection.organizationId)
+      ? selection.organizationId
+      : organizationIds[0] || "";
+  const brandIds = state.brands
+    .filter(
+      (brand) =>
+        brand.organizationId === organizationId &&
+        (assignment.organizationIds.includes(organizationId) ||
+          assignment.brandIds.includes(brand.id) ||
+          permittedBranches.some(
+            (id) => state.branches[id].brandId === brand.id,
+          )),
+    )
+    .map((brand) => brand.id);
+  const preferredBranch =
+    selection.branchId &&
+    permittedBranches.includes(selection.branchId) &&
+    state.branches[selection.branchId].organizationId === organizationId
+      ? selection.branchId
+      : "";
+  const preferredBrand = preferredBranch
+    ? state.branches[preferredBranch].brandId
+    : "";
+  const selectedBrandId =
+    selection.brandId && brandIds.includes(selection.brandId)
+      ? selection.brandId
+      : preferredBrand || (role === "owner" ? "" : brandIds[0] || "");
+  const branchIds = permittedBranches.filter(
+    (id) =>
+      state.branches[id].organizationId === organizationId &&
+      (!selectedBrandId || state.branches[id].brandId === selectedBrandId),
+  );
+  const selectedBranchId =
+    preferredBranch && branchIds.includes(preferredBranch)
+      ? preferredBranch
+      : "";
+  const activeBranchId = selectedBranchId || branchIds[0] || "";
+  const level: NavigationLevel =
+    !summary || !["owner", "generalAdmin"].includes(role)
+      ? "branch"
+      : selectedBranchId
+        ? "branch"
+        : selectedBrandId
+          ? "brand"
+          : "organization";
+  const scopeBranchIds =
+    level === "branch" ? (activeBranchId ? [activeBranchId] : []) : branchIds;
+  const label =
+    level === "organization"
+      ? state.organizations.find(
+          (organization) => organization.id === organizationId,
+        )?.name || "Organización"
+      : level === "brand"
+        ? state.brands.find((brand) => brand.id === selectedBrandId)?.name ||
+          "Marca comercial"
+        : state.branches[activeBranchId]?.name || "Sin sucursal asignada";
+  return {
+    level,
+    organizationId,
+    selectedBrandId,
+    selectedBranchId,
+    activeBranchId,
+    scopeBranchIds,
+    label,
+    organizationIds,
+    brandIds,
+    branchIds,
+  };
+}
+export function canInScope(
+  state: State,
+  role: Role,
+  action: string,
+  branchId: string,
+) {
+  return (
+    can(role, action) &&
+    allowedBranches(state, role).includes(branchId) &&
+    (!(["team", "settings"].includes(action) && role !== "owner") ||
+      state.assignments[role].delegatedActions.includes(
+        action === "team" ? "manageTeam" : "manageSettings",
+      ))
+  );
+}
+export function canManageRole(manager: Role, target: Role) {
+  if (manager === "owner") return target !== "owner" && target !== "superadmin";
+  if (manager === "generalAdmin")
+    return ["admin", "supervisor", "cashier", "inventory"].includes(target);
+  if (manager === "admin")
+    return ["supervisor", "cashier", "inventory"].includes(target);
+  return false;
 }
 export const money = (n: number) =>
   new Intl.NumberFormat("es-CL", {
@@ -355,6 +561,7 @@ export interface Sale {
 }
 export interface Request {
   supplier?: string;
+  destinationBranchId?: string;
   id: number;
   branch: string;
   title: string;
@@ -364,6 +571,33 @@ export interface Request {
   quantity?: number;
   status: string;
   by: Role;
+  assignedTo?: Role;
+  organizationId?: string;
+  brandId?: string;
+}
+export function approvalRoleForRequest(
+  state: State,
+  by: Role,
+  type: string,
+  branchId: string,
+): Role {
+  if (
+    by === "cashier" &&
+    (["descuento", "fiado", "ingreso", "retiro", "incidencia"].includes(type) ||
+      type.startsWith("venta:"))
+  )
+    return "supervisor";
+  if (by === "inventory" || by === "supervisor") {
+    if (allowedBranches(state, "admin").includes(branchId)) return "admin";
+    if (allowedBranches(state, "generalAdmin").includes(branchId))
+      return "generalAdmin";
+  }
+  if (
+    by === "admin" &&
+    allowedBranches(state, "generalAdmin").includes(branchId)
+  )
+    return "generalAdmin";
+  return "owner";
 }
 export interface Customer {
   id: number;
@@ -389,6 +623,11 @@ export interface Event {
   type: string;
 }
 export interface BranchData {
+  id: string;
+  name: string;
+  organizationId: string;
+  brandId: string;
+  legalEntityId: string;
   turnId?: number;
   address?: string;
   hours?: string;
@@ -402,6 +641,10 @@ export interface BranchData {
   movements: string[];
 }
 export interface State {
+  organizations: Organization[];
+  brands: CommercialBrand[];
+  legalEntities: LegalEntity[];
+  assignments: Record<Role, RoleAssignment>;
   branches: Record<string, BranchData>;
   sales: Sale[];
   requests: Request[];
@@ -414,17 +657,122 @@ export interface State {
     name: string;
     role: Role;
     branch: string;
+    branchIds: string[];
     active: boolean;
   }[];
   stores: { id: number; name: string; plan: string; active: boolean }[];
-  business: string;
-  settings: { receipt: string; lowStock: boolean };
+  settingsByOrganization: Record<
+    string,
+    { receipt: string; lowStock: boolean }
+  >;
+}
+export function addProductToBrand(
+  state: State,
+  sourceBranchId: string,
+  product: Product,
+) {
+  const brandId = state.branches[sourceBranchId].brandId;
+  Object.entries(state.branches).forEach(([id, branch]) => {
+    if (branch.brandId !== brandId) return;
+    branch.products.push({
+      ...product,
+      stock: id === sourceBranchId ? product.stock : 0,
+    });
+  });
+}
+export function updateBrandProductIdentity(
+  state: State,
+  sourceBranchId: string,
+  productId: number,
+  identity: Pick<Product, "name" | "code">,
+) {
+  const brandId = state.branches[sourceBranchId].brandId;
+  Object.values(state.branches).forEach((branch) => {
+    if (branch.brandId !== brandId) return;
+    const product = branch.products.find((item) => item.id === productId);
+    if (product) {
+      product.name = identity.name;
+      product.code = identity.code;
+    }
+  });
 }
 export const initialState = (): State => ({
+  organizations: [{ id: "org-barrio", name: "Comercial Barrio Vivo" }],
+  brands: [
+    {
+      id: "marca-don-pedro",
+      organizationId: "org-barrio",
+      name: "Almacén Don Pedro",
+    },
+    { id: "marca-despensa", organizationId: "org-barrio", name: "La Despensa" },
+  ],
+  legalEntities: [
+    {
+      id: "empresa-vicente",
+      organizationId: "org-barrio",
+      name: "Comercial Vicente López SpA",
+      taxId: "76.123.456-7",
+    },
+    {
+      id: "empresa-barrio",
+      organizationId: "org-barrio",
+      name: "Inversiones Barrio Vivo SpA",
+      taxId: "77.234.567-8",
+    },
+  ],
+  assignments: {
+    owner: {
+      organizationIds: ["org-barrio"],
+      brandIds: [],
+      branchIds: [],
+      delegatedActions: [],
+    },
+    generalAdmin: {
+      organizationIds: [],
+      brandIds: ["marca-despensa"],
+      branchIds: [],
+      delegatedActions: ["manageTeam"],
+    },
+    admin: {
+      organizationIds: [],
+      brandIds: [],
+      branchIds: ["Providencia"],
+      delegatedActions: ["manageTeam"],
+    },
+    supervisor: {
+      organizationIds: [],
+      brandIds: [],
+      branchIds: ["Providencia"],
+      delegatedActions: [],
+    },
+    cashier: {
+      organizationIds: [],
+      brandIds: [],
+      branchIds: ["Providencia"],
+      delegatedActions: [],
+    },
+    inventory: {
+      organizationIds: [],
+      brandIds: [],
+      branchIds: ["Providencia", "La Reina"],
+      delegatedActions: [],
+    },
+    superadmin: {
+      organizationIds: [],
+      brandIds: [],
+      branchIds: [],
+      delegatedActions: [],
+    },
+  },
   branches: Object.fromEntries(
-    ["Providencia", "Ñuñoa"].map((b, i) => [
+    ["Providencia", "Ñuñoa", "La Reina", "Las Condes"].map((b, i) => [
       b,
       {
+        id: b,
+        name: b,
+        organizationId: "org-barrio",
+        brandId: i < 2 ? "marca-don-pedro" : "marca-despensa",
+        legalEntityId: i < 2 ? "empresa-vicente" : "empresa-barrio",
         products: seedProducts.map((p) => ({ ...p, stock: p.stock + i * 6 })),
         open: false,
         fund: 0,
@@ -535,6 +883,7 @@ export const initialState = (): State => ({
       name: "Camila Rojas",
       role: "admin",
       branch: "Providencia",
+      branchIds: ["Providencia"],
       active: true,
     },
     {
@@ -542,6 +891,7 @@ export const initialState = (): State => ({
       name: "Javiera Muñoz",
       role: "cashier",
       branch: "Providencia",
+      branchIds: ["Providencia"],
       active: true,
     },
     {
@@ -549,6 +899,7 @@ export const initialState = (): State => ({
       name: "Diego Pérez",
       role: "inventory",
       branch: "Providencia",
+      branchIds: ["Providencia", "La Reina"],
       active: true,
     },
   ],
@@ -557,10 +908,11 @@ export const initialState = (): State => ({
     { id: 2, name: "La Esquina de Ana", plan: "Esencial", active: true },
     { id: 3, name: "Minimarket Los Aromos", plan: "Crece", active: false },
   ],
-  business: "Almacén Don Pedro",
-  settings: {
-    receipt: "¡Gracias por preferir el negocio de tu barrio!",
-    lowStock: true,
+  settingsByOrganization: {
+    "org-barrio": {
+      receipt: "¡Gracias por preferir el negocio de tu barrio!",
+      lowStock: true,
+    },
   },
 });
 export function validateCheckout(

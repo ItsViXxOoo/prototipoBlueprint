@@ -1,6 +1,6 @@
 ﻿# Blueprint · Gestión para almacenes de barrio
 
-Prototipo navegable de alta fidelidad para un almacén chileno. Seis roles, datos ficticios en CLP y operaciones conectadas mediante estado de React.
+Prototipo navegable de alta fidelidad para almacenes chilenos. Siete roles, datos ficticios en CLP y operaciones conectadas mediante estado de React.
 
 ## Iniciar
 
@@ -23,14 +23,19 @@ La compilación queda en `dist/`. Para alojamiento estático con BrowserRouter, 
 
 ## Qué puedes explorar
 
-- **Landing:** nubes y perspectiva al desplazar; recorrido automático Resumen → Indicadores → Inventario → POS → Resumen. Controles de escenas y pausa. Movimiento reducido, pausa fuera de pantalla y con pestaña oculta. Vista decorativa independiente del estado operativo.
-- **Acceso:** seis tarjetas de rol, sin credenciales.
-- **Dueño:** resumen, ventas, catálogo, precios, sucursales, equipo, configuración y operaciones.
+El contexto activo aparece bajo la barra superior. El propietario entra al resumen de su organización y puede bajar a una marca o sucursal; el Administrador General entra al resumen de su marca asignada. Los demás perfiles llegan directamente a su sucursal y módulo principal. Los selectores aparecen solo cuando hay más de una opción autorizada. POS, inventario, caja, clientes y compras siguen operando en una sucursal concreta.
+
+- **Landing:** presenta una organización de ejemplo con dos marcas, cuatro sucursales y siete roles. El recorrido visual muestra Resumen de organización → Indicadores → Inventario de Providencia → POS de Providencia → Resumen. Sus datos proceden de la semilla local, pero la animación sigue independiente del estado operativo. Incluye controles de escena, pausa y respeto al movimiento reducido.
+- **Acceso:** siete tarjetas de rol, sin credenciales. Al escoger una se muestra su pantalla inicial y sus tareas; cada tarjeta conserva entrada directa.
+- **Dueño:** organización, dos marcas comerciales, sucursales, equipo, configuración y operaciones. Puede crear marcas y empresas legales de ejemplo.
+- **Administrador General:** operación y reportes consolidados de las marcas asignadas.
 - **Administrador:** coordinación de la sucursal asignada, pedidos, caja, clientes y aprobaciones.
 - **Supervisor:** caja, incidencias, descuentos, devoluciones y fiados autorizados.
 - **Cajero:** POS, apertura y cierre, sus ventas, consultas y solicitudes.
 - **Bodega:** stock, conteos, mermas, transferencias, recepción parcial y propuestas de reposición.
-- **Superadministrador:** almacenes, estados, planes simulados, soporte y bitácora global.
+- **Superadministrador:** organizaciones, estados, planes simulados, soporte y bitácora global. No accede por defecto a operaciones comerciales.
+
+La barra contextual muestra el nivel activo y permite cambiar entre las marcas o sucursales autorizadas. En los resúmenes se puede volver al nivel superior. Configuración identifica el negocio activo y separa identidad, documentos, conexiones y actividad; solo el Propietario puede guardar los ajustes comerciales.
 
 ## Recorrido sugerido de 10 minutos
 
@@ -49,7 +54,7 @@ Para probar un fiado o descuento como cajero: crea una solicitud del tipo corres
 
 Todo vive en memoria React. Cambiar de rol mediante la aplicación conserva las operaciones; **recargar la página reinicia la demo**. Cada pestaña tiene su propio estado. No existe autenticación real: las rutas de roles son un selector de experiencias, no una frontera de seguridad para producción.
 
-La demo usa una empresa operativa, dos sucursales iniciales y un catálogo acotado. Permite crear más sucursales. El calendario está situado en diciembre de 2026. Las series horarias e históricos ilustrativos se identifican como ejemplos; las tablas, caja, stock y saldos reflejan las operaciones locales. Los registros históricos iniciales no se pueden devolver porque no contienen detalle de ítems ni turno.
+La demo usa una organización con dos marcas, cuatro sucursales iniciales y dos contribuyentes de ejemplo vinculados a sus locales. Permite crear marcas, contribuyentes y sucursales. Los perfiles tienen ámbitos asignados; el propietario puede recorrer toda su organización y el Administrador General solo la marca asignada. El calendario está situado en diciembre de 2026. Las series horarias e históricos ilustrativos se identifican como ejemplos; las tablas, caja, stock y saldos reflejan las operaciones locales. Los registros históricos iniciales no se pueden devolver porque no contienen detalle de ítems ni turno.
 
 No hay backend, base remota, pagos, SII, facturación, invitaciones enviadas ni contratación. Los planes, incidencias de conexión y cuentas globales son simulados. La imagen de cielo aportada por el componente Skyline usa un recurso público de 21st.dev; si falla, quedan el fondo CSS y las nubes SVG.
 
