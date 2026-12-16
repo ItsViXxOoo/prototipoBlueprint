@@ -2218,6 +2218,13 @@ td .btn {
 .activity-row strong {
   margin-left: auto;
 }
+.cash-history-turn > summary {
+  cursor: pointer;
+  list-style: none;
+  color: #53685c;
+}
+.cash-history-turn > summary::-webkit-details-marker { display: none; }
+.cash-history-turn > .activity-row { padding-left: 42px; background: #fafcf9; }
 .request-row {
   display: flex;
   align-items: center;
@@ -5577,6 +5584,9 @@ td .btn {
 .member-summary div > span { display: block; margin-top: 1px; color: #6f7e65; font-size: 11px; }
 .member-footer .error { margin: 12px 0 0; }
 .member-buttons { display: flex; justify-content: flex-end; gap: 9px; margin-top: 14px; }
+.team-row-actions { display: flex; align-items: center; gap: 5px; white-space: nowrap; }
+.team-row-actions .btn { min-height: 32px; }
+.team-scope-note { display: inline-block; color: #7b8d7d; font-size: 11px; white-space: nowrap; }
 
 /* Selector múltiple de sucursales */
 .multi-select { position: relative; width: 100%; margin-top: 10px; }

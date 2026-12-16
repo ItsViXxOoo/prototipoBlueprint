@@ -69,3 +69,28 @@ Los datos viven en memoria y se reinician al recargar. No se probaron servicios 
 - Formulario verificado en Chrome headless contra `vite preview` a 1440×900, 768×1024 y 390×844: bloques Persona, Rol y alcance y Sucursales autorizadas; el selector de rol actualiza la pista al cambiar de perfil; el selector múltiple agrupa por marca, abre hacia arriba cuando falta espacio y muestra «1 de 4 seleccionadas», «Todas» y «Limpiar».
 - Ciclo completo comprobado: nombre obligatorio, aviso al quedarse sin sucursales, error al enviar sin sucursal, alta con cuatro sucursales y aviso «Integrante agregado sin enviar invitaciones». El perfil Administrador de Sucursal ve una sola sucursal como dato fijo y solo tres roles asignables.
 - `Escape` con el menú abierto cierra solo la lista y conserva el diálogo; el foco vuelve al disparador. Sin desborde horizontal ni errores de consola en las tres resoluciones. En móvil el pie con resumen y acciones queda fijo, deja visible el selector de sucursales y muestra el error dentro del propio pie. Falta la revisión en el navegador de escritorio del usuario.
+
+## Edición de roles en Equipo · 15 de diciembre de 2026
+
+- La matriz del reporte disponible (página 14) confirma gestión de usuarios y roles para Propietario, Administrador General y, de forma limitada, Administrador de Sucursal.
+- Compilación TypeScript y Vite correcta; 50 pruebas aprobadas. Las nuevas verifican rol anterior y nuevo, restricción por marca/sucursal, delegación `manageTeam`, ocultación de acciones al Cajero y presentación del caso de alcance compartido.
+- La edición conserva sucursales y actualiza solo el registro de Equipo y la bitácora local. Las tarjetas fijas de acceso a la demostración permanecen sin cambios. No se realizó una nueva inspección visual interactiva del diálogo en esta iteración.
+
+## Consistencia comercial · 16 de diciembre de 2026
+
+- `npm.cmd test`: 59 pruebas aprobadas. `src/commerce.test.ts` recorre venta con stock y cobro, rechazo de pago, fiado y abono, devolución parcial y total, devolución de fiado abonado, prorrateo de medio mixto, anulación, múltiples turnos, conservación de movimientos, gastos y retiros personales, y atribución de devoluciones al período correcto.
+- `npm.cmd run build`: TypeScript y Vite correctos. Vite mantiene el aviso informativo de un chunk principal superior a 500 kB.
+- No se ejecutó una inspección visual interactiva en navegador para esta iteración. El estado continúa siendo local y se reinicia al recargar.
+
+## Trazabilidad de viajes · 16 de diciembre de 2026
+
+- Se cotejaron las láminas `01`–`08` del archivo local `Blueprint_Almacenes_Flujos_Actualizados.drawio` con el PDF v9, el documento anterior y el código de `dev`. El enlace abreviado remoto no se pudo consultar; no se afirma paridad entre ambos.
+- Comprobación automática del Markdown: 125 identificadores de viaje únicos; 44 subflujos distribuidos en ocho diagramas; todas las referencias de la matriz apuntan a identificadores existentes; los 125 viajes contienen los once campos exigidos. Se agregaron `INV-17`, `AUT-06` y `SUP-08`.
+- Esta es una validación de trazabilidad documental. No se volvieron a ejecutar pruebas de aplicación ni recorridos manuales de interfaz para esta actualización. Los estados «Implementado en demo» se basan en revisión estática y pruebas previas, y requieren certificación del recorrido completo.
+
+## Etapa 2 · Bloques 1 y 2 · 16 de diciembre de 2026
+
+- Línea base al retomar `dev`: 73 pruebas aprobadas, `npx.cmd tsc --noEmit` correcto y compilación Vite correcta. Había cambios locales previos en código y documentación; no se descartaron ni se creó commit.
+- Auditoría del Bloque 1: `userCanInScope` ya mantenía rol y alcance en la misma asignación, pero Equipo editaba la primera asignación de una persona. La delegación buscaba un rol del otorgante por separado del alcance y permitía elegir otro otorgante desde la interfaz. El rol numérico no era una regla suficiente para autorizar acciones.
+- Tras los cambios, las pruebas unitarias comprueban dos gestores de marcas distintas, una persona con Cajero en Providencia e Inventario en La Reina, edición y revocación individual, desactivación completa, autoconcesión, alcance ajeno y delegación de otra marca. La prueba de navegación por URL existente conserva el bloqueo de `/app/cashier/equipo` y el aislamiento de plataforma; no prueba aún una URL por identidad individual.
+- Resultado al cierre: **83 pruebas aprobadas**, TypeScript sin errores y `npm.cmd run build` correcto. `git diff --check` no detectó errores de espacios. Vite conserva el aviso de tamaño del paquete principal. No se hizo prueba manual interactiva del nuevo diálogo; la navegación por persona y el bloqueo de un perfil demo desactivado siguen pendientes de Bloques 3 y 6.

@@ -102,4 +102,15 @@ describe("Recorridos de entrada por rol", () => {
     expect(general).not.toContain("Guardar cambios");
     expect(general).not.toContain("Bitácora");
   });
+
+  it("muestra edición de roles solo a gestores dentro de su alcance", () => {
+    const owner = renderRoute("/app/owner/equipo");
+    expect(owner).toContain("Ver asignaciones");
+    const general = renderRoute("/app/generalAdmin/equipo");
+    expect(general).toContain("Valentina Soto");
+    expect(general).toContain("Ver asignaciones");
+    const admin = renderRoute("/app/admin/equipo");
+    expect(admin).toContain("Ver asignaciones");
+    expect(renderRoute("/app/cashier/equipo")).toContain("Este acceso no está habilitado");
+  });
 });

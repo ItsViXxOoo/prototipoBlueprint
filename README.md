@@ -27,9 +27,9 @@ El contexto activo se elige desde el encabezado. El propietario entra al resumen
 
 - **Landing:** presenta una organización de ejemplo con dos marcas, cuatro sucursales y siete roles. El recorrido visual muestra Resumen de organización → Indicadores → Inventario de Providencia → POS de Providencia → Resumen. Sus datos proceden de la semilla local, pero la animación sigue independiente del estado operativo. Incluye controles de escena, pausa y respeto al movimiento reducido.
 - **Acceso:** siete tarjetas de rol, sin credenciales. Al escoger una se muestra su pantalla inicial y sus tareas; cada tarjeta conserva entrada directa.
-- **Dueño:** organización, dos marcas comerciales, sucursales, equipo, configuración y operaciones. Puede crear marcas y empresas legales de ejemplo.
-- **Administrador General:** operación y reportes consolidados de las marcas asignadas.
-- **Administrador:** coordinación de la sucursal asignada, pedidos, caja, clientes y aprobaciones.
+- **Dueño:** organización, dos marcas comerciales, sucursales, equipo, configuración y operaciones. Puede crear marcas y empresas legales de ejemplo, además de cambiar roles inferiores de integrantes.
+- **Administrador General:** operación y reportes consolidados de las marcas asignadas; administra roles operativos dentro de su alcance.
+- **Administrador:** coordinación de la sucursal asignada, pedidos, caja, clientes y aprobaciones; edita roles operativos cuando tiene delegación.
 - **Supervisor:** caja, incidencias, descuentos, devoluciones y fiados autorizados.
 - **Cajero:** POS, apertura y cierre, sus ventas, consultas y solicitudes.
 - **Bodega:** stock, conteos, mermas, transferencias, recepción parcial y propuestas de reposición.
@@ -42,7 +42,7 @@ El selector del encabezado muestra el nivel activo y permite cambiar entre los �
 1. Entra como **Cajero**, abre caja con $20.000 y agrega una leche Colun de $1.290.
 2. Cobra en efectivo, recibe $2.000 y comprueba el vuelto de $710. Consulta el comprobante simulado y el stock (8 → 7).
 3. Prueba tarjeta con **Simular un pago rechazado**. El primer intento no crea venta; el reintento sí.
-4. En Ventas, solicita devolución de una venta creada en el turno. Cambia a **Supervisor**, revisa la solicitud y aprueba con motivo. Stock y cobro se revierten una sola vez.
+4. En Ventas, solicita devolución parcial o total de una venta creada. También puedes solicitar una anulación completa mientras su turno esté abierto. Cambia a **Supervisor**, revisa la solicitud y aprueba con motivo.
 5. Como **Bodega**, recibe 12 unidades de la OC-201, indicando lote y vencimiento. El pedido queda parcial. Propón una merma o reposición.
 6. Cambia a **Administrador** y resuelve la propuesta en Autorizaciones. Una reposición aprobada crea un pedido; un ajuste aprobado modifica stock.
 7. Como **Dueño**, edita un precio, crea una sucursal y cambia de ubicación con el selector superior. La nueva sucursal comienza con catálogo y stock cero.
@@ -54,13 +54,18 @@ Para probar un fiado o descuento como cajero: crea una solicitud del tipo corres
 
 Todo vive en memoria React. Cambiar de rol mediante la aplicación conserva las operaciones; **recargar la página reinicia la demo**. Cada pestaña tiene su propio estado. No existe autenticación real: las rutas de roles son un selector de experiencias, no una frontera de seguridad para producción.
 
-La demo usa una organización con dos marcas, cuatro sucursales iniciales y dos contribuyentes de ejemplo vinculados a sus locales. Permite crear marcas, contribuyentes y sucursales. Los perfiles tienen ámbitos asignados; el propietario puede recorrer toda su organización y el Administrador General solo la marca asignada. El calendario está situado en diciembre de 2026. Las series horarias e históricos ilustrativos se identifican como ejemplos; las tablas, caja, stock y saldos reflejan las operaciones locales. Los registros históricos iniciales no se pueden devolver porque no contienen detalle de ítems ni turno.
+La demo usa una organización con dos marcas, cuatro sucursales iniciales y dos contribuyentes de ejemplo vinculados a sus locales. Permite crear marcas, contribuyentes y sucursales. Los perfiles tienen ámbitos asignados; el propietario puede recorrer toda su organización y el Administrador General solo la marca asignada. El calendario está situado en diciembre de 2026. Los gráficos y períodos de reportes se calculan desde operaciones locales fechadas. Los registros históricos iniciales no se pueden devolver porque no contienen detalle de ítems ni turno.
+
+Venta, pago y comprobante simulado mantienen estados separados. Los turnos y movimientos de caja permanecen durante la sesión; los gastos operativos y retiros personales se clasifican aparte de los cobros. Clientes conserva cargos y abonos y calcula el saldo desde ese historial. Ningún documento de la demo tiene validez tributaria.
+
+En Equipo se pueden agregar integrantes y cambiar sus roles dentro del alcance autorizado. Esos registros son locales y no modifican los siete perfiles fijos de entrada a la demostración.
 
 No hay backend, base remota, pagos, SII, facturación, invitaciones enviadas ni contratación. Los planes, incidencias de conexión y cuentas globales son simulados. La imagen de cielo aportada por el componente Skyline usa un recurso público de 21st.dev; si falla, quedan el fondo CSS y las nubes SVG.
 
 ## Código
 
 - `src/domain.ts`: roles, permisos, tipos, datos iniciales y validación de cobro.
+- `src/commerce.ts`: reglas locales de venta, fiados, correcciones, caja y reportes.
 - `src/App.tsx`: estado compartido, rutas protegidas por rol y módulos.
 - `src/Landing.tsx`: landing y selector de roles.
 - `src/components/ui/skyline-freelance-hero.tsx`: base Skyline incorporada por OpenCode, conservada y ajustada.
@@ -68,6 +73,7 @@ No hay backend, base remota, pagos, SII, facturación, invitaciones enviadas ni 
 - `src/components/ui/index.tsx`: botón de composición shadcn/ui y diálogo Radix con gestión de foco.
 - `src/styles.css`: sistema visual, estados y adaptación móvil.
 - `src/domain.test.ts`: pruebas de permisos, cantidades, pagos, crédito y aislamiento.
+- `src/commerce.test.ts`: pruebas de operaciones comerciales y financieras encadenadas.
 
 React, TypeScript, Vite, Tailwind CSS 4, patrones shadcn/ui, Radix, Lucide, Framer Motion, React Router y Recharts. Gráficos y animación se compilan en archivos separados.
 

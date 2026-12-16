@@ -71,7 +71,7 @@ La referencia actual es el PDF «Reporte almacenes - Vicente Lopez (9).pdf» adj
 - Siete perfiles. Propietario abarca la organización; Administrador General tiene La Despensa; Administrador de Sucursal, Supervisor y Cajero tienen Providencia; Inventario tiene Providencia y La Reina. Superadministrador solo tiene plataforma y ninguna acción comercial por defecto.
 - canInScope exige permiso por rol, acción y sucursal autorizada. Equipo admite varias sucursales y limita los roles asignables. Los permisos condicionados de equipo requieren delegación explícita en los datos locales.
 - Cada solicitud pendiente recibe un responsable por rol y ámbito. Las transferencias dentro de una marca descuentan origen al aprobarse, quedan en tránsito y suman destino al confirmar recepción. No se representan transferencias entre marcas en esta etapa.
-- Los reportes consolidan sucursal, marca y, para propietario, organización. Las series horarias siguen siendo ilustrativas.
+- Los reportes consolidan sucursal, marca y, para propietario, organización. Los gráficos y períodos comerciales ahora se calculan desde operaciones fechadas; el recorrido de la portada sigue siendo decorativo.
 - Soporte excepcional con datos comerciales queda fuera de esta etapa: el panel técnico no concede suplantación ni acceso automático. No hay backend, autenticación productiva ni integraciones reales.
 
 Supuestos acotados: la demo usa un perfil fijo por rol, aunque cada registro de equipo puede recibir varias sucursales. El catálogo conserva registros locales compatibles con POS; al crear un producto se replica su ficha dentro de la misma marca con stock cero en las otras sucursales. Los cambios de nombre y código se sincronizan en la marca, mientras precio, costo, mínimo y existencias siguen siendo locales. La edición de parámetros comerciales delegados queda sin habilitar hasta definir su política.
@@ -91,7 +91,7 @@ No se adjuntó un PDF distinto en esta etapa; se usó el último archivo disponi
 
 La portada presenta los siete perfiles, Comercial Barrio Vivo, sus dos marcas y cuatro sucursales. El recorrido decorativo empieza en el resumen de organización del Propietario, muestra indicadores consolidados y pasa a Inventario y POS de Providencia con perfiles operativos. Los productos y cifras de ejemplo se leen de la semilla local al cargar el componente; el recorrido no comparte ni modifica el estado React de las operaciones. Se conservan pausa, selección manual de escena y preferencia de movimiento reducido.
 
-El Dashboard operativo muestra la fecha actual en horario de Santiago; el período semanal se identifica como ilustrativo.
+El Dashboard operativo muestra la fecha actual en horario de Santiago y filtra las operaciones de hoy o de los últimos siete días.
 
 ## Entrada y configuración · 15 de diciembre de 2026
 
@@ -104,11 +104,32 @@ El Dashboard operativo muestra la fecha actual en horario de Santiago; el perío
 - El selector de contexto se concentra en el encabezado; se eliminó la barra de tres niveles y el bloque estático del sidebar. Para perfiles con una sola sucursal se muestra el contexto fijo. El Superadministrador conserva un encabezado de plataforma sin acceso a negocios.
 - El menú lateral se agrupa por tareas visibles para cada rol. «Principal» contiene solo la pantalla inicial del perfil; Venta y caja, Inventario y compras, Análisis y Administración conservan los mismos módulos y permisos. Los grupos secundarios se pueden plegar.
 - Elegir organización o marca desde el selector abre su resumen; elegir sucursal mantiene el módulo actual en el nuevo ámbito autorizado. En un resumen consolidado, «Elegir sucursal para vender» abre el selector antes de entrar a POS. Los módulos operativos siguen mostrando la sucursal concreta en el encabezado.
-- Los resúmenes de organización y marca muestran primero la comparación de marcas o sucursales. Los enlaces rápidos dependientes de una caja local aparecen solo en el resumen de sucursal. La serie horaria sigue rotulada como ejemplo.
+- Los resúmenes de organización y marca muestran primero la comparación de marcas o sucursales. Los enlaces rápidos dependientes de una caja local aparecen solo en el resumen de sucursal. La serie horaria usa ventas netas registradas.
+
+## Consistencia comercial · 16 de diciembre de 2026
+
+- `src/commerce.ts` concentra las mutaciones comerciales del estado local: apertura/cierre, cobros, abonos, gastos, retiros, devoluciones y anulaciones. Las pantallas comprueban la operación sobre una copia antes de aplicarla al estado React.
+- Una venta tiene estado comercial, de pago y de documento simulado independientes. Un pago rechazado queda en intentos de pago y no crea venta. El fiado genera un cargo en el libro del cliente; un abono reduce ese saldo y registra efectivo, sin crear otra venta.
+- Anulación completa solo durante el turno original abierto; devolución puede ser parcial y se registra como corrección fechada. Las cantidades devueltas regresan al stock una vez. El documento es únicamente una representación local sin emisión tributaria real.
+- Cada caja conserva turnos y movimientos anteriores. Los gastos operativos y retiros personales son movimientos distintos de ventas y abonos. Los reportes usan la fecha de ventas, ajustes y cobros; una devolución posterior se atribuye al día de la corrección.
 
 ## Alta de integrantes · 15 de diciembre de 2026
 
 - El alta de Equipo se divide en Persona, Rol y alcance y Sucursales autorizadas. El resumen vivo y las acciones comparten un pie que se fija en móvil para no separar la decisión del botón.
 - El rol se elige con el selector existente más una pista de una línea (`teamHint` en `roles`); solo aparecen los roles que `canManageRole` permite al perfil activo. La matriz de permisos no cambia.
 - Las sucursales se eligen en un selector múltiple agrupado por marca (`src/components/ui/multi-select.tsx`), con contador, «Todas» y «Limpiar». Si el alcance tiene una sola sucursal, se muestra como dato fijo.
-- El formulario valida nombre y al menos una sucursal, conserva los guards de `canInScope`/`canManageRole` y limita la selección a `navigation.scopeBranchIds`. La cuenta sigue siendo ficticia: no se envían invitaciones.
+- El formulario valida nombre y al menos un ámbito; las mutaciones actuales usan `canManageUserAssignment` con identidad individual y limitan la selección a las marcas o sucursales autorizadas. La cuenta sigue siendo ficticia: no se envían invitaciones.
+
+## Edición de roles del equipo · 15 de diciembre de 2026
+
+La matriz de permisos del reporte disponible (página 14) contempla «Gestión de usuarios y roles operativos»: Propietario ✓, Administrador General ✓, Administrador de Sucursal L; los otros cuatro perfiles no tienen esa facultad. Se aplica el alcance de la página 11 y la delegación local `manageTeam` para los administradores.
+
+## Continuación de Etapa 2 · identidades y asignaciones individuales
+
+- El Bloque 1 de OpenCode dejó `users` y `userAssignments` por persona, pero Equipo seguía editando la primera asignación activa y el panel de delegación permitía elegir arbitrariamente al otorgante. Ahora cada alta, edición, revocación y cambio de estado se valida contra una asignación concreta del gestor, su rol, acción `team` y alcance. No se combinan rol de una asignación y sucursal de otra.
+- El Propietario asigna Administrador General por marca; los roles operativos se asignan por sucursal. Un Administrador General solo gestiona roles inferiores en su marca y un Administrador de Sucursal requiere `manageTeam` en su local. No se permite autoconcesión. Para desactivar a una persona, el gestor debe administrar **todas** sus asignaciones activas; así no apaga una cuenta compartida fuera de su ámbito.
+- Los perfiles de `/demo` siguen siendo personajes fijos. La cuenta individual creada en Equipo y sus asignaciones ya tienen reglas y trazabilidad local, pero todavía no determinan la navegación ni permiten cambiar de función activa. Eso corresponde al Bloque 3; el bloqueo de perfiles demo desactivados y la salida con operaciones pendientes quedan en Bloque 6. No se presenta el prototipo como autenticación real.
+- La jerarquía numérica de roles se retiró de la delegación: autorizar depende de la acción y el alcance de una asignación **del otorgante** y de una asignación compatible del beneficiario. La delegación tampoco concede acceso comercial al Superadministrador. Una concesión revocada o cuyo usuario/alcance quedó inactivo no se utiliza.
+
+- La ficha de una persona presenta asignaciones individuales. Se puede cambiar rol **y alcance** de una sola asignación sin afectar las demás; la revocación conserva el registro inactivo y se anota en la bitácora local.
+- El alta propone Cajero y valida que cada sucursal o marca seleccionada esté íntegramente en el alcance del gestor. Una persona compartida con una asignación fuera de ese ámbito puede consultarse solo en la parte visible; el gestor parcial no puede desactivar toda su cuenta.

@@ -181,7 +181,8 @@ export function can(role: Role, action: string) {
     ].includes(action);
   const rights: Record<string, Role[]> = {
     stock: ["generalAdmin", "admin", "inventory"],
-    catalog: ["generalAdmin", "admin"],
+    catalog: ["generalAdmin", "admin", "inventory"],
+    catalogEditPrice: ["generalAdmin", "admin"],
     purchase: ["generalAdmin", "admin"],
     receive: ["generalAdmin", "admin", "inventory"],
     approve: ["generalAdmin", "admin", "supervisor"],
@@ -215,6 +216,33 @@ export interface RoleAssignment {
   brandIds: string[];
   branchIds: string[];
   delegatedActions: string[];
+}
+export interface User {
+  id: number;
+  name: string;
+  active: boolean;
+}
+export interface UserAssignment {
+  id: number;
+  userId: number;
+  role: Role;
+  organizationId?: string;
+  brandId?: string;
+  branchId?: string;
+  delegatedActions: string[];
+  active: boolean;
+}
+export type AssignmentScope = Pick<UserAssignment, "organizationId" | "brandId" | "branchId">;
+export type AssignmentResult = { ok: boolean; error?: string; assignment?: UserAssignment };
+export interface Delegation {
+  id: number;
+  grantedBy: number;
+  grantedToUserId: number;
+  action: string;
+  scopeType: "branch" | "brand" | "organization";
+  scopeId: string;
+  grantedAt: string;
+  revokedAt?: string;
 }
 export function allowedBranches(state: State, role: Role): string[] {
   const assignment = state.assignments[role];
@@ -374,6 +402,306 @@ export function canManageRole(manager: Role, target: Role) {
   if (manager === "admin")
     return ["supervisor", "cashier", "inventory"].includes(target);
   return false;
+}
+interface TeamMemberLike {
+  role: Role;
+  branchId?: string;
+  branchIds?: string[];
+}
+
+export function canManageTeamMember(
+  state: State,
+  manager: Role,
+  member: TeamMemberLike,
+  nextRole: Role = member.role,
+) {
+  const branchIds = member.branchIds
+    ? member.branchIds
+    : member.branchId
+      ? [member.branchId]
+      : [];
+  return (
+    canManageRole(manager, member.role) &&
+    canManageRole(manager, nextRole) &&
+    branchIds.length > 0 &&
+    branchIds.every((id) => canInScope(state, manager, "team", id))
+  );
+}
+export function getUser(state: State, userId: number): User | undefined {
+  return state.users.find((user) => user.id === userId);
+}
+export function getUserAssignments(
+  state: State,
+  userId: number,
+): UserAssignment[] {
+  return state.userAssignments.filter(
+    (a) => a.userId === userId && a.active,
+  );
+}
+export function getActiveAssignments(state: State, userId: number): UserAssignment[] {
+  const user = getUser(state, userId);
+  if (!user || !user.active) return [];
+  return getUserAssignments(state, userId);
+}
+export function assignmentBranchIds(state: State, scope: AssignmentScope): string[] {
+  if ([scope.organizationId, scope.brandId, scope.branchId].filter(Boolean).length !== 1) return [];
+  if (scope.branchId) return state.branches[scope.branchId] ? [scope.branchId] : [];
+  if (scope.brandId && !state.brands.some((brand) => brand.id === scope.brandId)) return [];
+  if (scope.organizationId && !state.organizations.some((organization) => organization.id === scope.organizationId)) return [];
+  return Object.entries(state.branches).filter(([, branch]) =>
+    scope.brandId ? branch.brandId === scope.brandId : branch.organizationId === scope.organizationId,
+  ).map(([id]) => id);
+}
+function validAssignmentScope(state: State, role: Role, scope: AssignmentScope): boolean {
+  if (role === "superadmin" || role === "owner") return false;
+  if (role === "generalAdmin") return !!scope.brandId && assignmentBranchIds(state, scope).length > 0;
+  return !!scope.branchId && assignmentBranchIds(state, scope).length === 1;
+}
+export function canManageUserAssignment(
+  state: State, actorUserId: number, targetUserId: number,
+  role: Role, scope: AssignmentScope,
+): boolean {
+  if (actorUserId === targetUserId || !getUser(state, actorUserId)?.active || !getUser(state, targetUserId)) return false;
+  if (state.userAssignments.some((assignment) => assignment.userId === targetUserId && (assignment.role === "owner" || assignment.role === "superadmin"))) return false;
+  if (!validAssignmentScope(state, role, scope)) return false;
+  const branches = assignmentBranchIds(state, scope);
+  return getActiveAssignments(state, actorUserId).some((manager) =>
+    canManageRole(manager.role, role) &&
+    branches.every((id) => assignmentCanInScope(state, manager, "team", id)),
+  );
+}
+export function addUserAssignment(
+  state: State, actorUserId: number, targetUserId: number,
+  role: Role, scope: AssignmentScope,
+): AssignmentResult {
+  if (!getUser(state, targetUserId)?.active) return { ok: false, error: "La persona está desactivada." };
+  if (!canManageUserAssignment(state, actorUserId, targetUserId, role, scope)) return { ok: false, error: "No puedes asignar ese rol o alcance." };
+  if (state.userAssignments.some((a) => a.userId === targetUserId && a.active && a.role === role &&
+    a.organizationId === scope.organizationId && a.brandId === scope.brandId && a.branchId === scope.branchId))
+    return { ok: false, error: "Esta asignación ya existe." };
+  const assignment: UserAssignment = {
+    id: Math.max(0, ...state.userAssignments.map((a) => a.id)) + 1,
+    userId: targetUserId, role, ...scope, delegatedActions: [], active: true,
+  };
+  state.userAssignments.push(assignment);
+  state.audit.unshift(`${new Date().toISOString()} · Usuario ${actorUserId} asignó ${role} a ${targetUserId} en ${scope.organizationId ?? scope.brandId ?? scope.branchId}`);
+  return { ok: true, assignment };
+}
+export function editUserAssignment(
+  state: State, actorUserId: number, assignmentId: number,
+  role: Role, scope: AssignmentScope,
+): AssignmentResult {
+  const existing = state.userAssignments.find((a) => a.id === assignmentId && a.active);
+  if (!existing) return { ok: false, error: "La asignación no está activa." };
+  if (!canManageUserAssignment(state, actorUserId, existing.userId, existing.role, existing) ||
+      !canManageUserAssignment(state, actorUserId, existing.userId, role, scope))
+    return { ok: false, error: "No puedes modificar ese rol o alcance." };
+  if (state.userAssignments.some((a) => a.id !== assignmentId && a.userId === existing.userId && a.active && a.role === role &&
+    a.organizationId === scope.organizationId && a.brandId === scope.brandId && a.branchId === scope.branchId))
+    return { ok: false, error: "Esta asignación ya existe." };
+  const previous = `${existing.role}:${existing.organizationId ?? existing.brandId ?? existing.branchId}`;
+  Object.assign(existing, { role, organizationId: scope.organizationId, brandId: scope.brandId, branchId: scope.branchId, delegatedActions: [] });
+  state.audit.unshift(`${new Date().toISOString()} · Usuario ${actorUserId} cambió asignación ${assignmentId} de ${previous} a ${role}:${scope.organizationId ?? scope.brandId ?? scope.branchId}`);
+  return { ok: true, assignment: existing };
+}
+export function revokeUserAssignment(state: State, actorUserId: number, assignmentId: number): AssignmentResult {
+  const existing = state.userAssignments.find((a) => a.id === assignmentId && a.active);
+  if (!existing) return { ok: false, error: "La asignación no está activa." };
+  if (!canManageUserAssignment(state, actorUserId, existing.userId, existing.role, existing))
+    return { ok: false, error: "No puedes revocar esta asignación." };
+  existing.active = false;
+  state.audit.unshift(`${new Date().toISOString()} · Usuario ${actorUserId} revocó asignación ${assignmentId}`);
+  return { ok: true, assignment: existing };
+}
+export function setUserActive(state: State, actorUserId: number, targetUserId: number, active: boolean): AssignmentResult {
+  const user = getUser(state, targetUserId);
+  if (!user || actorUserId === targetUserId) return { ok: false, error: "No puedes cambiar el estado de esta persona." };
+  const activeAssignments = state.userAssignments.filter((a) => a.userId === targetUserId && a.active);
+  const assignments = activeAssignments.length ? activeAssignments : state.userAssignments.filter((a) => a.userId === targetUserId);
+  if (!assignments.length || !assignments.every((a) => canManageUserAssignment(state, actorUserId, targetUserId, a.role, a)))
+    return { ok: false, error: "No puedes cambiar el estado de una persona con asignaciones fuera de tu alcance." };
+  user.active = active;
+  state.audit.unshift(`${new Date().toISOString()} · Usuario ${actorUserId} ${active ? "reactivó" : "desactivó"} a ${targetUserId}`);
+  return { ok: true };
+}
+export function userAllowedBranches(state: State, userId: number): string[] {
+  const assignments = getActiveAssignments(state, userId);
+  if (assignments.length === 0) return [];
+  const branchIds = new Set<string>();
+  assignments.forEach((a) => {
+    if (a.branchId) {
+      branchIds.add(a.branchId);
+    } else if (a.brandId) {
+      Object.entries(state.branches).forEach(([id, b]) => {
+        if (b.brandId === a.brandId) branchIds.add(id);
+      });
+    } else if (a.organizationId) {
+      Object.entries(state.branches).forEach(([id, b]) => {
+        if (b.organizationId === a.organizationId) branchIds.add(id);
+      });
+    }
+  });
+  return Array.from(branchIds);
+}
+export function assignmentCanInScope(
+  state: State,
+  assignment: UserAssignment,
+  action: string,
+  branchId: string,
+): boolean {
+  if (!assignment.active) return false;
+  if (!can(assignment.role, action)) return false;
+  const branch = state.branches[branchId];
+  if (!branch) return false;
+  const inScope =
+    (assignment.branchId && assignment.branchId === branchId) ||
+    (assignment.brandId && branch.brandId === assignment.brandId) ||
+    (assignment.organizationId &&
+      branch.organizationId === assignment.organizationId);
+  if (!inScope) return false;
+  if (
+    ["team", "settings"].includes(action) &&
+    assignment.role !== "owner"
+  ) {
+    return assignment.delegatedActions.includes(
+      action === "team" ? "manageTeam" : "manageSettings",
+    );
+  }
+  return true;
+}
+export function userCanInScope(
+  state: State,
+  userId: number,
+  action: string,
+  branchId: string,
+): boolean {
+  const user = getUser(state, userId);
+  if (!user || !user.active) return false;
+  return getActiveAssignments(state, userId).some((a) =>
+    assignmentCanInScope(state, a, action, branchId),
+  );
+}
+export function getActiveDelegation(
+  state: State,
+  userId: number,
+  action: string,
+  branchId: string,
+): Delegation | undefined {
+  if (!getUser(state, userId)?.active || !state.branches[branchId]) return undefined;
+  if (!getActiveAssignments(state, userId).some((a) => can(a.role, action) && assignmentBranchIds(state, a).includes(branchId))) return undefined;
+  return state.delegations.find(
+    (d) =>
+      d.grantedToUserId === userId &&
+      d.action === action &&
+      !d.revokedAt &&
+      canGrantDelegation(state, d.grantedBy, d.action, d.scopeType, d.scopeId) &&
+      ((d.scopeType === "branch" && d.scopeId === branchId) ||
+        (d.scopeType === "brand" &&
+          state.branches[branchId]?.brandId === d.scopeId) ||
+        (d.scopeType === "organization" &&
+          state.branches[branchId]?.organizationId === d.scopeId)),
+  );
+}
+export function userCanWithDelegation(
+  state: State,
+  userId: number,
+  action: string,
+  branchId: string,
+): boolean {
+  if (userCanInScope(state, userId, action, branchId)) return true;
+  return !!getActiveDelegation(state, userId, action, branchId);
+}
+export function getGrantorRoleForScope(
+  state: State,
+  grantorUserId: number,
+  scopeType: Delegation["scopeType"],
+  scopeId: string,
+): Role | undefined {
+  const grantor = getUser(state, grantorUserId);
+  if (!grantor || !grantor.active) return undefined;
+  const scope: AssignmentScope = scopeType === "branch" ? { branchId: scopeId }
+    : scopeType === "brand" ? { brandId: scopeId } : { organizationId: scopeId };
+  const branches = assignmentBranchIds(state, scope);
+  if (!branches.length) return undefined;
+  return getActiveAssignments(state, grantorUserId).find((a) =>
+    ["owner", "generalAdmin", "admin"].includes(a.role) &&
+    branches.every((id) => assignmentCanInScope(state, a, "team", id)),
+  )?.role;
+}
+export function canGrantDelegation(
+  state: State,
+  grantorUserId: number,
+  action: string,
+  scopeType: Delegation["scopeType"],
+  scopeId: string,
+): boolean {
+  const scope: AssignmentScope = scopeType === "branch" ? { branchId: scopeId }
+    : scopeType === "brand" ? { brandId: scopeId } : { organizationId: scopeId };
+  const branches = assignmentBranchIds(state, scope);
+  if (!branches.length || !["approve", "catalog", "stock", "cash", "team", "settings"].includes(action)) return false;
+  return getActiveAssignments(state, grantorUserId).some((a) =>
+    ["owner", "generalAdmin", "admin"].includes(a.role) &&
+    branches.every((id) => assignmentCanInScope(state, a, "team", id) && assignmentCanInScope(state, a, action, id)),
+  );
+}
+export function grantDelegation(
+  state: State,
+  grantorUserId: number,
+  grantedToUserId: number,
+  action: string,
+  scopeType: Delegation["scopeType"],
+  scopeId: string,
+): { ok: boolean; error?: string } {
+  const grantor = getUser(state, grantorUserId);
+  const grantee = getUser(state, grantedToUserId);
+  if (!grantor || !grantor.active)
+    return { ok: false, error: "El otorgante no existe o está inactivo." };
+  if (!grantee || !grantee.active)
+    return { ok: false, error: "El beneficiario no existe o está inactivo." };
+  if (grantor.id === grantee.id)
+    return { ok: false, error: "No puedes delegarte a ti mismo." };
+  if (!canGrantDelegation(state, grantorUserId, action, scopeType, scopeId))
+    return {
+      ok: false,
+      error: "No tienes autoridad para delegar esa acción en ese alcance.",
+    };
+  const scope: AssignmentScope = scopeType === "branch" ? { branchId: scopeId }
+    : scopeType === "brand" ? { brandId: scopeId } : { organizationId: scopeId };
+  const branches = assignmentBranchIds(state, scope);
+  if (!getActiveAssignments(state, grantedToUserId).some((a) =>
+    can(a.role, action) && branches.every((id) => assignmentBranchIds(state, a).includes(id)) &&
+    getActiveAssignments(state, grantorUserId).some((manager) => canManageRole(manager.role, a.role) &&
+      branches.every((id) => assignmentCanInScope(state, manager, "team", id) && assignmentCanInScope(state, manager, action, id))),
+  )) return { ok: false, error: "El beneficiario no tiene un rol y alcance compatibles con esta acción." };
+  state.delegations.push({
+    id: Date.now(),
+    grantedBy: grantorUserId,
+    grantedToUserId,
+    action,
+    scopeType,
+    scopeId,
+    grantedAt: new Date().toISOString(),
+  });
+  state.audit.unshift(`${new Date().toISOString()} · Usuario ${grantorUserId} delegó ${action} a ${grantedToUserId} en ${scopeType}:${scopeId}`);
+  return { ok: true };
+}
+export function revokeDelegation(
+  state: State,
+  revokerUserId: number,
+  delegationId: number,
+): { ok: boolean; error?: string } {
+  const delegation = state.delegations.find((d) => d.id === delegationId);
+  if (!delegation)
+    return { ok: false, error: "La delegación no existe." };
+  if (delegation.revokedAt) return { ok: false, error: "La delegación ya fue revocada." };
+  if (delegation.grantedBy !== revokerUserId)
+    return {
+      ok: false,
+      error: "Solo quien concedió la delegación puede revocarla.",
+    };
+  delegation.revokedAt = new Date().toISOString();
+  state.audit.unshift(`${delegation.revokedAt} · Usuario ${revokerUserId} revocó delegación ${delegationId}`);
+  return { ok: true };
 }
 export const money = (n: number) =>
   new Intl.NumberFormat("es-CL", {
@@ -555,8 +883,18 @@ export const seedProducts: Product[] = [
 export interface Sale {
   turnId?: number;
   cashPaid?: number;
+  cardPaid?: number;
+  creditPaid?: number;
   customerId?: number;
   discount?: number;
+  createdAt: string;
+  commercialStatus: "completed" | "partially_refunded" | "refunded" | "voided";
+  paymentStatus: "confirmed" | "pending" | "partially_refunded" | "refunded" | "voided";
+  documentStatus: "simulated" | "adjustment_simulated" | "voided";
+  refundedItems: Record<number, number>;
+  refundedTotal: number;
+  refundedCash: number;
+  refundedCard: number;
   id: string;
   branch: string;
   cashier: string;
@@ -566,6 +904,14 @@ export interface Sale {
   items: { id: number; qty: number; price: number }[];
   status: string;
 }
+export type RequestStatus =
+  | "Pendiente"
+  | "Aprobada"
+  | "Rechazada"
+  | "Vencida"
+  | "Utilizada"
+  | "En tránsito"
+  | "Recibida";
 export interface Request {
   supplier?: string;
   destinationBranchId?: string;
@@ -576,11 +922,27 @@ export interface Request {
   type: string;
   productId?: number;
   quantity?: number;
-  status: string;
+  status: RequestStatus;
   by: Role;
   assignedTo?: Role;
   organizationId?: string;
   brandId?: string;
+  saleAction?: "refund" | "void";
+  returnItems?: Record<number, number>;
+  customerId?: number;
+  saleId?: string;
+  amount?: number;
+  expiresAt?: string;
+  consumedAt?: string;
+  consumedBy?: Role;
+  resolvedAt?: string;
+  resolutionReason?: string;
+}
+export function isRequestValid(request: Request, now: string): boolean {
+  if (request.status !== "Pendiente") return false;
+  if (request.expiresAt && new Date(request.expiresAt).getTime() <= new Date(now).getTime())
+    return false;
+  return true;
 }
 export function approvalRoleForRequest(
   state: State,
@@ -590,7 +952,7 @@ export function approvalRoleForRequest(
 ): Role {
   if (
     by === "cashier" &&
-    (["descuento", "fiado", "ingreso", "retiro", "incidencia"].includes(type) ||
+    (["descuento", "fiado", "ingreso", "retiro", "income", "expense", "personal_withdrawal", "incidencia"].includes(type) ||
       type.startsWith("venta:"))
   )
     return "supervisor";
@@ -612,6 +974,59 @@ export interface Customer {
   debt: number;
   limit: number;
   branch: string;
+  entries: CustomerEntry[];
+}
+export interface CustomerEntry {
+  id: number;
+  at: string;
+  kind: "charge" | "payment" | "refund" | "cash_return";
+  amount: number;
+  saleId?: string;
+  note: string;
+}
+export interface CashTurn {
+  id: number;
+  branch: string;
+  operator: Role;
+  openedAt: string;
+  closedAt?: string;
+  openingFund: number;
+  expectedAtClose?: number;
+  counted?: number;
+}
+export type CashMovementKind =
+  | "opening" | "sale_cash" | "sale_card" | "credit_payment"
+  | "refund_cash" | "refund_card" | "income" | "expense"
+  | "personal_withdrawal" | "closing";
+export interface CashMovement {
+  id: number;
+  branch: string;
+  turnId: number;
+  at: string;
+  kind: CashMovementKind;
+  operator: Role;
+  amount: number;
+  note: string;
+  saleId?: string;
+  customerId?: number;
+}
+export interface PaymentAttempt {
+  id: number;
+  branch: string;
+  at: string;
+  method: string;
+  amount: number;
+  status: "rejected";
+}
+export interface SaleAdjustment {
+  id: number;
+  saleId: string;
+  branch: string;
+  at: string;
+  action: "refund" | "void";
+  amount: number;
+  items: Record<number, number>;
+  operator: Role;
 }
 export interface Purchase {
   id: number;
@@ -654,6 +1069,10 @@ export interface State {
   assignments: Record<Role, RoleAssignment>;
   branches: Record<string, BranchData>;
   sales: Sale[];
+  cashTurns: CashTurn[];
+  cashMovements: CashMovement[];
+  paymentAttempts: PaymentAttempt[];
+  saleAdjustments: SaleAdjustment[];
   requests: Request[];
   customers: Customer[];
   purchases: Purchase[];
@@ -672,6 +1091,9 @@ export interface State {
     string,
     { receipt: string; lowStock: boolean }
   >;
+  users: User[];
+  userAssignments: UserAssignment[];
+  delegations: Delegation[];
 }
 export function addProductToBrand(
   state: State,
@@ -793,6 +1215,14 @@ export const initialState = (): State => ({
   sales: [
     {
       id: "V-1048",
+      createdAt: new Date().toISOString(),
+      commercialStatus: "completed",
+      paymentStatus: "confirmed",
+      documentStatus: "simulated",
+      refundedItems: {},
+      refundedTotal: 0,
+      refundedCash: 0,
+      refundedCard: 0,
       branch: "Providencia",
       cashier: "cashier",
       total: 12480,
@@ -803,6 +1233,14 @@ export const initialState = (): State => ({
     },
     {
       id: "V-1047",
+      createdAt: new Date().toISOString(),
+      commercialStatus: "completed",
+      paymentStatus: "confirmed",
+      documentStatus: "simulated",
+      refundedItems: {},
+      refundedTotal: 0,
+      refundedCash: 0,
+      refundedCard: 0,
       branch: "Providencia",
       cashier: "owner",
       total: 8390,
@@ -813,6 +1251,14 @@ export const initialState = (): State => ({
     },
     {
       id: "V-1046",
+      createdAt: new Date().toISOString(),
+      commercialStatus: "completed",
+      paymentStatus: "confirmed",
+      documentStatus: "simulated",
+      refundedItems: {},
+      refundedTotal: 0,
+      refundedCash: 0,
+      refundedCard: 0,
       branch: "Ñuñoa",
       cashier: "cashier",
       total: 16750,
@@ -822,6 +1268,17 @@ export const initialState = (): State => ({
       status: "Completada",
     },
   ],
+  cashTurns: [
+    { id: 101, branch: "Providencia", operator: "cashier", openedAt: new Date().toISOString(), closedAt: new Date().toISOString(), openingFund: 0, expectedAtClose: 8390, counted: 8390 },
+    { id: 102, branch: "Ñuñoa", operator: "cashier", openedAt: new Date().toISOString(), closedAt: new Date().toISOString(), openingFund: 0, expectedAtClose: 0, counted: 0 },
+  ],
+  cashMovements: [
+    { id: 1, branch: "Providencia", turnId: 101, at: new Date().toISOString(), kind: "sale_card", operator: "cashier", amount: 12480, note: "Venta V-1048 · tarjeta simulada", saleId: "V-1048" },
+    { id: 2, branch: "Providencia", turnId: 101, at: new Date().toISOString(), kind: "sale_cash", operator: "owner", amount: 8390, note: "Venta V-1047 · efectivo", saleId: "V-1047" },
+    { id: 3, branch: "Ñuñoa", turnId: 102, at: new Date().toISOString(), kind: "sale_card", operator: "cashier", amount: 16750, note: "Venta V-1046 · tarjeta simulada", saleId: "V-1046" },
+  ],
+  paymentAttempts: [],
+  saleAdjustments: [],
   requests: [],
   customers: [
     {
@@ -830,6 +1287,7 @@ export const initialState = (): State => ({
       debt: 12500,
       limit: 30000,
       branch: "Providencia",
+      entries: [{ id: 1, at: new Date().toISOString(), kind: "charge", amount: 12500, note: "Saldo inicial de demostración" }],
     },
     {
       id: 2,
@@ -837,8 +1295,9 @@ export const initialState = (): State => ({
       debt: 6800,
       limit: 20000,
       branch: "Providencia",
+      entries: [{ id: 2, at: new Date().toISOString(), kind: "charge", amount: 6800, note: "Saldo inicial de demostración" }],
     },
-    { id: 3, name: "Ana Torres", debt: 0, limit: 25000, branch: "Ñuñoa" },
+    { id: 3, name: "Ana Torres", debt: 0, limit: 25000, branch: "Ñuñoa", entries: [] },
   ],
   purchases: [
     {
@@ -909,7 +1368,88 @@ export const initialState = (): State => ({
       branchIds: ["Providencia", "La Reina"],
       active: true,
     },
+    {
+      id: 4,
+      name: "Valentina Soto",
+      role: "cashier",
+      branch: "La Reina",
+      branchIds: ["La Reina"],
+      active: true,
+    },
   ],
+  users: [
+    { id: 1, name: "Camila Rojas", active: true },
+    { id: 2, name: "Javiera Muñoz", active: true },
+    { id: 3, name: "Diego Pérez", active: true },
+    { id: 4, name: "Valentina Soto", active: true },
+    { id: 5, name: "Camila Morales", active: true },
+    { id: 6, name: "Martín Silva", active: true },
+    { id: 7, name: "Vicente López", active: true },
+    { id: 8, name: "Francisca Morales", active: true },
+    { id: 9, name: "Andrés Soto", active: true },
+  ],
+  userAssignments: [
+    { id: 8, userId: 7, role: "owner", organizationId: "org-barrio", delegatedActions: [], active: true },
+    { id: 9, userId: 8, role: "generalAdmin", brandId: "marca-despensa", delegatedActions: ["manageTeam"], active: true },
+    { id: 10, userId: 9, role: "supervisor", branchId: "Providencia", delegatedActions: [], active: true },
+    {
+      id: 1,
+      userId: 1,
+      role: "admin",
+      branchId: "Providencia",
+      delegatedActions: ["manageTeam"],
+      active: true,
+    },
+    {
+      id: 2,
+      userId: 2,
+      role: "cashier",
+      branchId: "Providencia",
+      delegatedActions: [],
+      active: true,
+    },
+    {
+      id: 3,
+      userId: 3,
+      role: "inventory",
+      branchId: "Providencia",
+      delegatedActions: [],
+      active: true,
+    },
+    {
+      id: 4,
+      userId: 3,
+      role: "inventory",
+      branchId: "La Reina",
+      delegatedActions: [],
+      active: true,
+    },
+    {
+      id: 5,
+      userId: 4,
+      role: "cashier",
+      branchId: "La Reina",
+      delegatedActions: [],
+      active: true,
+    },
+    {
+      id: 6,
+      userId: 5,
+      role: "generalAdmin",
+      brandId: "marca-despensa",
+      delegatedActions: ["manageTeam"],
+      active: true,
+    },
+    {
+      id: 7,
+      userId: 6,
+      role: "generalAdmin",
+      brandId: "marca-don-pedro",
+      delegatedActions: ["manageTeam"],
+      active: true,
+    },
+  ],
+  delegations: [],
   stores: [
     { id: 1, name: "Almacén Don Pedro", plan: "Crece", active: true },
     { id: 2, name: "La Esquina de Ana", plan: "Esencial", active: true },

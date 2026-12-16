@@ -65,27 +65,52 @@ import {
 import { Button, Modal } from "./components/ui";
 import { Brand, Landing, RolePicker } from "./Landing";
 import {
+  adjustSale,
+  buildSalesReport,
+  closeCashTurn,
+  confirmSale,
+  customerBalance,
+  openCashTurn,
+  recordCashOperation,
+  recordCustomerPayment,
+  recordRejectedPayment,
+} from "./commerce";
+import {
   roles,
   modules,
   access,
   canInScope,
   allowedBranches,
   canManageRole,
+  canManageTeamMember,
   approvalRoleForRequest,
   addProductToBrand,
   updateBrandProductIdentity,
   resolveNavigationContext,
+  canGrantDelegation,
+  revokeDelegation,
+  grantDelegation,
+  getActiveAssignments,
+  assignmentBranchIds,
+  assignmentCanInScope,
+  canManageUserAssignment,
+  addUserAssignment,
+  editUserAssignment,
+  revokeUserAssignment,
+  setUserActive,
   type NavigationContext,
   type NavigationSelection,
+  type Delegation,
+  type UserAssignment,
   money,
   initialState,
   seedProducts,
-  validateCheckout,
   type State,
   type Role,
   type Module,
   type Product,
   type Sale,
+  type SaleAdjustment,
 } from "./domain";
 const icons = {
   dashboard: LayoutDashboard,
@@ -614,21 +639,18 @@ function ModuleView({ module }: { module: Module }) {
       return <Platform />;
   }
 }
-const chartData = [
-  { hour: "09:00", ventas: 18000 },
-  { hour: "10:00", ventas: 32000 },
-  { hour: "11:00", ventas: 27000 },
-  { hour: "12:00", ventas: 51000 },
-  { hour: "13:00", ventas: 42000 },
-  { hour: "14:00", ventas: 65000 },
-  { hour: "15:00", ventas: 49590 },
-];
-function Chart() {
+function Chart({ sales, adjustments = [] }: { sales: Sale[]; adjustments?: SaleAdjustment[] }) {
+  const hourOf = (at: string) => new Date(at).toLocaleTimeString("es-CL", { hour: "2-digit", hour12: false, timeZone: "America/Santiago" }) + ":00";
+  const hourly: Record<string, number> = {};
+  sales.forEach((sale) => { const hour = hourOf(sale.createdAt); hourly[hour] = (hourly[hour] ?? 0) + sale.total; });
+  adjustments.forEach((item) => { const hour = hourOf(item.at); hourly[hour] = (hourly[hour] ?? 0) - item.amount; });
+  const chartData = Object.entries(hourly).sort(([a], [b]) => a.localeCompare(b)).map(([hour, ventas]) => ({ hour, ventas }));
+  if (!chartData.length) return <Empty title="Sin ventas en este período" text="El gráfico aparecerá al registrar operaciones." />;
   return (
     <div
       className="chart"
       role="img"
-      aria-label="Ventas de ejemplo por hora: 18 mil a 65 mil pesos"
+      aria-label="Ventas netas registradas por hora"
     >
       <ResponsiveContainer width="100%" height="100%">
         <AreaChart
@@ -685,10 +707,9 @@ function Dashboard() {
       branchName: state.branches[id].name,
     })),
   );
-  const sales = state.sales.filter((s) => summaryBranches.includes(s.branch));
-  const total = sales
-    .filter((s) => s.status === "Completada")
-    .reduce((n, s) => n + s.total, 0);
+  const report = buildSalesReport(state, summaryBranches, period === "Hoy" ? "today" : "week");
+  const sales = report.sales;
+  const total = report.netSales;
   return (
     <>
       <Heading
@@ -707,7 +728,7 @@ function Dashboard() {
           onChange={(e) => setPeriod(e.target.value)}
         >
           <option>Hoy</option>
-          <option>Esta semana</option>
+          <option>Últimos 7 días</option>
         </StyledSelect>
         {navigation.level !== "branch" && summaryBranches.length > 1 ? <Button onClick={openContextPicker}><Store size={16} /> Elegir sucursal para vender</Button> : <Button asChild><Link to={"/app/" + role + "/pos"}><Plus size={16} /> Vender en {currentBranch.name}</Link></Button>}
       </Heading>
@@ -724,13 +745,7 @@ function Dashboard() {
             const brandBranches = summaryBranches.filter(
               (branchId) => state.branches[branchId].brandId === id,
             );
-            const brandTotal = sales
-              .filter(
-                (sale) =>
-                  brandBranches.includes(sale.branch) &&
-                  sale.status === "Completada",
-              )
-              .reduce((sum, sale) => sum + sale.total, 0);
+            const brandTotal = buildSalesReport(state, brandBranches, period === "Hoy" ? "today" : "week").netSales;
             return (
               <div className="request-row" key={id}>
                 <Store size={19} />
@@ -767,14 +782,7 @@ function Dashboard() {
               <div>
                 <strong>{state.branches[id].name}</strong>
                 <p>
-                  {money(
-                    sales
-                      .filter(
-                        (sale) =>
-                          sale.branch === id && sale.status === "Completada",
-                      )
-                      .reduce((sum, sale) => sum + sale.total, 0),
-                  )}{" "}
+                  {money(buildSalesReport(state, [id], period === "Hoy" ? "today" : "week").netSales)}{" "}
                   en ventas · Caja{" "}
                   {state.branches[id].open ? "abierta" : "cerrada"}
                 </p>
@@ -797,22 +805,22 @@ function Dashboard() {
           timeZone: "America/Santiago",
         }).format(new Date())}{" "}
         <span>•</span>{" "}
-        {period === "Hoy" ? "Resumen de hoy" : "Semana ilustrativa"}
+        {period === "Hoy" ? "Resumen de hoy" : "Últimos 7 días"}
       </div>
       <div className="metrics">
         <Metric
           title="Ventas registradas"
-          value={money(total + (period === "Hoy" ? 0 : 1249800))}
+          value={money(total)}
           detail={
             period === "Hoy"
               ? `Operaciones de ${navigation.label}`
-              : "Incluye histórico de ejemplo"
+              : "Operaciones de los últimos 7 días"
           }
           icon={<Wallet />}
         />
         <Metric
           title="Transacciones"
-          value={String(sales.length + (period === "Hoy" ? 0 : 186))}
+          value={String(report.transactionCount)}
           detail="Cada venta cuenta"
           icon={<ReceiptText />}
         />
@@ -838,17 +846,12 @@ function Dashboard() {
         <section className="panel">
           <div className="panel-heading">
             <div>
-              <h2>{navigation.level === "branch" ? "El ritmo de tus ventas" : "Ejemplo de distribución horaria"}</h2>
-              <p>Distribución por hora · Serie ilustrativa</p>
+              <h2>Ventas netas por hora</h2>
+              <p>Operaciones registradas en el período</p>
             </div>
             <Tag tone="green">● Ventas en CLP</Tag>
           </div>
-          <Chart />
-          <div className="chart-caption">
-            <span>{navigation.level === "branch" ? "Hora destacada del ejemplo" : "Hora destacada de la serie"}</span>
-            <strong>14:00 — 15:00</strong>
-            <span className="text-green">Una buena tarde en el barrio</span>
-          </div>
+          <Chart sales={sales} adjustments={report.adjustments} />
         </section>
         <section className="panel attention">
           <div className="panel-heading">
@@ -992,6 +995,7 @@ function SaleTable({
                 <Tag tone={s.status === "Completada" ? "green" : "amber"}>
                   {s.status}
                 </Tag>
+                <small className="muted"> · {s.paymentStatus === "pending" ? "Cobro pendiente" : s.paymentStatus === "confirmed" ? "Cobrado" : "Cobro ajustado"}</small>
               </td>
               <td className="right strong">{money(s.total)}</td>
             </tr>
@@ -1019,6 +1023,7 @@ function Inventory() {
   const [mode, setMode] = useState("");
   const [error, setError] = useState("");
   const ps = state.branches[branch].products;
+  const canEditPrice = canInScope(state, role, "catalogEditPrice", branch);
   const incomingTransfers = state.requests.filter(
     (request) =>
       request.type === "transferencia" &&
@@ -1427,6 +1432,9 @@ function Inventory() {
                   type: mode,
                   productId: selected.id,
                   quantity: qty,
+                  amount: qty
+                    ? (s.branches[branch].products.find((p) => p.id === selected.id)?.price ?? 0) * qty
+                    : undefined,
                   destinationBranchId:
                     mode === "transferencia" ? destinationBranchId : undefined,
                   status: "Pendiente",
@@ -1457,10 +1465,22 @@ function Inventory() {
                     <input name="code" required pattern="[0-9]{6,14}" />
                   </Field>
                   <Field label="Precio CLP">
-                    <input name="price" type="number" min="1" required />
+                    <input
+                      name="price"
+                      type="number"
+                      min="1"
+                      required
+                      disabled={!canEditPrice}
+                    />
                   </Field>
                   <Field label="Costo CLP">
-                    <input name="cost" type="number" min="0" required />
+                    <input
+                      name="cost"
+                      type="number"
+                      min="0"
+                      required
+                      disabled={!canEditPrice}
+                    />
                   </Field>
                   <Field label="Stock mínimo">
                     <input
@@ -1614,92 +1634,21 @@ function POS() {
     setCart({ ...cart, [p.id]: (cart[p.id] || 0) + 1 });
   };
   const complete = () => {
-    if (!canInScope(state, role, "sale", branch) || !b.open) {
-      setError("La caja debe estar abierta.");
-      return;
-    }
-    const c = state.customers.find(
-      (c) => c.id === +customer && c.branch === branch,
-    );
-    if (method === "Fiado" && (!c || !canCredit)) {
-      setError(
-        "Selecciona un cliente y utiliza un rol con autorización de fiado.",
-      );
-      return;
-    }
-    const err = validateCheckout(
-      b.products,
-      cart,
-      method,
-      Number(received),
-      c ? c.limit - c.debt : 0,
-      discountPercent,
-    );
-    if (err) {
-      setError(err);
+    const input = { branch, operator: role, cart, method, received: Number(received), customerId: method === "Fiado" ? Number(customer) : undefined, discountPercent, at: new Date().toISOString() };
+    let sale: Sale;
+    try {
+      sale = confirmSale(structuredClone(state), input);
+    } catch (error) {
+      setError(error instanceof Error ? error.message : "No se pudo confirmar la venta.");
       return;
     }
     if (failed && (method === "Tarjeta" || method === "Mixto")) {
-      setError(
-        "Pago rechazado (simulado). No se registró la venta. Reintenta o cambia el medio de pago.",
-      );
+      update((s) => recordRejectedPayment(s, branch, method, total, input.at), "Pago rechazado en la simulación; venta sin registrar");
+      setError("Pago rechazado (simulado). No se registró la venta. Reintenta o cambia el medio de pago.");
       setFailed(false);
       return;
     }
-    if (discountPercent && !canDiscount) {
-      setError("El descuento requiere autorización.");
-      return;
-    }
-    const sale: Sale = {
-      turnId: b.turnId,
-      cashPaid:
-        method === "Efectivo"
-          ? total
-          : method === "Mixto"
-            ? Number(received)
-            : 0,
-      customerId: method === "Fiado" ? c?.id : undefined,
-      discount: subtotal - total,
-      id: "V-" + Date.now().toString().slice(-6),
-      branch,
-      cashier: role,
-      total,
-      method,
-      time: new Date().toLocaleTimeString("es-CL", {
-        hour: "2-digit",
-        minute: "2-digit",
-        timeZone: "America/Santiago",
-      }),
-      items: Object.entries(cart)
-        .filter(([, q]) => q > 0)
-        .map(([id, qty]) => ({
-          id: +id,
-          qty,
-          price: b.products.find((p) => p.id === +id)!.price,
-        })),
-      status: "Completada",
-    };
-    update((s) => {
-      s.sales.unshift(sale);
-      if (discountPercent && discountAuthorization)
-        s.requests.find((r) => r.id === discountAuthorization.id)!.status =
-          "Utilizada";
-      if (method === "Fiado" && creditAuthorization) {
-        s.requests.find((r) => r.id === creditAuthorization.id)!.status =
-          "Utilizada";
-      }
-      sale.items.forEach((i) => {
-        s.branches[branch].products.find((p) => p.id === i.id)!.stock -= i.qty;
-      });
-      if (method === "Efectivo") s.branches[branch].cash += total;
-      if (method === "Tarjeta") s.branches[branch].card += total;
-      if (method === "Mixto") {
-        s.branches[branch].cash += +received;
-        s.branches[branch].card += total - Number(received);
-      }
-      if (method === "Fiado")
-        s.customers.find((x) => x.id === c!.id)!.debt += total;
-    }, "Venta registrada · Stock y caja actualizados");
+    update((s) => { confirmSale(s, input); }, method === "Fiado" ? "Venta fiada registrada · Stock y deuda actualizados" : "Venta registrada · Stock y cobro actualizados");
     setPay(false);
     setCart({});
     setDiscountPercent(0);
@@ -1971,11 +1920,11 @@ function POS() {
           disabled={method === "Fiado" && !canCredit}
           onClick={complete}
         >
-          Confirmar pago simulado
+          {method === "Fiado" ? "Registrar venta a fiado" : "Confirmar pago simulado"}
         </Button>
       </Modal>
       <Modal
-        title="¡Venta completada!"
+        title={receipt?.paymentStatus === "pending" ? "Venta a fiado registrada" : "¡Venta completada!"}
         open={!!receipt}
         onClose={() => setReceipt(null)}
       >
@@ -1989,6 +1938,7 @@ function POS() {
               <p>
                 {receipt.id} · {receipt.method}
               </p>
+              <p>{receipt.paymentStatus === "pending" ? "Cobro pendiente en la cuenta del cliente" : "Pago simulado confirmado"} · Comprobante de demostración</p>
               <p>
                 {
                   state.brands.find(
@@ -2035,6 +1985,8 @@ function Cash() {
   const [error, setError] = useState("");
   const b = state.branches[branch];
   const expected = b.fund + b.cash;
+  const turnMovements = state.cashMovements.filter((item) => item.branch === branch && item.turnId === b.turnId);
+  const previousTurns = state.cashTurns.filter((item) => item.branch === branch && (!b.open || item.id !== b.turnId));
   return (
     <>
       <Heading
@@ -2116,13 +2068,13 @@ function Cash() {
         <section className="panel">
           <div className="panel-heading">
             <h2>Movimientos del turno</h2>
-            <Tag>{b.movements.length}</Tag>
+            <Tag>{turnMovements.length}</Tag>
           </div>
-          {b.movements.length ? (
-            b.movements.map((m, i) => (
-              <div className="activity-row" key={i}>
+          {turnMovements.length ? (
+            turnMovements.map((movement) => (
+              <div className="activity-row" key={movement.id}>
                 <span className="status-dot" />
-                {m}
+                {movement.note} · {money(Math.abs(movement.amount))}
               </div>
             ))
           ) : (
@@ -2133,6 +2085,21 @@ function Cash() {
           )}
         </section>
       </div>
+      <section className="panel section-space">
+        <div className="panel-heading"><h2>Turnos anteriores</h2><Tag>{previousTurns.length}</Tag></div>
+        {previousTurns.length ? previousTurns.map((turn) => (
+          <details key={turn.id} className="cash-history-turn">
+            <summary className="activity-row">
+              <span className="status-dot" />
+              {new Date(turn.openedAt).toLocaleString("es-CL")} · {turn.closedAt ? "Cerrado" : "Abierto"}
+              <strong>{turn.closedAt ? `Arqueo ${money(turn.counted ?? 0)} · Diferencia ${money((turn.counted ?? 0) - (turn.expectedAtClose ?? 0))}` : "Sin cierre"}</strong>
+            </summary>
+            {state.cashMovements.filter((movement) => movement.branch === branch && movement.turnId === turn.id).slice().reverse().map((movement) => (
+              <div className="activity-row" key={movement.id}>{movement.note}<strong>{money(movement.amount)}</strong></div>
+            ))}
+          </details>
+        )) : <Empty title="Sin turnos anteriores" text="Los cierres quedarán disponibles en esta sesión." />}
+      </section>
       <Modal
         title={
           modal === "apertura"
@@ -2153,6 +2120,8 @@ function Cash() {
               setError("Ingresa un monto entero válido.");
               return;
             }
+            const direction = String(f.get("direction"));
+            const reason = String(f.get("reason") || "");
             if (modal === "movimiento" && role === "cashier") {
               update((s) => {
                 s.requests.unshift({
@@ -2160,8 +2129,9 @@ function Cash() {
                   branch,
                   title: "Movimiento de caja",
                   reason: String(f.get("reason")),
-                  type: String(f.get("direction")),
+                  type: direction,
                   quantity: n,
+                  amount: n,
                   status: "Pendiente",
                   by: role,
                 });
@@ -2169,62 +2139,34 @@ function Cash() {
               setModal("");
               return;
             }
-            if (
-              modal === "movimiento" &&
-              f.get("direction") === "retiro" &&
-              n > expected
-            ) {
-              setError("El retiro supera el efectivo disponible.");
-              return;
-            }
-            if (
-              modal === "cierre" &&
-              n !== expected &&
-              String(f.get("reason") || "").trim().length < 5
-            ) {
-              setError("Explica el descuadre antes de cerrar.");
+            try {
+              const preview = structuredClone(state);
+              if (modal === "apertura") openCashTurn(preview, branch, role, n);
+              else if (modal === "cierre") closeCashTurn(preview, branch, role, n, reason);
+              else recordCashOperation(preview, branch, role, direction as "income" | "expense" | "personal_withdrawal", n, reason);
+            } catch (error) {
+              setError(error instanceof Error ? error.message : "No se pudo registrar el movimiento.");
               return;
             }
             update(
               (s) => {
-                const c = s.branches[branch];
                 if (modal === "apertura") {
-                  c.open = true;
-                  c.turnId = Date.now();
-                  c.fund = n;
-                  c.cash = 0;
-                  c.card = 0;
-                  c.counted = null;
-                  c.movements = ["Apertura con fondo de " + money(n)];
+                  openCashTurn(s, branch, role, n);
                 } else if (modal === "cierre") {
-                  c.open = false;
-                  c.counted = n;
-                  c.movements.unshift(
-                    "Cierre: " +
-                      money(n) +
-                      " · Diferencia " +
-                      money(n - expected),
-                  );
+                  const result = closeCashTurn(s, branch, role, n, reason);
                   if (n !== expected)
                     s.requests.unshift({
                       id: Date.now(),
                       branch,
                       title: "Descuadre de caja",
-                      reason: String(f.get("reason")),
+                      reason,
                       type: "incidencia",
-                      quantity: n - expected,
+                      quantity: result.difference,
                       status: "Pendiente",
                       by: role,
                     });
                 } else {
-                  c.cash += f.get("direction") === "retiro" ? -n : n;
-                  c.movements.unshift(
-                    String(f.get("direction")) +
-                      " de " +
-                      money(n) +
-                      " · " +
-                      f.get("reason"),
-                  );
+                  recordCashOperation(s, branch, role, direction as "income" | "expense" | "personal_withdrawal", n, reason);
                 }
               },
               modal === "cierre"
@@ -2239,8 +2181,9 @@ function Cash() {
           {modal === "movimiento" && (
             <Field label="Tipo de movimiento">
               <StyledSelect name="direction">
-                <option value="ingreso">Ingreso</option>
-                <option value="retiro">Retiro</option>
+                <option value="income">Ingreso no asociado a venta</option>
+                <option value="expense">Gasto operativo</option>
+                <option value="personal_withdrawal">Retiro personal</option>
               </StyledSelect>
             </Field>
           )}
@@ -2316,6 +2259,9 @@ function Sales() {
   const [filter, setFilter] = useState("Todos");
   const [selected, setSelected] = useState<Sale | null>(null);
   const [request, setRequest] = useState(false);
+  const [saleAction, setSaleAction] = useState<"refund" | "void">("refund");
+  const [returnItems, setReturnItems] = useState<Record<number, number>>({});
+  const [requestError, setRequestError] = useState("");
   const sales = state.sales.filter(
     (s) =>
       s.branch === branch &&
@@ -2333,8 +2279,8 @@ function Sales() {
           variant="outline"
           onClick={() =>
             download("ventas-demo.csv", [
-              ["Venta", "Hora", "Total CLP", "Medio", "Estado"],
-              ...sales.map((s) => [s.id, s.time, s.total, s.method, s.status]),
+              ["Venta", "Fecha", "Hora", "Total CLP", "Medio", "Estado comercial", "Estado de pago", "Documento demo"],
+              ...sales.map((s) => [s.id, s.createdAt, s.time, s.total, s.method, s.status, s.paymentStatus, s.documentStatus]),
             ])
           }
         >
@@ -2377,6 +2323,11 @@ function Sales() {
               <strong>{money(selected.total)}</strong>
               <Tag tone="green">{selected.status}</Tag>
             </div>
+            <div className="detail-grid">
+              <span>Venta<strong>{selected.status}</strong></span>
+              <span>Pago<strong>{selected.paymentStatus === "pending" ? "Pendiente" : selected.paymentStatus === "confirmed" ? "Confirmado" : "Ajustado"}</strong></span>
+              <span>Documento<strong>{selected.documentStatus === "voided" ? "Sin efecto" : selected.documentStatus === "adjustment_simulated" ? "Corrección simulada" : "Comprobante simulado"}</strong></span>
+            </div>
             {selected.items.length ? (
               selected.items.map((i) => (
                 <div className="activity-row" key={i.id}>
@@ -2397,7 +2348,12 @@ function Sales() {
               Comprobante simulado. Sin validez tributaria.
             </p>
             {!request ? (
-              <Button variant="outline" onClick={() => setRequest(true)}>
+              <Button variant="outline" disabled={!selected.items.length || ["voided", "refunded"].includes(selected.commercialStatus)} onClick={() => {
+                setSaleAction("refund");
+                setReturnItems(Object.fromEntries(selected.items.map((item) => [item.id, item.qty - (selected.refundedItems[item.id] ?? 0)])));
+                setRequestError("");
+                setRequest(true);
+              }}>
                 Solicitar devolución o anulación
               </Button>
             ) : (
@@ -2405,13 +2361,21 @@ function Sales() {
                 onSubmit={(e) => {
                   e.preventDefault();
                   const f = new FormData(e.currentTarget);
+                  if (saleAction === "refund" && Object.values(returnItems).every((qty) => qty === 0)) {
+                    setRequestError("Selecciona al menos una unidad para devolver.");
+                    return;
+                  }
                   update((s) => {
                     s.requests.unshift({
                       id: Date.now(),
                       branch,
-                      title: String(f.get("type")) + " · " + selected.id,
+                      title: (saleAction === "void" ? "Anulación" : "Devolución") + " · " + selected.id,
                       reason: String(f.get("reason")),
                       type: "venta:" + selected.id,
+                      saleAction,
+                      returnItems: saleAction === "void" ? Object.fromEntries(selected.items.map((item) => [item.id, item.qty])) : returnItems,
+                      saleId: selected.id,
+                      amount: selected.total,
                       status: "Pendiente",
                       by: role,
                     });
@@ -2421,14 +2385,20 @@ function Sales() {
                 }}
               >
                 <Field label="Tipo">
-                  <StyledSelect name="type">
-                    <option>Devolución</option>
-                    <option>Anulación</option>
+                  <StyledSelect value={saleAction} onChange={(e) => setSaleAction(e.target.value as "refund" | "void")}>
+                    <option value="refund">Devolución de productos</option>
+                    {selected.commercialStatus === "completed" && state.branches[branch].open && selected.turnId === state.branches[branch].turnId && <option value="void">Anulación completa del turno</option>}
                   </StyledSelect>
                 </Field>
+                {saleAction === "refund" && selected.items.map((item) => (
+                  <Field key={item.id} label={`${state.branches[branch].products.find((p) => p.id === item.id)?.name || "Producto"} · máximo ${item.qty - (selected.refundedItems[item.id] ?? 0)}`}>
+                    <input type="number" min="0" max={item.qty - (selected.refundedItems[item.id] ?? 0)} step="1" value={returnItems[item.id] ?? 0} onChange={(e) => setReturnItems((current) => ({ ...current, [item.id]: Number(e.target.value) }))} />
+                  </Field>
+                ))}
                 <Field label="Motivo">
                   <textarea name="reason" minLength={5} required />
                 </Field>
+                {requestError && <p className="error" role="alert">{requestError}</p>}
                 <Button>Enviar solicitud</Button>
               </form>
             )}
@@ -2439,22 +2409,42 @@ function Sales() {
   );
 }
 function Approvals() {
-  const { state, role, branch, update } = useApp();
+  const { state, role, branch, navigation, update } = useApp();
   const [create, setCreate] = useState(false);
   const [selected, setSelected] = useState<number | null>(null);
   const [error, setError] = useState("");
-  const list = state.requests.filter(
-    (r) => r.branch === branch && (r.assignedTo === role || r.by === role),
-  );
+  const [filterType, setFilterType] = useState<string>("Todos");
+  const [filterStatus, setFilterStatus] = useState<string>("Todos");
+  const [filterBranch, setFilterBranch] = useState<string>("Todas");
+  const scopeBranches = navigation.scopeBranchIds;
+  const list = state.requests.filter((r) => {
+    if (!scopeBranches.includes(r.branch)) return false;
+    if (r.assignedTo !== role && r.by !== role) return false;
+    if (filterType !== "Todos" && r.type !== filterType) return false;
+    if (filterStatus !== "Todos" && r.status !== filterStatus) return false;
+    if (filterBranch !== "Todas" && r.branch !== filterBranch) return false;
+    return true;
+  });
   const current = state.requests.find((r) => r.id === selected);
-  const allowed = (type: string, assignedTo?: Role) =>
-    canInScope(state, role, "approve", branch) &&
-    assignedTo === role &&
-    (role !== "supervisor" ||
-      ["incidencia", "descuento", "fiado", "ingreso", "retiro"].includes(
-        type,
-      ) ||
-      (role === "supervisor" && type.startsWith("venta:")));
+  const allowed = (type: string, assignedTo?: Role, requestBranch?: string) => {
+    const b = requestBranch ?? branch;
+    return (
+      canInScope(state, role, "approve", b) &&
+      assignedTo === role &&
+      (role !== "supervisor" ||
+        [
+          "incidencia",
+          "descuento",
+          "fiado",
+          "ingreso",
+          "retiro",
+          "income",
+          "expense",
+          "personal_withdrawal",
+        ].includes(type) ||
+        (role === "supervisor" && type.startsWith("venta:")))
+    );
+  };
   return (
     <>
       <Heading
@@ -2471,10 +2461,50 @@ function Approvals() {
       </Heading>
       <section className="panel">
         <div className="panel-heading">
-          <h2>Bandeja de solicitudes</h2>
-          <Tag tone="amber">
-            {list.filter((r) => r.status === "Pendiente").length} pendientes
-          </Tag>
+          <div>
+            <h2>Bandeja de solicitudes</h2>
+            <Tag tone="amber">
+              {list.filter((r) => r.status === "Pendiente").length} pendientes
+            </Tag>
+          </div>
+          <div className="table-toolbar" style={{ marginTop: 10 }}>
+            <StyledSelect
+              aria-label="Tipo de solicitud"
+              value={filterType}
+              onChange={(e) => setFilterType(e.target.value)}
+            >
+              <option>Todos</option>
+              <option>incidencia</option>
+              <option>descuento</option>
+              <option>fiado</option>
+              <option>reposicion</option>
+              <option>venta:</option>
+            </StyledSelect>
+            <StyledSelect
+              aria-label="Estado"
+              value={filterStatus}
+              onChange={(e) => setFilterStatus(e.target.value)}
+            >
+              <option>Todos</option>
+              <option>Pendiente</option>
+              <option>Aprobada</option>
+              <option>Rechazada</option>
+              <option>Vencida</option>
+              <option>Utilizada</option>
+            </StyledSelect>
+            <StyledSelect
+              aria-label="Sucursal"
+              value={filterBranch}
+              onChange={(e) => setFilterBranch(e.target.value)}
+            >
+              <option>Todas</option>
+              {scopeBranches.map((id) => (
+                <option key={id} value={id}>
+                  {state.branches[id]?.name}
+                </option>
+              ))}
+            </StyledSelect>
+          </div>
         </div>
         {!list.length ? (
           <Empty
@@ -2505,7 +2535,7 @@ function Approvals() {
               >
                 {r.status}
               </Tag>
-              {r.status === "Pendiente" && allowed(r.type, r.assignedTo) && (
+              {r.status === "Pendiente" && allowed(r.type, r.assignedTo, r.branch) && (
                 <Button
                   variant="outline"
                   size="sm"
@@ -2571,51 +2601,47 @@ function Approvals() {
               e.preventDefault();
               const f = new FormData(e.currentTarget);
               const approve = f.get("decision") === "Aprobar";
-              if (!allowed(current.type, current.assignedTo)) return;
+              const targetBranch = current.branch ?? branch;
+              if (
+                !allowed(current.type, current.assignedTo, targetBranch) ||
+                current.status !== "Pendiente"
+              )
+                return;
               if (approve && current.type.startsWith("venta:")) {
-                const sale = state.sales.find(
-                  (x) => x.id === current.type.split(":")[1],
-                );
-                const b = state.branches[branch];
-                if (
-                  !sale ||
-                  sale.status !== "Completada" ||
-                  !sale.items.length ||
-                  !b.open ||
-                  sale.turnId !== b.turnId
-                ) {
-                  setError(
-                    "Solo puedes devolver una venta de demostración completada del turno actualmente abierto.",
+                try {
+                  adjustSale(
+                    structuredClone(state),
+                    targetBranch,
+                    current.type.slice(6),
+                    current.saleAction ?? "refund",
+                    current.returnItems ?? {},
+                    role,
                   );
-                  return;
-                }
-                if ((sale.cashPaid ?? 0) > b.fund + b.cash) {
-                  setError(
-                    "La caja no tiene efectivo suficiente para la devolución.",
-                  );
-                  return;
-                }
-                if (
-                  sale.customerId &&
-                  (state.customers.find((c) => c.id === sale.customerId)
-                    ?.debt ?? 0) < sale.total
-                ) {
-                  setError(
-                    "El cliente ya abonó parte de esta deuda. Requiere conciliación manual.",
-                  );
+                } catch (error) {
+                  setError(error instanceof Error ? error.message : "No se pudo corregir la venta.");
                   return;
                 }
               }
               if (
                 approve &&
-                ["ingreso", "retiro"].includes(current.type) &&
-                !state.branches[branch].open
+                ["income", "expense", "personal_withdrawal"].includes(current.type)
               ) {
-                setError("Abre la caja antes de autorizar un movimiento.");
-                return;
+                try {
+                  recordCashOperation(
+                    structuredClone(state),
+                    targetBranch,
+                    role,
+                    current.type as "income" | "expense" | "personal_withdrawal",
+                    current.quantity ?? 0,
+                    current.reason,
+                  );
+                } catch (error) {
+                  setError(error instanceof Error ? error.message : "No se pudo autorizar el movimiento.");
+                  return;
+                }
               }
 
-              const p = state.branches[branch].products.find(
+              const p = state.branches[targetBranch].products.find(
                 (p) => p.id === current.productId,
               );
               if (
@@ -2634,29 +2660,22 @@ function Approvals() {
                 current.type === "transferencia" &&
                 (!current.destinationBranchId ||
                   state.branches[current.destinationBranchId]?.brandId !==
-                    state.branches[branch].brandId)
+                    state.branches[targetBranch].brandId)
               ) {
                 setError(
                   "El destino del traslado ya no pertenece a esta marca.",
                 );
                 return;
               }
-              if (
-                approve &&
-                current.type === "retiro" &&
-                (current.quantity ?? 0) >
-                  state.branches[branch].fund + state.branches[branch].cash
-              ) {
-                setError("No hay efectivo suficiente para ese retiro.");
-                return;
-              }
               update(
                 (s) => {
                   const r = s.requests.find((x) => x.id === current.id)!;
                   r.status = approve ? "Aprobada" : "Rechazada";
+                  r.resolvedAt = new Date().toISOString();
+                  r.resolutionReason = String(f.get("reason"));
                   r.reason += " · Resolución: " + f.get("reason");
                   if (!approve) return;
-                  const b = s.branches[branch];
+                  const b = s.branches[targetBranch];
                   const product = b.products.find((x) => x.id === r.productId);
                   if (product && r.quantity !== undefined) {
                     if (r.type === "conteo" || r.type === "ajuste")
@@ -2670,7 +2689,7 @@ function Approvals() {
                   if (r.type === "reposicion" && r.productId && r.quantity) {
                     s.purchases.unshift({
                       id: Date.now(),
-                      branch,
+                      branch: targetBranch,
                       supplier: r.supplier || "Proveedor por confirmar",
                       productId: r.productId,
                       qty: r.quantity,
@@ -2678,36 +2697,26 @@ function Approvals() {
                       status: "Por recibir",
                     });
                   }
-                  if (r.type === "ingreso" || r.type === "retiro") {
-                    b.cash +=
-                      (r.quantity ?? 0) * (r.type === "retiro" ? -1 : 1);
-                    b.movements.unshift(
-                      r.type + " autorizado: " + money(r.quantity ?? 0),
+                  if (
+                    ["income", "expense", "personal_withdrawal"].includes(r.type)
+                  )
+                    recordCashOperation(
+                      s,
+                      targetBranch,
+                      role,
+                      r.type as "income" | "expense" | "personal_withdrawal",
+                      r.quantity ?? 0,
+                      r.reason,
                     );
-                  }
                   if (r.type.startsWith("venta:")) {
-                    const sale = s.sales.find(
-                      (x) => x.id === r.type.split(":")[1],
+                    adjustSale(
+                      s,
+                      targetBranch,
+                      r.type.slice(6),
+                      r.saleAction ?? "refund",
+                      r.returnItems ?? {},
+                      role,
                     );
-                    if (sale) {
-                      sale.status = "Devuelta";
-                      sale.items.forEach((i) => {
-                        const p = b.products.find((p) => p.id === i.id);
-                        if (p) p.stock += i.qty;
-                      });
-                      b.cash -= sale.cashPaid ?? 0;
-                      if (sale.method === "Tarjeta" || sale.method === "Mixto")
-                        b.card -= sale.total - (sale.cashPaid ?? 0);
-                      if (sale.customerId) {
-                        const customer = s.customers.find(
-                          (c) => c.id === sale.customerId,
-                        );
-                        if (customer) customer.debt -= sale.total;
-                      }
-                      b.movements.unshift(
-                        "Devolución " + sale.id + " · " + money(sale.total),
-                      );
-                    }
                   }
                 },
                 approve
@@ -2749,6 +2758,8 @@ function Customers() {
   const { state, role, branch, update } = useApp();
   const [q, setQ] = useState("");
   const [modal, setModal] = useState<number | null>(null);
+  const [history, setHistory] = useState<number | null>(null);
+  const historyCustomer = state.customers.find((item) => item.id === history);
   const [error, setError] = useState("");
   const cs = state.customers.filter(
     (c) =>
@@ -2806,16 +2817,16 @@ function Customers() {
                       <strong>{c.name}</strong>
                     </div>
                   </td>
-                  <td className="strong">{money(c.debt)}</td>
+                  <td className="strong">{money(customerBalance(c))}</td>
                   <td>{money(c.limit)}</td>
                   <td>
-                    <Tag tone="green">{money(c.limit - c.debt)}</Tag>
+                    <Tag tone="green">{money(c.limit - customerBalance(c))}</Tag>
                   </td>
                   <td>
                     <Button
                       variant="outline"
                       size="sm"
-                      disabled={!c.debt}
+                      disabled={!customerBalance(c)}
                       onClick={() => {
                         setModal(c.id);
                         setError("");
@@ -2823,6 +2834,7 @@ function Customers() {
                     >
                       Registrar abono
                     </Button>
+                    <Button variant="ghost" size="sm" onClick={() => setHistory(c.id)}>Ver historial</Button>
                   </td>
                 </tr>
               ))}
@@ -2839,6 +2851,7 @@ function Customers() {
         <form
           onSubmit={(e) => {
             e.preventDefault();
+            if (modal === null) return;
             const f = new FormData(e.currentTarget);
             const n = Number(f.get("amount"));
             if (!Number.isInteger(n) || n < 0) {
@@ -2854,28 +2867,19 @@ function Customers() {
                   debt: 0,
                   limit: n,
                   branch,
+                  entries: [],
                 });
               }, "Cliente agregado");
             } else {
-              const c = state.customers.find((c) => c.id === modal)!;
-              if (n <= 0 || n > c.debt) {
-                setError(
-                  "El abono debe ser mayor a cero y no superar la deuda.",
-                );
-                return;
-              }
-              if (!state.branches[branch].open) {
-                setError(
-                  "Abre caja para registrar el ingreso de efectivo del abono.",
-                );
+              const customerId = modal;
+              try {
+                recordCustomerPayment(structuredClone(state), branch, customerId, n, role);
+              } catch (error) {
+                setError(error instanceof Error ? error.message : "No se pudo registrar el abono.");
                 return;
               }
               update((s) => {
-                s.customers.find((c) => c.id === modal)!.debt -= n;
-                s.branches[branch].cash += n;
-                s.branches[branch].movements.unshift(
-                  "Abono de " + c.name + ": " + money(n),
-                );
+                recordCustomerPayment(s, branch, customerId, n, role);
               }, "Abono registrado en cliente y caja");
             }
             setModal(null);
@@ -2907,6 +2911,16 @@ function Customers() {
           )}
           <Button className="full">Guardar</Button>
         </form>
+      </Modal>
+      <Modal title={`Cuenta de ${historyCustomer?.name || "cliente"}`} open={history !== null} onClose={() => setHistory(null)}>
+        {historyCustomer?.entries.slice().reverse().map((entry) => (
+          <div className="activity-row" key={entry.id}>
+            <span className="status-dot" />
+            <span>{new Date(entry.at).toLocaleDateString("es-CL")} · {entry.note}</span>
+            <strong>{entry.kind === "charge" || entry.kind === "cash_return" ? "+" : "−"}{money(entry.amount)}</strong>
+          </div>
+        ))}
+        {historyCustomer && <div className="payment-total"><small>Saldo pendiente</small><strong>{money(customerBalance(historyCustomer))}</strong></div>}
       </Modal>
     </>
   );
@@ -3069,6 +3083,9 @@ function Purchases() {
                 }, "Pedido creado");
               else
                 update((s) => {
+                  const product = s.branches[branch].products.find(
+                    (p) => p.id === Number(f.get("product")),
+                  );
                   s.requests.unshift({
                     id: Date.now(),
                     branch,
@@ -3076,12 +3093,11 @@ function Purchases() {
                     reason:
                       String(f.get("supplier")) +
                       " · " +
-                      state.branches[branch].products.find(
-                        (p) => p.id === Number(f.get("product")),
-                      )?.name,
+                      product?.name,
                     type: "reposicion",
                     productId: Number(f.get("product")),
                     quantity: qty,
+                    amount: product ? product.price * qty : undefined,
                     supplier: String(f.get("supplier")),
                     status: "Pendiente",
                     by: role,
@@ -3320,12 +3336,8 @@ function Reports() {
   const inventory = role === "inventory";
   const scopeBranches = navigation.scopeBranchIds;
   const scopeLabel = navigation.label;
-  const sales = state.sales.filter(
-    (s) =>
-      scopeBranches.includes(s.branch) &&
-      (role !== "cashier" || s.cashier === role),
-  );
-  const completed = sales.filter((s) => s.status === "Completada");
+  const report = buildSalesReport(state, scopeBranches, period === "Hoy" ? "today" : "week", new Date().toISOString(), role === "cashier" ? role : undefined);
+  const sales = report.sales;
   const products = Array.from(
     scopeBranches
       .reduce((result, id) => {
@@ -3347,7 +3359,7 @@ function Reports() {
         title={inventory ? "Reportes de inventario" : "Reportes y estadísticas"}
         description={
           role === "cashier"
-            ? "Solo las ventas de tu turno y usuario."
+            ? "Tus ventas y cobros del período seleccionado."
             : "Información para tomar mejores decisiones en " + scopeLabel + "."
         }
       >
@@ -3357,7 +3369,7 @@ function Reports() {
           onChange={(e) => setPeriod(e.target.value)}
         >
           <option>Hoy</option>
-          <option>Semana de ejemplo</option>
+          <option>Últimos 7 días</option>
         </StyledSelect>
         <Button
           variant="outline"
@@ -3370,13 +3382,17 @@ function Reports() {
                     ...products.map((p) => [p.name, p.stock, p.min]),
                   ]
                 : [
-                    ["Venta", "Sucursal", "Total", "Medio"],
+                    ["Fecha", "Tipo", "Venta", "Sucursal", "Monto", "Estado"],
                     ...sales.map((s) => [
+                      s.createdAt,
+                      "Venta neta",
                       s.id,
                       state.branches[s.branch]?.name || s.branch,
                       s.total,
-                      s.method,
+                      s.status,
                     ]),
+                    ...report.adjustments.map((item) => [item.at, item.action === "void" ? "Anulación" : "Devolución", item.saleId, state.branches[item.branch]?.name || item.branch, -item.amount, "Corrección de venta"]),
+                    ...report.movements.filter((item) => !["opening", "closing"].includes(item.kind)).map((item) => [item.at, item.kind, item.saleId || "", state.branches[item.branch]?.name || item.branch, item.amount, item.note]),
                   ],
             )
           }
@@ -3391,8 +3407,7 @@ function Reports() {
           : role === "cashier"
             ? "Ventas propias"
             : "Ventas del ámbito autorizado"}{" "}
-        · {period}. La serie horaria es ilustrativa; las tablas reflejan tus
-        operaciones locales.
+        · {period}. Las ventas y los movimientos se calculan con las operaciones fechadas de esta sesión.
       </div>
       {inventory ? (
         <div className="metrics">
@@ -3424,26 +3439,24 @@ function Reports() {
         <div className="metrics">
           <Metric
             title="Ventas netas registradas"
-            value={money(completed.reduce((n, s) => n + s.total, 0))}
-            detail="Excluye ventas devueltas"
+            value={money(report.netSales)}
+            detail="Ventas menos anulaciones y devoluciones"
             icon={<Wallet />}
           />
           <Metric
-            title="Promedio por venta"
-            value={money(
-              completed.length
-                ? completed.reduce((n, s) => n + s.total, 0) / completed.length
-                : 0,
-            )}
-            detail="Total dividido por ventas"
+            title="Cobros registrados"
+            value={money(report.collections)}
+            detail="Ventas cobradas y abonos, menos reintegros"
             icon={<ReceiptText />}
           />
           <Metric
-            title="Transacciones"
-            value={String(sales.length)}
-            detail="En tu ámbito autorizado"
+            title="Gastos operativos"
+            value={money(report.expenses)}
+            detail="Egresos del negocio"
             icon={<ShoppingBasket />}
           />
+          <Metric title="Retiros personales" value={money(report.personalWithdrawals)} detail="Separados de los gastos" icon={<Wallet />} />
+          <Metric title="Ventas registradas" value={String(report.transactionCount)} detail="Incluye anulaciones del período" icon={<ReceiptText />} />
         </div>
       )}
       <section className="panel">
@@ -3452,8 +3465,8 @@ function Reports() {
             {inventory
               ? "Existencias por producto"
               : period === "Hoy"
-                ? "Ventas por hora · ejemplo"
-                : "Distribución de una jornada de la semana · ejemplo"}
+                ? "Ventas netas por hora"
+                : "Ventas netas por hora · últimos 7 días"}
           </h2>
         </div>
         {inventory ? (
@@ -3471,7 +3484,7 @@ function Reports() {
             ))}
           </div>
         ) : (
-          <Chart />
+          <Chart sales={sales} adjustments={report.adjustments} />
         )}
       </section>
       {!inventory && (
@@ -3894,28 +3907,52 @@ function Team() {
   const { state, role, branch, navigation, update } = useApp();
   const [open, setOpen] = useState(false);
   const [selected, setSelected] = useState<number | null>(null);
+  const [detailId, setDetailId] = useState<number | null>(null);
+  const [editingId, setEditingId] = useState<number | null>(null);
+  const [assignmentUserId, setAssignmentUserId] = useState<number | null>(null);
+  const [editRole, setEditRole] = useState<Role>("cashier");
+  const [editScope, setEditScope] = useState("");
+  const [editError, setEditError] = useState("");
   const [name, setName] = useState("");
   const [targetRole, setTargetRole] = useState<Role>("cashier");
   const [branchIds, setBranchIds] = useState<string[]>([]);
   const [formError, setFormError] = useState("");
+  const actorId = state.users.find((user) => user.name === roles.find((item) => item.id === role)?.person)?.id;
   const visibleBranches = navigation.scopeBranchIds;
-  const canManageTeam = canInScope(state, role, "team", branch);
+  const managedBranches = visibleBranches.filter((id) =>
+    actorId !== undefined && getActiveAssignments(state, actorId).some((assignment) =>
+      assignmentCanInScope(state, assignment, "team", id),
+    ),
+  );
+  const visibleMembers = state.users.filter((member) =>
+    state.userAssignments.some((a: UserAssignment) =>
+      a.userId === member.id && assignmentBranchIds(state, a).some((id) => visibleBranches.includes(id)),
+    ),
+  );
+  const canManageTeam = managedBranches.length > 0;
   const assignableRoles = roles.filter((r) => canManageRole(role, r.id));
+  const managedBrandIds = state.brands.filter((brand) => {
+    const branches = Object.entries(state.branches).filter(([, item]) => item.brandId === brand.id).map(([id]) => id);
+    return branches.length > 0 && branches.every((id) => managedBranches.includes(id));
+  }).map((brand) => brand.id);
+  const availableScopeIds = targetRole === "generalAdmin" ? managedBrandIds : managedBranches;
   const roleInfo = roles.find((r) => r.id === targetRole);
   const trimmedName = name.trim();
-  const branchGroups: MultiSelectGroup[] = state.brands
+  const branchGroups: MultiSelectGroup[] = targetRole === "generalAdmin"
+    ? [{ label: "Marcas comerciales", options: managedBrandIds.map((id) => ({ value: id, label: state.brands.find((brand) => brand.id === id)?.name ?? id })) }]
+    : state.brands
     .map((brand) => ({
       label: brand.name,
-      options: visibleBranches
+      options: managedBranches
         .filter((id) => state.branches[id].brandId === brand.id)
         .map((id) => ({ value: id, label: state.branches[id].name })),
     }))
     .filter((group) => group.options.length > 0);
   const branchSummary =
     branchIds
-      .map((id) => state.branches[id]?.name)
+      .map((id) => state.branches[id]?.name ?? state.brands.find((brand) => brand.id === id)?.name)
       .filter(Boolean)
-      .join(", ") || "Sin sucursal";
+      .join(", ") || "Sin ámbito";
   const initials =
     trimmedName
       .split(/\s+/)
@@ -3924,13 +3961,20 @@ function Team() {
       .join("")
       .slice(0, 2)
       .toUpperCase() || "";
-  const canSubmit = trimmedName.length >= 3;
+  const canSubmit = trimmedName.length >= 3 && branchIds.length > 0 && canManageRole(role, targetRole);
+  const editingAssignment = state.userAssignments.find((assignment) => assignment.id === editingId && assignment.active);
+  const assignmentMember = state.users.find((member) => member.id === assignmentUserId);
+  const detailMember = state.users.find((member) => member.id === detailId);
+  const detailAssignments = state.userAssignments.filter((assignment) => assignment.userId === detailId && assignment.active && assignmentBranchIds(state, assignment).some((id) => visibleBranches.includes(id)));
+  const activeChangeableAssignments = state.userAssignments.filter((a) => a.userId === detailId && a.active);
+  const changeableAssignments = activeChangeableAssignments.length ? activeChangeableAssignments : state.userAssignments.filter((a) => a.userId === detailId);
+  const canChangeUser = detailId !== null && actorId !== undefined && changeableAssignments.length > 0 && changeableAssignments.every((a) => canManageUserAssignment(state, actorId, detailId, a.role, a));
 
   function openForm() {
     setName("");
-    setTargetRole((assignableRoles[0]?.id ?? "cashier") as Role);
+    setTargetRole((assignableRoles.find((item) => item.id === "cashier")?.id ?? assignableRoles[0]?.id ?? "cashier") as Role);
     setBranchIds(
-      visibleBranches.includes(branch) ? [branch] : visibleBranches.slice(0, 1),
+      managedBranches.includes(branch) ? [branch] : managedBranches.slice(0, 1),
     );
     setFormError("");
     setOpen(true);
@@ -3938,13 +3982,17 @@ function Team() {
 
   function submitMember(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (!canManageTeam) return;
+    if (!canManageTeam || actorId === undefined) return;
     if (trimmedName.length < 3) {
       setFormError("Escribe el nombre del integrante (mínimo 3 caracteres).");
       return;
     }
+    if (state.users.some((user) => user.name.localeCompare(trimmedName, "es", { sensitivity: "base" }) === 0)) {
+      setFormError("Esta persona ya existe. Abre su ficha y agrega una asignación.");
+      return;
+    }
     if (!branchIds.length) {
-      setFormError("Selecciona al menos una sucursal autorizada.");
+      setFormError("Selecciona al menos un ámbito autorizado.");
       return;
     }
     if (!canManageRole(role, targetRole)) {
@@ -3952,23 +4000,66 @@ function Team() {
       return;
     }
     const allowedSelection = branchIds.filter((id) =>
-      visibleBranches.includes(id),
+      availableScopeIds.includes(id),
     );
-    if (!allowedSelection.length) {
-      setFormError("Esas sucursales no están dentro de tu alcance.");
+    if (!allowedSelection.length || allowedSelection.length !== branchIds.length) {
+      setFormError("Esas marcas o sucursales no están dentro de tu alcance.");
       return;
     }
+    const newUserId = Math.max(0, ...state.users.map((m) => m.id)) + 1;
+    const preview = structuredClone(state);
+    preview.users.push({ id: newUserId, name: trimmedName, active: true });
+    for (const branchId of allowedSelection) {
+      const result = addUserAssignment(preview, actorId, newUserId, targetRole, targetRole === "generalAdmin" ? { brandId: branchId } : { branchId });
+      if (!result.ok) { setFormError(result.error ?? "No se pudo asignar el alcance."); return; }
+    }
     update((s) => {
-      s.team.push({
-        id: Date.now(),
+      s.users.push({
+        id: newUserId,
         name: trimmedName,
-        role: targetRole,
-        branch: allowedSelection[0],
-        branchIds: allowedSelection,
         active: true,
       });
-    }, "Integrante agregado sin enviar invitaciones");
+      allowedSelection.forEach((branchId) => { addUserAssignment(s, actorId, newUserId, targetRole, targetRole === "generalAdmin" ? { brandId: branchId } : { branchId }); });
+    }, `Integrante ${trimmedName} agregado sin enviar invitaciones`);
     setOpen(false);
+  }
+
+  function openRoleEditor(assignmentId: number) {
+    const assignment = state.userAssignments.find((item) => item.id === assignmentId && item.active);
+    if (!assignment || actorId === undefined || !canManageUserAssignment(state, actorId, assignment.userId, assignment.role, assignment)) return;
+    setAssignmentUserId(assignment.userId);
+    setEditingId(assignmentId);
+    setEditRole(assignment.role);
+    setEditScope(assignment.brandId ?? assignment.branchId ?? "");
+    setEditError("");
+    setDetailId(null);
+  }
+
+  function openAssignmentForm(memberId: number) {
+    setAssignmentUserId(memberId);
+    setEditingId(null);
+    setEditRole(assignableRoles.find((item) => item.id === "cashier")?.id ?? assignableRoles[0]?.id ?? "cashier");
+    setEditScope(managedBranches[0] ?? "");
+    setEditError("");
+    setDetailId(null);
+  }
+
+  function saveRole(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (actorId === undefined || assignmentUserId === null) return;
+    const scope = editRole === "generalAdmin" ? { brandId: editScope } : { branchId: editScope };
+    const preview = structuredClone(state);
+    const result = editingId === null
+      ? addUserAssignment(preview, actorId, assignmentUserId, editRole, scope)
+      : editUserAssignment(preview, actorId, editingId, editRole, scope);
+    if (!result.ok) { setEditError(result.error ?? "No se pudo guardar la asignación."); return; }
+    update((next) => {
+      if (editingId === null) addUserAssignment(next, actorId, assignmentUserId, editRole, scope);
+      else editUserAssignment(next, actorId, editingId, editRole, scope);
+    }, `Asignación de ${assignmentMember?.name ?? "integrante"} guardada`);
+    setEditingId(null);
+    setAssignmentUserId(null);
+    setDetailId(assignmentUserId);
   }
 
   return (
@@ -3985,8 +4076,8 @@ function Team() {
       </Heading>
       <div className="info-banner">
         <ShieldCheck size={17} />{" "}
-        {canInScope(state, role, "team", branch)
-          ? "Los roles siguen la matriz del reporte. Las cuentas son ficticias y no se envían invitaciones."
+        {canManageTeam
+          ? "Puedes gestionar asignaciones individuales dentro de tu alcance. Las cuentas son ficticias y no se envían invitaciones."
           : "Consulta de tu equipo asignado. No puedes asignar roles superiores ni cambiar permisos."}
       </div>
       <section className="panel">
@@ -3996,17 +4087,18 @@ function Team() {
               <tr>
                 <th>Integrante</th>
                 <th>Rol</th>
-                <th>Sucursal</th>
+                <th>Sucursales en este ámbito</th>
                 <th>Estado</th>
                 <th />
               </tr>
             </thead>
             <tbody>
-              {state.team
-                .filter((p) =>
-                  p.branchIds.some((id) => visibleBranches.includes(id)),
-                )
-                .map((p) => (
+              {visibleMembers.map((p) => {
+                const assignments = state.userAssignments.filter(
+                  (a: UserAssignment) =>
+                    a.userId === p.id && a.active && assignmentBranchIds(state, a).some((id) => visibleBranches.includes(id)),
+                );
+                return (
                   <tr key={p.id}>
                     <td>
                       <div className="product-cell">
@@ -4020,10 +4112,22 @@ function Team() {
                         <strong>{p.name}</strong>
                       </div>
                     </td>
-                    <td>{roles.find((r) => r.id === p.role)?.short}</td>
                     <td>
-                      {p.branchIds
-                        .map((id) => state.branches[id]?.name || id)
+                      {assignments
+                        .map((a: UserAssignment) =>
+                          roles.find((r) => r.id === a.role)?.short,
+                        )
+                        .join(", ")}
+                    </td>
+                    <td>
+                      {assignments
+                        .map((a: UserAssignment) => {
+                          return a.brandId
+                            ? state.brands.find((brand) => brand.id === a.brandId)?.name ?? a.brandId
+                            : a.organizationId
+                              ? state.organizations.find((organization) => organization.id === a.organizationId)?.name ?? a.organizationId
+                              : state.branches[a.branchId ?? ""]?.name ?? a.branchId ?? "";
+                        })
                         .join(", ")}
                     </td>
                     <td>
@@ -4032,26 +4136,19 @@ function Team() {
                       </Tag>
                     </td>
                     <td>
-                      {canInScope(state, role, "team", branch) &&
-                        canManageRole(role, p.role) && (
-                          <Button
-                            size="sm"
-                            variant="ghost"
-                            onClick={() => setSelected(p.id)}
-                          >
-                            {p.active ? "Desactivar" : "Reactivar"}
-                          </Button>
-                        )}
+                      <Button size="sm" variant="outline" onClick={() => setDetailId(p.id)}>Ver asignaciones</Button>
                     </td>
                   </tr>
-                ))}
+                );
+              })}
+              {visibleMembers.length === 0 && <tr><td colSpan={5}><Empty title="Aún no hay integrantes en este ámbito" text="Agrega una persona o cambia a una marca o sucursal con equipo asignado." /></td></tr>}
             </tbody>
           </table>
         </div>
       </section>
       <Modal
         title="Agregar integrante"
-        description="Asigna un rol y las sucursales donde podrá operar. Cuenta ficticia: no se envía invitación."
+        description="Asigna un rol y las marcas o sucursales donde podrá operar. Cuenta ficticia: no se envía invitación."
         open={open}
         onClose={() => setOpen(false)}
       >
@@ -4089,7 +4186,7 @@ function Team() {
                 name="role"
                 aria-label="Rol del integrante"
                 value={targetRole}
-                onChange={(event) => setTargetRole(event.target.value as Role)}
+                onChange={(event) => { const nextRole = event.target.value as Role; setTargetRole(nextRole); setBranchIds(nextRole === "generalAdmin" ? managedBrandIds.slice(0, 1) : managedBranches.slice(0, 1)); setFormError(""); }}
               >
                 {assignableRoles.map((r) => (
                   <option key={r.id} value={r.id}>
@@ -4112,11 +4209,11 @@ function Team() {
             <div className="form-block-heading">
               <span className="form-step">3</span>
               <div>
-                <strong>Sucursales autorizadas</strong>
-                <small>Verá solo las sucursales marcadas</small>
+                <strong>{targetRole === "generalAdmin" ? "Marcas autorizadas" : "Sucursales autorizadas"}</strong>
+                <small>Verá solo los ámbitos marcados</small>
               </div>
             </div>
-            {visibleBranches.length > 1 ? (
+            {availableScopeIds.length > 1 ? (
               <MultiSelect
                 groups={branchGroups}
                 value={branchIds}
@@ -4124,21 +4221,21 @@ function Team() {
                   setBranchIds(next);
                   if (next.length) setFormError("");
                 }}
-                label="Sucursales autorizadas"
-                placeholder="Seleccionar sucursales"
+                label={targetRole === "generalAdmin" ? "Marcas autorizadas" : "Sucursales autorizadas"}
+                placeholder={targetRole === "generalAdmin" ? "Seleccionar marcas" : "Seleccionar sucursales"}
               />
             ) : (
               <div className="member-branch-single">
                 <Store size={16} />
                 <div>
                   <strong>{branchSummary}</strong>
-                  <small>Única sucursal en tu alcance</small>
+                  <small>Único ámbito en tu alcance</small>
                 </div>
               </div>
             )}
             {branchIds.length === 0 && (
               <p className="field-help warn">
-                Selecciona al menos una sucursal.
+                Selecciona al menos un ámbito.
               </p>
             )}
           </section>
@@ -4173,6 +4270,57 @@ function Team() {
           </div>
         </form>
       </Modal>
+      <Modal title={detailMember ? `Asignaciones de ${detailMember.name}` : "Asignaciones"} description="Cada función tiene su propio rol y alcance. Los cambios quedan en el historial local." open={detailId !== null} onClose={() => setDetailId(null)}>
+        {detailMember && <div className="member-form">
+          <div className="member-summary"><span className="avatar">{detailMember.name.split(/\s+/).map((part) => part[0]).join("").slice(0, 2)}</span><div><small>INTEGRANTE</small><strong>{detailMember.name}</strong><span>{detailMember.active ? "Cuenta activa" : "Cuenta desactivada"}</span></div></div>
+          {detailAssignments.map((assignment) => {
+            const canEdit = actorId !== undefined && canManageUserAssignment(state, actorId, assignment.userId, assignment.role, assignment);
+            const scopeName = assignment.brandId ? state.brands.find((b) => b.id === assignment.brandId)?.name : assignment.organizationId ? state.organizations.find((organization) => organization.id === assignment.organizationId)?.name : state.branches[assignment.branchId ?? ""]?.name;
+            return <section className="form-block" key={assignment.id}>
+              <div className="form-block-heading"><span className="form-step"><ShieldCheck size={15} /></span><div><strong>{roles.find((r) => r.id === assignment.role)?.name}</strong><small>{assignment.organizationId ? "Organización" : assignment.brandId ? "Marca comercial" : "Sucursal"} · {scopeName ?? "Sin nombre"}</small></div></div>
+              {canEdit && <div className="member-buttons"><Button type="button" size="sm" variant="outline" onClick={() => openRoleEditor(assignment.id)}>Editar rol o alcance</Button><Button type="button" size="sm" variant="ghost" onClick={() => { if (actorId === undefined) return; const preview = structuredClone(state); const result = revokeUserAssignment(preview, actorId, assignment.id); if (!result.ok) { setEditError(result.error ?? "No se pudo revocar."); return; } update((next) => { revokeUserAssignment(next, actorId, assignment.id); }, `Asignación de ${detailMember.name} revocada`); }}>Revocar asignación</Button></div>}
+            </section>;
+          })}
+          {detailAssignments.length === 0 && <p className="field-help">Esta persona no tiene asignaciones activas en este ámbito.</p>}
+          {editError && <p className="error" role="alert">{editError}</p>}
+          {actorId !== undefined && detailMember.active && actorId !== detailMember.id && managedBranches.some((id) => assignableRoles.some((item) => canManageUserAssignment(state, actorId, detailMember.id, item.id, { branchId: id }))) && <Button type="button" variant="outline" onClick={() => openAssignmentForm(detailMember.id)}><Plus size={16} /> Agregar asignación</Button>}
+          {canChangeUser && <Button type="button" variant="ghost" onClick={() => setSelected(detailMember.id)}>{detailMember.active ? "Desactivar persona" : "Reactivar persona"}</Button>}
+        </div>}
+      </Modal>
+      <Modal
+        title={editingId === null ? "Agregar asignación" : "Editar asignación"}
+        description="Selecciona una función y el ámbito concreto de esta persona."
+        open={assignmentUserId !== null}
+        onClose={() => { setAssignmentUserId(null); setEditingId(null); }}
+      >
+        {assignmentMember && <form className="member-form" onSubmit={saveRole}>
+          <div className="member-summary">
+            <span className="avatar">{assignmentMember.name.split(/\s+/).map((part) => part[0]).join("").slice(0, 2)}</span>
+            <div><small>INTEGRANTE</small><strong>{assignmentMember.name}</strong></div>
+          </div>
+          <section className="form-block">
+            <div className="form-block-heading"><span className="form-step">1</span><div><strong>Nuevo rol</strong><small>Solo se muestran roles que puedes asignar</small></div></div>
+            <Field label="Rol del integrante">
+              <StyledSelect aria-label="Rol de la asignación" value={editRole} onChange={(event) => { const nextRole = event.target.value as Role; setEditRole(nextRole); setEditScope(nextRole === "generalAdmin" ? state.brands.find((brand) => managedBranches.some((id) => state.branches[id].brandId === brand.id))?.id ?? "" : managedBranches[0] ?? ""); setEditError(""); }}>
+                {assignableRoles.map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}
+              </StyledSelect>
+            </Field>
+            <p className="field-help"><strong>{roles.find((item) => item.id === editRole)?.short}</strong> · {roles.find((item) => item.id === editRole)?.teamHint}</p>
+            <Field label={editRole === "generalAdmin" ? "Marca comercial asignada" : "Sucursal asignada"}>
+              <StyledSelect aria-label="Alcance de la asignación" value={editScope} onChange={(event) => { setEditScope(event.target.value); setEditError(""); }}>
+                <option value="">Seleccionar alcance</option>
+                {editRole === "generalAdmin" ? state.brands.filter((brand) => Object.entries(state.branches).filter(([, b]) => b.brandId === brand.id).every(([id]) => managedBranches.includes(id))).map((brand) => <option key={brand.id} value={brand.id}>{brand.name}</option>) : managedBranches.map((id) => <option key={id} value={id}>{state.branches[id].name}</option>)}
+              </StyledSelect>
+            </Field>
+          </section>
+          <p className="field-help muted">Este cambio afecta solo esta asignación. Las tarjetas de acceso de la demostración son perfiles fijos.</p>
+          {editError && <p className="error member-error" role="alert">{editError}</p>}
+          <div className="member-buttons">
+            <Button type="button" variant="outline" onClick={() => { setDetailId(assignmentUserId); setAssignmentUserId(null); setEditingId(null); }}>Cancelar</Button>
+            <Button disabled={!editScope || (editingId !== null && editRole === editingAssignment?.role && editScope === (editingAssignment?.brandId ?? editingAssignment?.branchId))}>Guardar asignación</Button>
+          </div>
+        </form>}
+      </Modal>
       <Modal
         title="Confirmar cambio de acceso"
         open={selected !== null}
@@ -4188,18 +4336,12 @@ function Team() {
           </Button>
           <Button
             onClick={() => {
-              if (!canInScope(state, role, "team", branch)) return;
-              update((s) => {
-                const p = s.team.find((p) => p.id === selected)!;
-                if (
-                  !canManageRole(role, p.role) ||
-                  !p.branchIds.some((id) =>
-                    allowedBranches(s, role).includes(id),
-                  )
-                )
-                  return;
-                p.active = !p.active;
-              }, "Estado del integrante actualizado");
+              const member = state.users.find((item) => item.id === selected);
+              if (!member || !canManageTeam || actorId === undefined) return;
+              const preview = structuredClone(state);
+              const result = setUserActive(preview, actorId, member.id, !member.active);
+              if (!result.ok) { setEditError(result.error ?? "No se pudo cambiar el estado."); setSelected(null); return; }
+              update((s) => { setUserActive(s, actorId, member.id, !member.active); }, `Estado de ${member.name} actualizado`);
               setSelected(null);
             }}
           >
@@ -4207,7 +4349,203 @@ function Team() {
           </Button>
         </div>
       </Modal>
+      <DelegationsPanel state={state} actorId={actorId} update={update} />
     </>
+  );
+}
+function DelegationsPanel({
+  state,
+  actorId,
+  update,
+}: {
+  state: State;
+  actorId?: number;
+  update: (fn: (s: State) => void, message: string) => void;
+}) {
+  const [open, setOpen] = useState(false);
+  const [granteeId, setGranteeId] = useState<number | null>(null);
+  const [action, setAction] = useState<string>("approve");
+  const [scopeType, setScopeType] = useState<Delegation["scopeType"]>("branch");
+  const [scopeId, setScopeId] = useState<string>("");
+  const [error, setError] = useState("");
+  const [grantError, setGrantError] = useState("");
+  const activeUsers = state.users.filter((u) => u.active);
+  const relevantDelegations = state.delegations.filter((d) => d.grantedBy === actorId);
+  return (
+    <section className="panel section-space">
+      <div className="panel-heading">
+        <h2>Delegaciones de permisos</h2>
+        <p>
+          Concede permisos limitados a otro usuario para una acción y alcance
+          definidos. Solo puedes delegar lo que tú mismo puedes hacer.
+        </p>
+      </div>
+      <div className="table-toolbar">
+        <Button disabled={actorId === undefined} onClick={() => setOpen(true)}>Conceder delegación</Button>
+      </div>
+      <div className="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>Otorgante</th>
+              <th>Beneficiario</th>
+              <th>Acción</th>
+              <th>Alcance</th>
+              <th>Concedida</th>
+              <th />
+            </tr>
+          </thead>
+          <tbody>
+            {relevantDelegations.map((d) => {
+              const g = state.users.find((u) => u.id === d.grantedBy);
+              const r = state.users.find((u) => u.id === d.grantedToUserId);
+              const scopeLabel =
+                d.scopeType === "branch"
+                  ? state.branches[d.scopeId]?.name ?? d.scopeId
+                  : d.scopeType === "brand"
+                    ? state.brands.find((b) => b.id === d.scopeId)?.name ??
+                      d.scopeId
+                    : state.organizations.find((o) => o.id === d.scopeId)?.name ??
+                      d.scopeId;
+              return (
+                <tr key={d.id}>
+                  <td>{g?.name ?? "Desconocido"}</td>
+                  <td>{r?.name ?? "Desconocido"}</td>
+                  <td>{d.action}</td>
+                  <td>{scopeLabel}</td>
+                  <td>{new Date(d.grantedAt).toLocaleDateString("es-CL")}</td>
+                  <td>
+                    {actorId !== undefined && !d.revokedAt && canGrantDelegation(state, actorId, d.action, d.scopeType, d.scopeId) ? (
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        onClick={() => {
+                          const preview = structuredClone(state);
+                          const result = revokeDelegation(preview, actorId, d.id);
+                          if (!result.ok) { setError(result.error ?? "No se pudo revocar."); return; }
+                          update((s) => { revokeDelegation(s, actorId, d.id); }, "Delegación revocada");
+                          setError("");
+                        }}
+                      >
+                        Revocar
+                      </Button>
+                    ) : (
+                      <span className="muted">{d.revokedAt ? "Revocada" : "Sin autoridad"}</span>
+                    )}
+                  </td>
+                </tr>
+              );
+            })}
+            {relevantDelegations.length === 0 && (
+              <tr>
+                <td colSpan={6}>
+                  <Empty title="Sin delegaciones activas" text="No hay delegaciones de permisos vigentes." />
+                </td>
+              </tr>
+            )}
+          </tbody>
+        </table>
+      </div>
+      <Modal
+        title="Conceder delegación"
+        open={open}
+        onClose={() => setOpen(false)}
+      >
+        <form
+          onSubmit={(e) => {
+            e.preventDefault();
+            if (actorId === undefined || !granteeId) return;
+            const grantorUser = state.users.find((u) => u.id === actorId);
+            if (!grantorUser || !grantorUser.active) {
+              setGrantError("El otorgante no existe o está inactivo.");
+              return;
+            }
+            const preview = structuredClone(state);
+            const grantResult = grantDelegation(
+                preview,
+                actorId,
+                granteeId,
+                action,
+                scopeType,
+                scopeId,
+              );
+            if (grantResult.ok) {
+              update((s) => { grantDelegation(s, actorId, granteeId, action, scopeType, scopeId); }, "Delegación concedida");
+              setOpen(false);
+              setGrantError("");
+            } else {
+              setGrantError(grantResult.error || "No se pudo conceder la delegación.");
+            }
+          }}
+        >
+          <p className="field-help">Otorgante: {state.users.find((user) => user.id === actorId)?.name ?? "Sin perfil asignado"}</p>
+          <Field label="Beneficiario">
+            <StyledSelect
+              value={granteeId ?? ""}
+              onChange={(e) => setGranteeId(Number(e.target.value))}
+            >
+              <option value="">Seleccionar beneficiario</option>
+              {activeUsers.map((u) => {
+                const userRoles = getActiveAssignments(state, u.id)
+                  .map((a) => roles.find((r) => r.id === a.role)?.short)
+                  .filter(Boolean)
+                  .join(", ");
+                return (
+                  <option key={u.id} value={u.id}>
+                    {u.name} ({userRoles || "sin rol"})
+                  </option>
+                );
+              })}
+            </StyledSelect>
+          </Field>
+          <Field label="Acción">
+            <StyledSelect value={action} onChange={(e) => setAction(e.target.value)}>
+              <option value="approve">Aprobar solicitudes</option>
+              <option value="catalog">Gestionar catálogo</option>
+              <option value="stock">Gestionar stock</option>
+              <option value="cash">Operar caja</option>
+              <option value="team">Gestionar equipo</option>
+              <option value="settings">Gestión de configuración</option>
+            </StyledSelect>
+          </Field>
+          <Field label="Tipo de alcance">
+            <StyledSelect
+              value={scopeType}
+              onChange={(e) => setScopeType(e.target.value as Delegation["scopeType"])}
+            >
+              <option value="branch">Sucursal</option>
+              <option value="brand">Marca comercial</option>
+              <option value="organization">Organización</option>
+            </StyledSelect>
+          </Field>
+          <Field label="Identificador del alcance">
+            <StyledSelect value={scopeId} onChange={(e) => setScopeId(e.target.value)}>
+              <option value="">Seleccionar</option>
+              {scopeType === "branch" &&
+                Object.entries(state.branches).map(([id, b]) => (
+                  <option key={id} value={id}>{b.name}</option>
+                ))}
+              {scopeType === "brand" &&
+                state.brands.map((b) => (
+                  <option key={b.id} value={b.id}>{b.name}</option>
+                ))}
+              {scopeType === "organization" &&
+                state.organizations.map((o) => (
+                  <option key={o.id} value={o.id}>{o.name}</option>
+                ))}
+            </StyledSelect>
+          </Field>
+          {grantError && <p className="error" role="alert">{grantError}</p>}
+          <div className="modal-actions">
+            <Button variant="outline" type="button" onClick={() => setOpen(false)}>
+              Cancelar
+            </Button>
+            <Button type="submit">Conceder</Button>
+          </div>
+        </form>
+      </Modal>
+      {error && <p className="error" role="alert">{error}</p>}
+    </section>
   );
 }
 function SettingsPage() {
@@ -4558,6 +4896,7 @@ function ProductEditor({
 }) {
   const { state, role, branch, update } = useApp();
   const [error, setError] = useState("");
+  const canEditPrice = canInScope(state, role, "catalogEditPrice", branch);
   return (
     <Modal title="Editar producto y precio" open={!!product} onClose={onClose}>
       {product && (
@@ -4571,7 +4910,7 @@ function ProductEditor({
               min = Number(f.get("min"));
             const code = String(f.get("code")).trim();
             if (
-              price < 1 ||
+              (!canEditPrice && price < 1) ||
               cost < 0 ||
               min < 0 ||
               ![price, cost, min].every(Number.isInteger)
@@ -4599,8 +4938,10 @@ function ProductEditor({
                 name: String(f.get("name")).trim(),
                 code,
               });
-              p.price = price;
-              p.cost = cost;
+              if (canEditPrice) {
+                p.price = price;
+                p.cost = cost;
+              }
               p.min = min;
             }, "Producto y precio actualizados");
             setError("");
@@ -4632,6 +4973,7 @@ function ProductEditor({
                 step="1"
                 required
                 defaultValue={product.price}
+                disabled={!canEditPrice}
               />
             </Field>
             <Field label="Costo (CLP)">
@@ -4642,6 +4984,7 @@ function ProductEditor({
                 step="1"
                 required
                 defaultValue={product.cost}
+                disabled={!canEditPrice}
               />
             </Field>
             <Field label="Stock mínimo">
