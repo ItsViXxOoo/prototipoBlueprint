@@ -1,9 +1,13 @@
 # Historias de usuario — Blueprint de Almacenes
 
-> **Product Backlog refinado · versión 2.0 (17 de diciembre de 2026).** Elaborado desde los 125 viajes de usuario v2.3, los ocho diagramas oficiales y la investigación de almacenes v9.
+> **Product Backlog de producto · versión 2.1 (17 de diciembre de 2026).** Elaborado desde los 125 viajes de usuario v2.3, los ocho diagramas oficiales y la investigación de almacenes v9.
 > **Enfoque:** describir el producto esperado, **sin tomar como límite el código ni el estado actual de la web**. Las reglas de negocio no definidas permanecen explícitamente pendientes.
 
 ## Cómo leer y utilizar este documento
+
+**Revisión v2.1:** se ajustó la redacción de las historias y sus precondiciones para describir el producto completo. Las referencias a un entorno de evaluación se conservan únicamente donde son un requisito de presentación o una condición adicional de seguridad.
+
+**Alcance de producto:** las historias describen el comportamiento esperado de la plataforma completa. Los criterios heredados que mencionan una demostración describen únicamente cómo presentar un entorno de evaluación; no limitan el requisito del producto ni sustituyen autenticación, pagos, documentos o soporte productivos. Antes de estimarlos, se refinan las políticas e integraciones pendientes señaladas en cada épica.
 
 Las historias funcionales, reglas transversales y pruebas de integración conservan los 406 criterios positivos (CA) y las 325 restricciones (NO) del documento fuente mediante la tabla de trazabilidad. Para facilitar las conversaciones de refinamiento se añade un caso de error concreto por historia. Se mantienen los ID originales como trazabilidad. **Es una propuesta de planificación, no una asignación automática de sprints.**
 
@@ -41,7 +45,7 @@ Las historias funcionales, reglas transversales y pruebas de integración conser
 
 #### HU-ACC-01 — Ingreso a la demostración y elección de perfil
 
-**Historia:** Como usuario de la plataforma, quiero explorar el prototipo con uno de los siete perfiles de ejemplo, para entender qué puede hacer cada rol sin crear una cuenta real.
+**Historia:** Como persona interesada en la plataforma, quiero conocer las funciones de cada rol en un entorno de evaluación, para decidir cómo se adaptarían a mi negocio.
 
 **Criterios de aceptación:**
 
@@ -58,7 +62,7 @@ Las historias funcionales, reglas transversales y pruebas de integración conser
 
 #### HU-ACC-02 — Ingreso directo al módulo principal del rol
 
-**Historia:** Como usuario del entorno de demostración, quiero entrar directamente a la pantalla principal de mi rol, para comenzar mi tarea sin navegación innecesaria.
+**Historia:** Como persona con una función asignada, quiero llegar directamente a mi espacio de trabajo, para comenzar mis tareas sin recorrer niveles organizacionales innecesarios.
 
 **Criterios de aceptación:**
 
@@ -150,7 +154,7 @@ Las historias funcionales, reglas transversales y pruebas de integración conser
 
 **Criterios de aceptación:**
 
-- **HU-ACC-07-CA01 (origen `ACC-07-CA01`, escenario principal):** Dado este estado inicial: «persona sin cuenta en un producto con registro y verificación reales; ese servicio no existe en el prototipo», cuando completo el registro de propietario, entonces Con datos válidos y verificación completada, se crea una sola cuenta de propietario y se ofrece iniciar `ORG-01`.
+- **HU-ACC-07-CA01 (origen `ACC-07-CA01`, escenario principal):** Dado este estado inicial: «persona sin cuenta que solicita registro como Propietario», cuando completo el registro de propietario, entonces Con datos válidos y verificación completada, se crea una sola cuenta de propietario y se ofrece iniciar `ORG-01`.
 - **HU-ACC-07-CA02 (origen `ACC-07-CA02`):** Con un identificador ya registrado, no se crea una segunda cuenta y se ofrece continuar con ingreso o recuperación sin revelar información sensible.
 - **HU-ACC-07-CA03 (origen `ACC-07-CA03`):** Si se prototipa visualmente este recorrido antes del servicio real, la pantalla indica que no crea cuentas ni envía verificaciones.
 - **HU-ACC-07-EX01 (escenario alternativo):** Dado que faltan datos obligatorios al registrar la cuenta, cuando completo el registro de propietario, entonces no se crea cuenta parcial y se señalan los campos por corregir.
@@ -166,7 +170,7 @@ Las historias funcionales, reglas transversales y pruebas de integración conser
 
 **Criterios de aceptación:**
 
-- **HU-ACC-08-CA01 (origen `ACC-08-CA01`, escenario principal):** Dado este estado inicial: «cuenta activa; la demo mantiene acceso por selector, no es autenticación», cuando ingreso mis credenciales, entonces Una credencial válida de persona activa carga solo sus asignaciones activas y conduce a un inicio autorizado; una cuenta sin asignación no abre módulos comerciales.
+- **HU-ACC-08-CA01 (origen `ACC-08-CA01`, escenario principal):** Dado este estado inicial: «cuenta activa con credenciales y asignaciones registradas», cuando ingreso mis credenciales, entonces Una credencial válida de persona activa carga solo sus asignaciones activas y conduce a un inicio autorizado; una cuenta sin asignación no abre módulos comerciales.
 - **HU-ACC-08-CA02 (origen `ACC-08-CA02`):** Credencial incorrecta deja la sesión cerrada y muestra un error que no confirma si el identificador existe.
 - **HU-ACC-08-CA03 (origen `ACC-08-CA03`):** `/demo` mantiene el rótulo de selección de perfiles ficticios y no se presenta como inicio de sesión por credenciales.
 - **HU-ACC-08-EX01 (escenario alternativo):** Dado que las credenciales son incorrectas o la cuenta está bloqueada, cuando ingreso mis credenciales, entonces no se concede acceso y se informa una salida segura sin mostrar datos comerciales.
@@ -182,7 +186,7 @@ Las historias funcionales, reglas transversales y pruebas de integración conser
 
 **Criterios de aceptación:**
 
-- **HU-ACC-09-CA01 (origen `ACC-09-CA01`, escenario principal):** Dado este estado inicial: «existe un servicio de identidad productivo y una cuenta cuya credencial puede restablecerse; no existe en la demo», cuando solicito recuperar mis credenciales, entonces La solicitud muestra una respuesta neutra tanto para un contacto registrado como para uno desconocido; no afirma envío si no hay servicio conectado.
+- **HU-ACC-09-CA01 (origen `ACC-09-CA01`, escenario principal):** Dado este estado inicial: «persona con cuenta cuya credencial puede restablecerse», cuando solicito recuperar mis credenciales, entonces La solicitud muestra una respuesta neutra tanto para un contacto registrado como para uno desconocido; no afirma envío si no hay servicio conectado.
 - **HU-ACC-09-CA02 (origen `ACC-09-CA02`):** Un token vencido o utilizado no cambia la credencial y ofrece solicitar uno nuevo.
 - **HU-ACC-09-CA03 (origen `ACC-09-CA03`):** La política de invalidar sesiones anteriores se define antes de producción y se prueba con sesiones existentes; no se atribuye ese efecto a `/demo`.
 - **HU-ACC-09-EX01 (escenario alternativo):** Dado que el enlace de recuperación está vencido o fue utilizado, cuando solicito recuperar mis credenciales, entonces no se cambia la credencial y se ofrece solicitar un nuevo enlace.
@@ -198,7 +202,7 @@ Las historias funcionales, reglas transversales y pruebas de integración conser
 
 **Criterios de aceptación:**
 
-- **HU-ACC-10-CA01 (origen `ACC-10-CA01`, escenario principal):** Dado este estado inicial: «una persona tiene dos asignaciones activas; se ha decidido incorporar acceso individual y función activa a la demo. Esta decisión sigue pendiente», cuando selecciono una de mis funciones asignadas, entonces Con Cajero en Providencia e Inventario en La Reina, la misma identidad puede activar una de esas asignaciones sin crear otra persona.
+- **HU-ACC-10-CA01 (origen `ACC-10-CA01`, escenario principal):** Dado este estado inicial: «una persona tiene dos asignaciones activas en establecimientos diferentes», cuando selecciono una de mis funciones asignadas, entonces Con Cajero en Providencia e Inventario en La Reina, la misma identidad puede activar una de esas asignaciones sin crear otra persona.
 - **HU-ACC-10-CA02 (origen `ACC-10-CA02`):** Al pasar de Cajero a Inventario, el encabezado indica La Reina, el menú muestra Inventario y POS deja de estar disponible por navegación y URL; el cambio inverso restablece solo el alcance de Cajero.
 - **HU-ACC-10-CA03 (origen `ACC-10-CA03`):** Con un carrito pendiente, intentar cambiar función muestra la advertencia de `ACC-05`; cancelarla conserva carrito y función anterior. La política al confirmar sigue por definir.
 - **HU-ACC-10-EX01 (escenario alternativo):** Dado que se revoca la función activa o se intenta elegir una función ajena, cuando selecciono una de mis funciones asignadas, entonces se impide operar fuera del alcance sin sumar privilegios de otra asignación.
@@ -218,7 +222,7 @@ Las historias funcionales, reglas transversales y pruebas de integración conser
 
 **Criterios de aceptación:**
 
-- **HU-ORG-01-CA01 (origen `ORG-01-CA01`, escenario principal):** Dado este estado inicial: «persona propietaria sin negocio configurado; el recorrido aplica al prototipo solo si se decide ofrecer alta simulada», cuando confirmo la configuración inicial, entonces Con nombre comercial, dirección, horario y contribuyente válidos, una confirmación crea una organización, una marca y una sucursal vinculadas entre sí una sola vez.
+- **HU-ORG-01-CA01 (origen `ORG-01-CA01`, escenario principal):** Dado este estado inicial: «persona propietaria sin organización ni establecimiento configurados», cuando confirmo la configuración inicial, entonces Con nombre comercial, dirección, horario y contribuyente válidos, una confirmación crea una organización, una marca y una sucursal vinculadas entre sí una sola vez.
 - **HU-ORG-01-CA02 (origen `ORG-01-CA02`):** Si falta nombre comercial, dirección o contribuyente, se señala el campo y no se crea ninguna de las tres entidades.
 - **HU-ORG-01-CA03 (origen `ORG-01-CA03`):** La persona propietaria queda asignada solo a la organización creada; otros propietarios no reciben acceso automático.
 - **HU-ORG-01-CA04 (origen `ORG-01-CA04`):** Con una sola marca y sucursal, el primer ingreso abre el resumen o módulo inicial sin pedir tres selecciones sucesivas.
@@ -331,7 +335,7 @@ Las historias funcionales, reglas transversales y pruebas de integración conser
 
 **Criterios de aceptación:**
 
-- **HU-ORG-08-CA01 (origen `ORG-08-CA01`, escenario principal):** Dado este estado inicial: «sucursal autorizada y decisión de modelar varias cajas o bodegas identificadas; la demo actual no cubre ambos recursos por separado», cuando guardo la caja o bodega de la sucursal, entonces Una caja o bodega nueva conserva el ID de la sucursal elegida y no aparece en otra sucursal sin asignación explícita.
+- **HU-ORG-08-CA01 (origen `ORG-08-CA01`, escenario principal):** Dado este estado inicial: «sucursal autorizada con necesidad de identificar cajas o bodegas separadas», cuando guardo la caja o bodega de la sucursal, entonces Una caja o bodega nueva conserva el ID de la sucursal elegida y no aparece en otra sucursal sin asignación explícita.
 - **HU-ORG-08-CA02 (origen `ORG-08-CA02`):** Dos cajas de una misma sucursal tienen identificadores distintos y movimientos/turnos consultables por separado.
 - **HU-ORG-08-CA03 (origen `ORG-08-CA03`):** Si una caja tiene turno abierto, la acción de baja se bloquea y conserva caja, turno y movimientos; la política de baja definitiva queda por definir.
 - **HU-ORG-08-EX01 (escenario alternativo):** Dado que se intenta asignar una caja o bodega ajena, cuando guardo la caja o bodega de la sucursal, entonces se impide la asociación y los recursos existentes permanecen intactos.
@@ -343,7 +347,7 @@ Las historias funcionales, reglas transversales y pruebas de integración conser
 
 #### HU-ORG-09 — Configurar políticas comerciales por marca o sucursal
 
-**Historia:** Como propietario, quiero definir políticas comerciales por marca o sucursal, para aplicar reglas adecuadas a cada establecimiento.
+**Historia:** Como Propietario, quiero definir políticas comerciales con un ámbito explícito de marca o sucursal, para que cada operación aplique la regla vigente de su establecimiento.
 
 **Criterios de aceptación:**
 
@@ -413,7 +417,7 @@ Las historias funcionales, reglas transversales y pruebas de integración conser
 
 **Criterios de aceptación:**
 
-- **HU-USR-01-CA01 (origen `USR-01-CA01`, escenario principal):** Dado este estado inicial: «gestor con asignación y facultad de usuarios en la organización, marca o sucursal correspondiente. La demo solo crea fichas locales; no envía invitaciones», cuando creo una persona y su asignación inicial, entonces Al guardar una persona nueva, se genera un identificador individual y una asignación inicial vinculada a ella.
+- **HU-USR-01-CA01 (origen `USR-01-CA01`, escenario principal):** Dado este estado inicial: «gestor con facultad vigente para administrar usuarios en la entidad correspondiente», cuando creo una persona y su asignación inicial, entonces Al guardar una persona nueva, se genera un identificador individual y una asignación inicial vinculada a ella.
 - **HU-USR-01-CA02 (origen `USR-01-CA02`):** La asignación contiene únicamente el rol y las entidades elegidas dentro del alcance del gestor; no concede acceso a toda la marca u organización por defecto.
 - **HU-USR-01-CA03 (origen `USR-01-CA03`):** La interfaz confirma que la persona se agregó a la demo y no afirma que se envió una invitación o correo.
 - **HU-USR-01-EX01 (escenario alternativo):** Dado que faltan rol, nombre o un ámbito concedible, cuando creo una persona y su asignación inicial, entonces no se crea persona ni asignación parcial.
@@ -546,7 +550,7 @@ Las historias funcionales, reglas transversales y pruebas de integración conser
 
 **Criterios de aceptación:**
 
-- **HU-USR-08-CA01 (origen `USR-08-CA01`, escenario principal):** Dado este estado inicial: «sucursal con personal y cajas simuladas», cuando consulto o coordino un turno del equipo, entonces Para cada turno consultado se muestran caja, sucursal, persona responsable, apertura y estado actual.
+- **HU-USR-08-CA01 (origen `USR-08-CA01`, escenario principal):** Dado este estado inicial: «sucursal con trabajadores, cajas y turnos registrados», cuando consulto o coordino un turno del equipo, entonces Para cada turno consultado se muestran caja, sucursal, persona responsable, apertura y estado actual.
 - **HU-USR-08-CA02 (origen `USR-08-CA02`):** Si dos asignaciones de la misma caja se superponen en horario, se muestra el conflicto antes de guardar cualquier coordinación nueva.
 - **HU-USR-08-CA03 (origen `USR-08-CA03`):** Mientras un turno está abierto, cambiar responsable exige cierre o traspaso registrado con actor y hora; la política de traspaso sigue por definir.
 - **HU-USR-08-EX01 (escenario alternativo):** Dado que hay un turno abierto incompatible con la reasignación, cuando consulto o coordino un turno del equipo, entonces se impide el traspaso silencioso y se conserva el responsable vigente.
@@ -580,7 +584,7 @@ Las historias funcionales, reglas transversales y pruebas de integración conser
 
 **Criterios de aceptación:**
 
-- **HU-INV-01-CA01 (origen `INV-01-CA01`, escenario principal):** Dado este estado inicial: «productos demo y existencias asociadas a sucursales», cuando consulto las existencias en un establecimiento, entonces Al seleccionar Providencia con 20 unidades y La Reina con 5 del mismo producto, la lista de Providencia muestra 20 y no 25.
+- **HU-INV-01-CA01 (origen `INV-01-CA01`, escenario principal):** Dado este estado inicial: «productos y existencias asociados a sucursales», cuando consulto las existencias en un establecimiento, entonces Al seleccionar Providencia con 20 unidades y La Reina con 5 del mismo producto, la lista de Providencia muestra 20 y no 25.
 - **HU-INV-01-CA02 (origen `INV-01-CA02`):** Para cada producto se muestran por separado existencias físicas, unidades comprometidas y cantidad disponible; si no hay reservas, físico y disponible coinciden.
 - **HU-INV-01-CA03 (origen `INV-01-CA03`):** Al filtrar por un producto inexistente en la sucursal activa, la tabla muestra cero filas y mantiene el nombre de la sucursal activa.
 - **HU-INV-01-CA04 (origen `INV-01-CA04`):** Con un perfil de solo consulta, intentar guardar un ajuste desde interfaz o URL conserva la cantidad previa y muestra acceso restringido.
@@ -592,11 +596,11 @@ Las historias funcionales, reglas transversales y pruebas de integración conser
 
 #### HU-INV-02 — Buscar producto por código de barras local
 
-**Historia:** Como encargado de inventario, quiero buscar un producto por código o nombre, para encontrar su ficha sin generar duplicados.
+**Historia:** Como Encargado de Inventario, quiero identificar un producto por código o nombre, para consultar su ficha y decidir si debo incorporarlo a mi sucursal.
 
 **Criterios de aceptación:**
 
-- **HU-INV-02-CA01 (origen `INV-02-CA01`, escenario principal):** Dado este estado inicial: «catálogo simulado con códigos», cuando busco un artículo, entonces Al buscar un código presente en el catálogo local, se abre la ficha con ese mismo código e identificador de producto, sin crear otra ficha.
+- **HU-INV-02-CA01 (origen `INV-02-CA01`, escenario principal):** Dado este estado inicial: «catálogo con códigos de producto», cuando busco un artículo, entonces Al buscar un código presente en el catálogo local, se abre la ficha con ese mismo código e identificador de producto, sin crear otra ficha.
 - **HU-INV-02-CA02 (origen `INV-02-CA02`):** Si el código existe en el catálogo de la marca pero no tiene existencias en la sucursal activa, se muestra la ficha existente y la ausencia local de stock sin crear duplicados.
 - **HU-INV-02-CA03 (origen `INV-02-CA03`):** Búsqueda manual alternativa siempre disponible.
 - **HU-INV-02-EX01 (escenario alternativo):** Dado que se ingresa un código inexistente en el catálogo local, cuando busco un artículo, entonces se informa que no hay coincidencias y no se crea una ficha automáticamente.
@@ -608,7 +612,7 @@ Las historias funcionales, reglas transversales y pruebas de integración conser
 
 #### HU-INV-03 — Registro asistido de producto nuevo
 
-**Historia:** Como encargado de inventario, quiero registrar un producto nuevo con ayuda de datos sugeridos, para agilizar el alta sin perder control de la información.
+**Historia:** Como Encargado de Inventario autorizado, quiero registrar un producto nuevo con datos verificables, para incorporarlo al catálogo sin duplicarlo ni alterar precios fuera de mis facultades.
 
 **Criterios de aceptación:**
 
@@ -916,7 +920,7 @@ Las historias funcionales, reglas transversales y pruebas de integración conser
 
 #### HU-COM-04 — Autorizar, rechazar o escalar compra
 
-**Historia:** Como administrador de sucursal, quiero revisar y resolver solicitudes de compra, para controlar operaciones que exceden permisos.
+**Historia:** Como Administrador de Sucursal, quiero decidir sobre compras dentro de mis facultades y escalar las restantes, para controlar el abastecimiento sin exceder mi alcance.
 
 **Criterios de aceptación:**
 
@@ -1053,7 +1057,7 @@ Las historias funcionales, reglas transversales y pruebas de integración conser
 
 **Criterios de aceptación:**
 
-- **HU-POS-04-CA01 (origen `POS-04-CA01`, escenario principal):** Dado este estado inicial: «venta preparada; respuesta simulada de terminal», cuando registro el resultado del pago con tarjeta, entonces Si la terminal simulada rechaza la tarjeta, el intento queda rechazado, el cobro confirmado permanece en cero y la venta no pasa a pagada.
+- **HU-POS-04-CA01 (origen `POS-04-CA01`, escenario principal):** Dado este estado inicial: «venta preparada y resultado del medio de pago disponible», cuando registro el resultado del pago con tarjeta, entonces Si la terminal simulada rechaza la tarjeta, el intento queda rechazado, el cobro confirmado permanece en cero y la venta no pasa a pagada.
 - **HU-POS-04-CA02 (origen `POS-04-CA02`):** Se conserva carrito para alternativa de pago.
 - **HU-POS-04-CA03 (origen `POS-04-CA03`):** Una aprobación vincula transacción de pago a venta.
 - **HU-POS-04-CA04 (origen `POS-04-CA04`):** No se registra efectivo por pago tarjeta.
@@ -1073,7 +1077,7 @@ Las historias funcionales, reglas transversales y pruebas de integración conser
 - **HU-POS-05-CA01 (origen `POS-05-CA01`, escenario principal):** Dado este estado inicial: «venta con más de un componente de pago», cuando registro un cobro con medios combinados, entonces Cada componente se registra con su estado.
 - **HU-POS-05-CA02 (origen `POS-05-CA02`):** La suma confirmada cubre el importe requerido.
 - **HU-POS-05-CA03 (origen `POS-05-CA03`):** Caja refleja solo efectivo recibido.
-- **HU-POS-05-CA04 (origen `POS-05-CA04`):** Transferencia se valida por procedimiento simulado explícito.
+- **HU-POS-05-CA04 (origen `POS-05-CA04`):** Una transferencia se registra como cobro confirmado solo después de la verificación definida para ese medio; mientras falta confirmación, el pago permanece pendiente.
 - **HU-POS-05-EX01 (escenario alternativo):** Dado que un componente de pago está pendiente o la suma no cuadra, cuando registro un cobro con medios combinados, entonces no se confirma una venta como cobrada ni se registra efectivo inexistente.
 - **HU-POS-05-NO01 (origen `POS-05-NO01`, restricción verificable):** No aceptar sumas incongruentes.
 - **HU-POS-05-NO02 (origen `POS-05-NO02`, restricción verificable):** No tratar transferencia pendiente como acreditada.
@@ -1134,7 +1138,7 @@ Las historias funcionales, reglas transversales y pruebas de integración conser
 
 #### HU-POS-09 — Cancelar venta pendiente o abandonar carrito
 
-**Historia:** Como cajero, quiero cancelar un carrito antes de confirmar la venta, para deshacer la preparación sin crear movimientos ficticios.
+**Historia:** Como Cajero, quiero cancelar una venta aún no confirmada, para dejar sin efecto su preparación sin registrar movimientos comerciales.
 
 **Criterios de aceptación:**
 
@@ -1149,11 +1153,11 @@ Las historias funcionales, reglas transversales y pruebas de integración conser
 
 #### HU-POS-10 — Estados independientes de venta, cobro y documento
 
-**Historia:** Como cajero, quiero consultar los estados de venta, pago y documento, para resolver incidencias sin duplicar cobros.
+**Historia:** Como Cajero, quiero distinguir el estado de la venta, del pago y del documento, para saber qué acción corresponde ante una incidencia sin duplicar cobros.
 
 **Criterios de aceptación:**
 
-- **HU-POS-10-CA01 (origen `POS-10-CA01`, escenario principal):** Dado este estado inicial: «operación con pago y tributación simulados», cuando consulto una venta con estado de pago y documento, entonces Se distinguen estado comercial, estado de pago y estado documental.
+- **HU-POS-10-CA01 (origen `POS-10-CA01`, escenario principal):** Dado este estado inicial: «venta con estados comercial, de pago y documental registrados», cuando consulto una venta con estado de pago y documento, entonces Se distinguen estado comercial, estado de pago y estado documental.
 - **HU-POS-10-CA02 (origen `POS-10-CA02`):** Una falla documental no implica automáticamente ausencia de pago.
 - **HU-POS-10-CA03 (origen `POS-10-CA03`):** El usuario identifica siguiente acción de reconciliación.
 - **HU-POS-10-CA04 (origen `POS-10-CA04`):** El documento se asocia a contribuyente de sucursal.
@@ -1228,14 +1232,14 @@ Las historias funcionales, reglas transversales y pruebas de integración conser
 
 **Referencia funcional:** viaje `POS-14` · **Diagrama:** Páginas `05`; relación temática, consultar la matriz de la sección 5 para nodos comprobados.
 
-#### HU-POS-15 — Comprobante pendiente y regularización simulada
+#### HU-POS-15 — Documento de venta pendiente y seguimiento
 
-**Historia:** Como cajero, quiero identificar y regularizar comprobantes simulados pendientes, para resolver el documento sin cobrar otra vez.
+**Historia:** Como Cajero, quiero consultar y dar seguimiento a documentos de venta pendientes, para informar su estado y resolver incidencias sin repetir el cobro.
 
 **Criterios de aceptación:**
 
 - **HU-POS-15-CA01 (origen `POS-15-CA01`, escenario principal):** Dado este estado inicial: «venta registrada con documento sin confirmación», cuando consulto un comprobante pendiente, entonces Dado documento pendiente, cuando se consulta, se ve estado sin inventar número de folio.
-- **HU-POS-15-CA02 (origen `POS-15-CA02`):** La emisión simulada no implica emisión SII real.
+- **HU-POS-15-CA02 (origen `POS-15-CA02`):** Un documento solo se presenta como emitido cuando existe confirmación de la integración correspondiente; en modo de demostración se identifica como ejemplo sin validez tributaria.
 - **HU-POS-15-CA03 (origen `POS-15-CA03`):** Se registra vínculo entre comprobante, venta y revisión.
 - **HU-POS-15-EX01 (escenario alternativo):** Dado que el documento queda pendiente tras cobro válido, cuando consulto un comprobante pendiente, entonces no se duplica pago ni se informa una emisión tributaria real.
 - **HU-POS-15-NO01 (origen `POS-15-NO01`, restricción verificable):** No marcar documento emitido automáticamente por cobro.
@@ -1265,7 +1269,7 @@ Las historias funcionales, reglas transversales y pruebas de integración conser
 
 #### HU-DEV-02 — Aprobar, rechazar o escalar devolución
 
-**Historia:** Como supervisor de caja, quiero aprobar, rechazar o escalar una devolución, para controlar reintegros dentro de mi autoridad.
+**Historia:** Como Supervisor de Caja, quiero revisar solicitudes de devolución y decidir las que están dentro de mis facultades, para controlar los reintegros y escalar las excepciones.
 
 **Criterios de aceptación:**
 
@@ -1531,7 +1535,7 @@ Las historias funcionales, reglas transversales y pruebas de integración conser
 
 #### HU-FIA-02 — Registrar cargo por venta a fiado
 
-**Historia:** Como cajero, quiero registrar el cargo de una venta a fiado, para conocer el saldo pendiente sin sumar efectivo ficticio.
+**Historia:** Como Cajero, quiero que una venta a fiado genere un cargo en la cuenta del cliente, para conocer la deuda pendiente sin registrarla como efectivo cobrado.
 
 **Criterios de aceptación:**
 
@@ -1770,7 +1774,7 @@ Las historias funcionales, reglas transversales y pruebas de integración conser
 
 #### HU-AUT-02 — Aprobar o rechazar una solicitud
 
-**Historia:** Como supervisor de caja, quiero aprobar, rechazar o dejar caducar solicitudes, para resolver excepciones con plazo y responsable.
+**Historia:** Como Supervisor de Caja, quiero aprobar o rechazar solicitudes dentro de mi alcance, para que cada excepción tenga una decisión atribuible y aplicable a su operación.
 
 **Criterios de aceptación:**
 
@@ -1863,14 +1867,14 @@ Las historias funcionales, reglas transversales y pruebas de integración conser
 
 ### 13. Configuración e integraciones
 
-#### HU-CFG-01 — Configurar medios de pago simulados por sucursal
+#### HU-CFG-01 — Configurar medios de pago por sucursal
 
-**Historia:** Como propietario, quiero configurar los medios de pago disponibles en mi sucursal, para ofrecer solo medios de cobro autorizados.
+**Historia:** Como Propietario, quiero definir los medios de pago permitidos por sucursal, para que cada venta use opciones habilitadas para ese establecimiento.
 
 **Criterios de aceptación:**
 
 - **HU-CFG-01-CA01 (origen `CFG-01-CA01`, escenario principal):** Dado este estado inicial: «sucursal y contribuyente configurados», cuando guardo medios de pago de una sucursal, entonces El POS muestra solo métodos habilitados.
-- **HU-CFG-01-CA02 (origen `CFG-01-CA02`):** Se informa claramente que la transacción es simulada.
+- **HU-CFG-01-CA02 (origen `CFG-01-CA02`):** Cada medio de pago indica si procesa transacciones reales o funciona en modo de demostración antes de que se confirme el cobro.
 - **HU-CFG-01-CA03 (origen `CFG-01-CA03`):** Los cambios aplican al ámbito seleccionado.
 - **HU-CFG-01-EX01 (escenario alternativo):** Dado que un usuario intenta habilitar un medio de pago no permitido en su sucursal, cuando guardo medios de pago de una sucursal, entonces no se guarda la política ni se altera la configuración de otros locales.
 - **HU-CFG-01-NO01 (origen `CFG-01-NO01`, restricción verificable):** No solicitar credenciales reales de proveedor en demo.
@@ -1879,13 +1883,13 @@ Las historias funcionales, reglas transversales y pruebas de integración conser
 
 **Referencia funcional:** viaje `CFG-01` · **Diagrama:** Páginas `01`, `02`, `03`, `05`; relación temática, consultar la matriz de la sección 5 para nodos comprobados.
 
-#### HU-CFG-02 — Configurar servicio de documentos tributarios simulado
+#### HU-CFG-02 — Configurar documentos de venta por sucursal
 
-**Historia:** Como propietario, quiero configurar el servicio documental simulado, para identificar comprobantes sin afirmar una emisión tributaria real.
+**Historia:** Como Propietario, quiero configurar el tratamiento de documentos de venta para cada sucursal y contribuyente, para identificar el documento esperado y conocer su estado.
 
 **Criterios de aceptación:**
 
-- **HU-CFG-02-CA01 (origen `CFG-02-CA01`, escenario principal):** Dado este estado inicial: «sucursal con Empresa/Contribuyente», cuando guardo la configuración documental de una sucursal, entonces La UI distingue modo demo de emisión real.
+- **HU-CFG-02-CA01 (origen `CFG-02-CA01`, escenario principal):** Dado este estado inicial: «sucursal con Empresa/Contribuyente», cuando guardo la configuración documental de una sucursal, entonces La configuración indica el contribuyente, la sucursal, el tipo de documento y el estado de la integración; en un entorno de demostración identifica expresamente la ausencia de emisión tributaria real.
 - **HU-CFG-02-CA02 (origen `CFG-02-CA02`):** La configuración se asocia a contribuyente/sucursal.
 - **HU-CFG-02-CA03 (origen `CFG-02-CA03`):** Los estados y referencias quedan separados de pago.
 - **HU-CFG-02-EX01 (escenario alternativo):** Dado que un documento simulado presenta error o el servicio externo no está conectado, cuando guardo la configuración documental de una sucursal, entonces se marca pendiente o fallido sin afirmar emisión real ni duplicar venta.
@@ -1899,11 +1903,11 @@ Las historias funcionales, reglas transversales y pruebas de integración conser
 
 #### HU-SUP-01 — Superadministrador administra planes y cuentas SaaS
 
-**Historia:** Como superadministrador, quiero administrar planes y cuentas del servicio, para gestionar clientes SaaS sin operar sus ventas.
+**Historia:** Como Superadministrador, quiero administrar cuentas y planes de las organizaciones clientes, para mantener el servicio contratado sin intervenir en sus operaciones comerciales.
 
 **Criterios de aceptación:**
 
-- **HU-SUP-01-CA01 (origen `SUP-01-CA01`, escenario principal):** Dado este estado inicial: «plataforma con organizaciones demo», cuando cambio el estado o plan de una cuenta SaaS, entonces El cambio afecta solo la cuenta seleccionada.
+- **HU-SUP-01-CA01 (origen `SUP-01-CA01`, escenario principal):** Dado este estado inicial: «plataforma con organizaciones registradas», cuando cambio el estado o plan de una cuenta SaaS, entonces El cambio afecta solo la cuenta seleccionada.
 - **HU-SUP-01-CA02 (origen `SUP-01-CA02`):** Se registra evento en bitácora simulada.
 - **HU-SUP-01-CA03 (origen `SUP-01-CA03`):** Se conserva separación entre cuenta SaaS y negocio administrado.
 - **HU-SUP-01-EX01 (escenario alternativo):** Dado que el plan se cambia para una cuenta distinta, cuando cambio el estado o plan de una cuenta SaaS, entonces no se modifica una organización ajena ni se accede a POS.
@@ -1945,11 +1949,11 @@ Las historias funcionales, reglas transversales y pruebas de integración conser
 
 #### HU-SUP-05 — Consultar métricas de disponibilidad y alertas técnicas
 
-**Historia:** Como superadministrador, quiero consultar métricas técnicas y alertas, para identificar problemas del servicio sin inventar mediciones.
+**Historia:** Como Superadministrador, quiero consultar indicadores técnicos y alertas del servicio, para detectar incidentes y priorizar su atención.
 
 **Criterios de aceptación:**
 
-- **HU-SUP-05-CA01 (origen `SUP-05-CA01`, escenario principal):** Dado este estado inicial: «datos técnicos simulados o métricas disponibles», cuando consulto métricas técnicas y alertas, entonces Cada indicador técnico de ejemplo lleva la etiqueta «Simulación» y no se describe como lectura de una conexión real.
+- **HU-SUP-05-CA01 (origen `SUP-05-CA01`, escenario principal):** Dado este estado inicial: «datos técnicos simulados o métricas disponibles», cuando consulto métricas técnicas y alertas, entonces Cada indicador indica fuente y fecha de actualización; los datos de ejemplo, si se muestran, se etiquetan como tales y no se confunden con mediciones del servicio.
 - **HU-SUP-05-CA02 (origen `SUP-05-CA02`):** En Monitoreo no aparecen nombres de clientes finales, ventas ni saldos; una URL comercial directa sigue bloqueada.
 - **HU-SUP-05-CA03 (origen `SUP-05-CA03`):** Cada incidencia técnica presenta fecha/hora de actualización y estado; si el dato es fijo, se identifica como ejemplo sin frescura simulada.
 - **HU-SUP-05-EX01 (escenario alternativo):** Dado que una métrica es simulada o carece de dato real, cuando consulto métricas técnicas y alertas, entonces se etiqueta como ilustrativa y no como disponibilidad certificada.
@@ -1965,7 +1969,7 @@ Las historias funcionales, reglas transversales y pruebas de integración conser
 
 **Criterios de aceptación:**
 
-- **HU-SUP-06-CA01 (origen `SUP-06-CA01`, escenario principal):** Dado este estado inicial: «servicio de demostración con configuración técnica restringida», cuando registro una incidencia de integración global, entonces El ajuste global no altera impuestos ni pagos de cliente sin autorización.
+- **HU-SUP-06-CA01 (origen `SUP-06-CA01`, escenario principal):** Dado este estado inicial: «servicio con configuración técnica restringida», cuando registro una incidencia de integración global, entonces El ajuste global no altera impuestos ni pagos de cliente sin autorización.
 - **HU-SUP-06-CA02 (origen `SUP-06-CA02`):** Se registra operador y momento.
 - **HU-SUP-06-CA03 (origen `SUP-06-CA03`):** Se muestra claramente si la integración es simulada.
 - **HU-SUP-06-EX01 (escenario alternativo):** Dado que una integración real no está conectada, cuando registro una incidencia de integración global, entonces no se comunica éxito productivo ni se ejecutan operaciones comerciales.
@@ -2364,4 +2368,4 @@ Cada fila conserva el ID de origen y muestra dónde quedaron sus criterios. `PRU
 
 ---
 
-*Backlog refinado para revisión colaborativa. No incluye información sobre qué historias están implementadas, ni presupone que todo deba construirse en el prototipo.*
+*Backlog de producto para planificación. Los criterios de demostración conservados por trazabilidad se distinguen de los requisitos del producto completo.*
