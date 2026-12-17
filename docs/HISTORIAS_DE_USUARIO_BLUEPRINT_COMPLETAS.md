@@ -64,7 +64,7 @@
 ## Cómo leer este documento
 
 - **Historia:** «Como [rol], quiero [capacidad], para [beneficio]». Cada una es independiente, negociable y aporta valor por sí sola.
-- **Criterios de aceptación (CA):** numerados. Cada uno usa DADO (condición inicial), CUANDO (acción) y ENTONCES (resultado comprobable). Los casos de rechazo, límite y reintento usan el mismo formato.
+- **Criterios de aceptación (CA):** numerados. Cada uno presenta la situación inicial, la acción y el resultado comprobable en tres párrafos que empiezan con «Dado», «Cuando» y «Entonces». Los casos de rechazo, límite y reintento usan el mismo formato.
 - **Bloqueada por:** historia cuya capacidad debe estar disponible para completar esta. La capacidad puede entregarse primero dentro del mismo Sprint si el equipo puede completar ambas. **Relacionada con:** comparte datos, un flujo o una condición de política. Un guion indica que no hay historias en ese campo.
 - **Decisión abierta:** la historia se planifica, pero no está lista para un Sprint mientras su política no se resuelva. Todas están agrupadas en [Decisiones de producto pendientes](#decisiones-de-producto-pendientes).
 - **Prioridad:** Must (sin ella el producto no se puede operar), Should (completa la experiencia), Could (mejora acotada).
@@ -120,15 +120,29 @@ Que cada persona entre con su identidad, elija una función y un ámbito autoriz
 
 **Criterios de aceptación**
 
-- CA-01 — **DADO** que la persona inició sesión y tiene dos combinaciones vigentes de función y ámbito,\
-  **CUANDO** elige una combinación de la lista,\
-  **ENTONCES** el sistema muestra la función y el ámbito activos y abre el inicio correspondiente.
-- CA-02 — **DADO** que una de las asignaciones se revoca después de cargar la lista,\
-  **CUANDO** la persona intenta seleccionarla,\
-  **ENTONCES** el sistema deniega esa selección y actualiza las opciones con las asignaciones vigentes.
-- CA-03 — **DADO** que el único contexto posible ya está identificado,\
-  **CUANDO** la persona termina de autenticarse,\
-  **ENTONCES** el sistema abre su inicio sin pedir otra selección.
+CA-01 — Elegir cómo empezar
+
+Dado que la persona inició sesión y tiene dos combinaciones vigentes de función y ámbito,
+
+Cuando elige una de la lista,
+
+Entonces el sistema muestra la función y el ámbito elegidos y abre su pantalla de inicio.
+
+CA-02 — Intentar usar una asignación revocada
+
+Dado que una asignación fue revocada después de que la persona abrió la lista,
+
+Cuando intenta elegirla,
+
+Entonces el sistema rechaza la selección y actualiza la lista con las asignaciones vigentes.
+
+CA-03 — Entrar con una sola opción
+
+Dado que la cuenta solo tiene una combinación posible de función y ámbito,
+
+Cuando la persona termina de iniciar sesión,
+
+Entonces el sistema abre la pantalla de inicio de esa función sin pedirle que elija.
 
 **Bloqueada por:** HU-ACC-08
 **Relacionada con:** —
@@ -140,12 +154,29 @@ Que cada persona entre con su identidad, elija una función y un ámbito autoriz
 
 **Criterios de aceptación**
 
-- CA-01 — **DADO** que cada persona autenticada tiene una única función y ámbito aplicables,\
-  **CUANDO** abre su espacio de trabajo,\
-  **ENTONCES** Cajero abre POS, Supervisor abre Caja y Turnos, Inventario abre Productos e Inventario, Administrador de Sucursal abre su resumen, Administrador General abre el de marca, Propietario abre el de organización y Superadministrador abre Administración de Plataforma.
-- CA-02 — **DADO** que una persona de operación carece de un ámbito vigente,\
-  **CUANDO** intenta entrar,\
-  **ENTONCES** se indica la restricción y no se cargan datos comerciales.
+CA-01 — Abrir la pantalla de inicio del rol
+
+Dado que la persona inició sesión y tiene una única función en un único ámbito,
+
+Cuando abre su espacio de trabajo,
+
+Entonces el sistema abre la pantalla de su rol:
+
+- Cajero: Punto de Venta (POS).
+- Supervisor de Caja: Caja y Turnos.
+- Encargado de Inventario: Productos e Inventario.
+- Administrador de Sucursal: resumen de la sucursal.
+- Administrador General: resumen de la marca.
+- Propietario: resumen de la organización.
+- Superadministrador: Administración de Plataforma.
+
+CA-02 — Entrar sin un ámbito vigente
+
+Dado que la persona tiene un rol operativo, pero ninguna asignación vigente para usarlo,
+
+Cuando intenta entrar al espacio de trabajo,
+
+Entonces el sistema indica que le falta una asignación y no carga datos comerciales.
 
 **Bloqueada por:** HU-ACC-08
 **Relacionada con:** HU-ACC-01, HU-ACC-03
@@ -157,15 +188,43 @@ Que cada persona entre con su identidad, elija una función y un ámbito autoriz
 
 **Criterios de aceptación**
 
-- CA-01 — **DADO** que Inventario tiene acceso a A y B y un mismo producto tiene 8 unidades en A y 20 en B,\
-  **CUANDO** cambia de A a B y vuelve a A,\
-  **ENTONCES** cada vista identifica su sucursal y muestra primero 20 y después 8 sin mezclar saldos o permisos.
-- CA-02 — **DADO** que la persona tiene una venta o formulario pendiente en A,\
-  **CUANDO** intenta cambiar a B y cancela la advertencia,\
-  **ENTONCES** conserva A y los datos sin guardar.
-- CA-03 — **DADO** que C no pertenece al ámbito permitido,\
-  **CUANDO** la persona intenta seleccionarla directamente,\
-  **ENTONCES** la operación se rechaza y el contexto autorizado anterior se conserva.
+CA-01 — Consultar el inventario de otra sucursal
+
+Dado que un Encargado de Inventario tiene acceso a dos sucursales:
+
+- La sucursal A tiene 8 unidades de un producto.
+- La sucursal B tiene 20 unidades del mismo producto.
+
+Cuando el encargado cambia de la sucursal A a la sucursal B,
+
+Entonces el sistema identifica la sucursal B y muestra sus 20 unidades. El cambio no altera las existencias. Los permisos se mantienen separados por sucursal.
+
+CA-02 — Volver a la sucursal anterior
+
+Dado que el Encargado de Inventario está consultando la sucursal B y puede volver a la sucursal A:
+
+- La sucursal B tiene 20 unidades del producto.
+- La sucursal A tiene 8 unidades del mismo producto.
+
+Cuando regresa a la sucursal A,
+
+Entonces el sistema identifica la sucursal A y muestra sus 8 unidades con los permisos de ese local.
+
+CA-03 — Cancelar el cambio con trabajo pendiente
+
+Dado que la persona tiene una venta sin terminar o un formulario sin guardar en la sucursal A,
+
+Cuando intenta cambiar a la sucursal B y cancela al ver la advertencia,
+
+Entonces el sistema mantiene abierta la sucursal A y conserva los datos sin guardar.
+
+CA-04 — Intentar cambiar a una sucursal sin permiso
+
+Dado que la persona trabaja en una sucursal autorizada y carece de acceso a la sucursal C,
+
+Cuando intenta seleccionar directamente la sucursal C,
+
+Entonces el sistema rechaza el cambio y mantiene abierta la sucursal de origen.
 
 **Bloqueada por:** HU-ACC-08
 **Relacionada con:** HU-ACC-01, HU-ACC-02, HU-ACC-04, HU-ACC-05, HU-ACC-10, HU-ORG-06
@@ -177,15 +236,37 @@ Que cada persona entre con su identidad, elija una función y un ámbito autoriz
 
 **Criterios de aceptación**
 
-- CA-01 — **DADO** que una persona no tiene acceso a una entidad,\
-  **CUANDO** solicita sus datos o una modificación por enlace directo o por el servicio,\
-  **ENTONCES** la operación se deniega sin devolver datos ni modificar registros y la interfaz permite volver a un destino autorizado.
-- CA-02 — **DADO** que la persona solo puede consultar un módulo,\
-  **CUANDO** intenta editar un registro,\
-  **ENTONCES** se deniega la escritura y el registro conserva su versión.
-- CA-03 — **DADO** que la política de auditoría exige registrar accesos denegados,\
-  **CUANDO** se rechaza un acceso,\
-  **ENTONCES** la bitácora muestra persona, recurso solicitado, fecha y resultado.
+CA-01 — Bloquear la consulta de datos ajenos
+
+Dado que la persona carece de acceso al registro solicitado,
+
+Cuando intenta abrirlo por un enlace directo o pedir sus datos al servicio,
+
+Entonces el sistema deniega la consulta y no devuelve datos del registro. La pantalla ofrece volver a un destino autorizado.
+
+CA-02 — Bloquear cambios fuera del ámbito
+
+Dado que la persona carece de acceso al registro solicitado,
+
+Cuando intenta modificarlo desde un enlace directo o mediante una solicitud al servicio,
+
+Entonces el sistema deniega el cambio sin devolver datos ni modificar el registro. La pantalla ofrece volver a un destino autorizado.
+
+CA-03 — Impedir cambios con permiso de consulta
+
+Dado que la persona puede consultar un módulo, pero carece de permiso para editar sus registros,
+
+Cuando intenta guardar una modificación,
+
+Entonces el sistema deniega el cambio y conserva los datos que ya estaban guardados.
+
+CA-04 — Registrar un intento denegado
+
+Dado que la política de auditoría exige registrar los accesos denegados,
+
+Cuando el sistema deniega una solicitud de acceso,
+
+Entonces la bitácora identifica a la persona, el recurso solicitado, la fecha y el resultado del intento.
 
 **Bloqueada por:** HU-ACC-08
 **Relacionada con:** HU-ACC-03, HU-USR-06
@@ -197,12 +278,21 @@ Que cada persona entre con su identidad, elija una función y un ámbito autoriz
 
 **Criterios de aceptación**
 
-- CA-01 — **DADO** que hay cambios sin guardar,\
-  **CUANDO** la persona inicia la salida y luego cancela,\
-  **ENTONCES** se conserva la sesión, el ámbito y lo que escribió.
-- CA-02 — **DADO** que hay una operación incompleta y existe una política vigente de borradores,\
-  **CUANDO** la persona confirma la salida tras leer el efecto indicado,\
-  **ENTONCES** la sesión deja de dar acceso y la tarea se conserva o descarta según esa política sin marcarla como completada.
+CA-01 — Seguir trabajando después de cancelar la salida
+
+Dado que la persona tiene cambios sin guardar y el sistema le advierte al iniciar la salida,
+
+Cuando cancela la salida,
+
+Entonces el sistema mantiene la sesión, el ámbito de trabajo y los datos que la persona escribió.
+
+CA-02 — Confirmar la salida con una tarea pendiente
+
+Dado que la persona tiene una tarea incompleta y el aviso de salida le indica qué ocurrirá con su borrador según la política vigente,
+
+Cuando confirma la salida,
+
+Entonces la sesión deja de dar acceso. El sistema guarda o descarta la tarea según la política de borradores y no la marca como completada.
 
 **Bloqueada por:** HU-ACC-08
 **Relacionada con:** HU-ACC-01, HU-ACC-03, HU-ACC-10, HU-POS-09
@@ -214,15 +304,37 @@ Que cada persona entre con su identidad, elija una función y un ámbito autoriz
 
 **Criterios de aceptación**
 
-- CA-01 — **DADO** que la persona verificó su identidad pero no tiene asignaciones activas,\
-  **CUANDO** intenta entrar,\
-  **ENTONCES** se informa que necesita una asignación y no se cargan datos comerciales.
-- CA-02 — **DADO** que la persona está desactivada o su organización está suspendida,\
-  **CUANDO** intenta operar en el ámbito afectado, incluso desde una sesión abierta,\
-  **ENTONCES** se deniega la operación y se comunica la causa aplicable sin exponer datos de otros negocios.
-- CA-03 — **DADO** que una autoridad competente reactiva la persona u organización,\
-  **CUANDO** la persona intenta ingresar de nuevo,\
-  **ENTONCES** solo accede a asignaciones aún vigentes y se conservan las operaciones históricas.
+CA-01 — Entrar sin asignaciones activas
+
+Dado que la persona verificó su identidad, pero no tiene asignaciones activas,
+
+Cuando intenta entrar,
+
+Entonces el sistema indica que necesita una asignación y no carga datos comerciales.
+
+CA-02 — Intentar operar con una cuenta desactivada
+
+Dado que la cuenta de la persona está desactivada,
+
+Cuando intenta operar en el ámbito afectado, incluso si ya tenía una sesión abierta,
+
+Entonces el sistema deniega la operación e informa que la cuenta está desactivada sin mostrar datos de otros negocios.
+
+CA-03 — Intentar operar en una organización suspendida
+
+Dado que la organización está suspendida,
+
+Cuando la persona intenta operar en esa organización, incluso si ya tenía una sesión abierta,
+
+Entonces el sistema deniega la operación e informa que la organización está suspendida sin mostrar datos de otros negocios.
+
+CA-04 — Volver a ingresar después de la reactivación
+
+Dado que una persona con permiso reactivó la cuenta o la organización,
+
+Cuando la persona afectada vuelve a ingresar,
+
+Entonces el sistema solo habilita las asignaciones que siguen vigentes y conserva las operaciones anteriores.
 
 **Bloqueada por:** HU-ACC-08
 **Relacionada con:** HU-ACC-11, HU-USR-10, HU-USR-11
@@ -234,15 +346,29 @@ Que cada persona entre con su identidad, elija una función y un ámbito autoriz
 
 **Criterios de aceptación**
 
-- CA-01 — **DADO** que el Propietario usa un identificador nuevo y cumple la verificación exigida,\
-  **CUANDO** completa el registro,\
-  **ENTONCES** puede ingresar con su propia cuenta y continuar a la configuración inicial, sin adquirir acceso a negocios existentes.
-- CA-02 — **DADO** que el identificador no puede usarse para otra cuenta,\
-  **CUANDO** envía el registro,\
-  **ENTONCES** no se crea una cuenta duplicada y el mensaje orienta a ingreso o recuperación sin divulgar información sensible.
-- CA-03 — **DADO** que la verificación está pendiente,\
-  **CUANDO** intenta comenzar la administración comercial,\
-  **ENTONCES** la cuenta queda pendiente y no obtiene acceso operativo.
+CA-01 — Completar el registro de la cuenta
+
+Dado que el Propietario usa un identificador nuevo y cumple la verificación exigida,
+
+Cuando completa el registro,
+
+Entonces puede ingresar con su cuenta y continuar a la configuración inicial. El registro no le concede acceso a negocios ya existentes.
+
+CA-02 — Intentar registrar un identificador que no puede reutilizarse
+
+Dado que el identificador ingresado no puede usarse para otra cuenta,
+
+Cuando el Propietario envía el formulario de registro,
+
+Entonces el sistema evita crear una cuenta duplicada y orienta al ingreso o a la recuperación de acceso sin divulgar información sensible.
+
+CA-03 — Intentar operar con una cuenta pendiente
+
+Dado que la cuenta del Propietario está pendiente de verificación,
+
+Cuando intenta administrar el negocio,
+
+Entonces el sistema mantiene la cuenta pendiente y deniega el acceso a la operación comercial.
 
 **Bloqueada por:** —
 **Relacionada con:** HU-ACC-08, HU-ACC-09, HU-ORG-01, HU-USR-01
@@ -254,15 +380,29 @@ Que cada persona entre con su identidad, elija una función y un ámbito autoriz
 
 **Criterios de aceptación**
 
-- CA-01 — **DADO** que la cuenta está activa y las credenciales son válidas,\
-  **CUANDO** la persona inicia sesión,\
-  **ENTONCES** la sesión se vincula a su identidad y se cargan solo funciones y ámbitos vigentes.
-- CA-02 — **DADO** que se prueba un identificador desconocido y otro existente con contraseña incorrecta,\
-  **CUANDO** se pide iniciar sesión en cada caso,\
-  **ENTONCES** ambos intentos quedan sin sesión y reciben un error que no revela cuál cuenta existe ni devuelve la contraseña.
-- CA-03 — **DADO** que dos personas tienen el mismo rol en diferentes sucursales,\
-  **CUANDO** inician sesión por separado,\
-  **ENTONCES** cada una obtiene solo sus asignaciones.
+CA-01 — Iniciar sesión con credenciales válidas
+
+Dado que la cuenta está activa y las credenciales son válidas,
+
+Cuando la persona inicia sesión,
+
+Entonces el sistema vincula la sesión con su identidad y carga solo las funciones y los ámbitos que tiene vigentes.
+
+CA-02 — Rechazar credenciales incorrectas sin revelar cuentas
+
+Dado que se prueban dos casos: un identificador desconocido y un identificador existente con contraseña incorrecta,
+
+Cuando se intenta iniciar sesión con cada uno,
+
+Entonces el sistema rechaza los dos intentos. El mensaje no revela cuál de las cuentas existe ni muestra la contraseña ingresada.
+
+CA-03 — Distinguir asignaciones de personas con el mismo rol
+
+Dado que dos personas tienen el mismo rol en sucursales distintas,
+
+Cuando cada una inicia sesión con su cuenta,
+
+Entonces cada persona obtiene solo sus propias asignaciones.
 
 **Bloqueada por:** —
 **Relacionada con:** HU-ACC-07
@@ -274,15 +414,37 @@ Que cada persona entre con su identidad, elija una función y un ámbito autoriz
 
 **Criterios de aceptación**
 
-- CA-01 — **DADO** que la persona completa el mecanismo de recuperación válido dentro de su vigencia,\
-  **CUANDO** establece una nueva credencial,\
-  **ENTONCES** puede entrar con la nueva y la anterior deja de autenticar.
-- CA-02 — **DADO** que el enlace ya se usó o expiró,\
-  **CUANDO** intenta restablecer la contraseña con él,\
-  **ENTONCES** se conserva la credencial actual y se ofrece iniciar otra recuperación.
-- CA-03 — **DADO** que una cuenta tiene sesiones abiertas y una política definida para recuperación,\
-  **CUANDO** se completa el restablecimiento,\
-  **ENTONCES** cada sesión previa se conserva o invalida según esa política, sin revelar la existencia de cuentas a terceros al solicitar recuperación.
+CA-01 — Usar la nueva credencial
+
+Dado que la persona completó un mecanismo de recuperación válido dentro de su plazo,
+
+Cuando establece una nueva credencial,
+
+Entonces puede entrar con la nueva credencial y la anterior deja de servir para iniciar sesión.
+
+CA-02 — Rechazar un enlace usado o vencido
+
+Dado que el enlace de recuperación ya se usó o venció,
+
+Cuando la persona intenta restablecer su contraseña con ese enlace,
+
+Entonces el sistema conserva la credencial actual y ofrece iniciar una nueva recuperación.
+
+CA-03 — Aplicar la política a las sesiones anteriores
+
+Dado que la cuenta tiene sesiones abiertas y existe una política para esos casos,
+
+Cuando la persona completa el restablecimiento,
+
+Entonces cada sesión anterior permanece activa o se cierra según la política de recuperación.
+
+CA-04 — Proteger la existencia de la cuenta
+
+Dado que una persona necesita recuperar el acceso,
+
+Cuando envía la solicitud de recuperación,
+
+Entonces la respuesta no revela a terceros si la cuenta existe.
 
 **Bloqueada por:** HU-ACC-08
 **Relacionada con:** HU-ACC-07
@@ -294,15 +456,29 @@ Que cada persona entre con su identidad, elija una función y un ámbito autoriz
 
 **Criterios de aceptación**
 
-- CA-01 — **DADO** que una persona tiene Cajero en A e Inventario en B,\
-  **CUANDO** cambia de Cajero a Inventario,\
-  **ENTONCES** queda activa B con funciones de Inventario y POS de A se deniega, incluso por enlace directo.
-- CA-02 — **DADO** que la función actual tiene un carrito pendiente,\
-  **CUANDO** la persona inicia el cambio y cancela la advertencia,\
-  **ENTONCES** el carrito y la función anterior se conservan.
-- CA-03 — **DADO** que el rol solicitado no pertenece a la persona,\
-  **CUANDO** intenta activarlo,\
-  **ENTONCES** el sistema rechaza la selección y mantiene el contexto autorizado.
+CA-01 — Cambiar de Cajero a Encargado de Inventario
+
+Dado que la misma persona es Cajero en la sucursal A y Encargado de Inventario en la sucursal B,
+
+Cuando activa su función de Encargado de Inventario,
+
+Entonces el sistema abre la sucursal B con las funciones de Inventario y bloquea el POS de la sucursal A, incluso si intenta acceder desde un enlace directo.
+
+CA-02 — Cancelar el cambio con un carrito pendiente
+
+Dado que la persona tiene un carrito pendiente en su función actual y el sistema le advierte al intentar cambiar de función,
+
+Cuando cancela el cambio,
+
+Entonces el sistema mantiene el carrito y la función que estaba usando.
+
+CA-03 — Intentar activar un rol no asignado
+
+Dado que la persona no tiene asignado el rol que solicitó,
+
+Cuando intenta activarlo,
+
+Entonces el sistema rechaza la selección y mantiene la función y el ámbito que la persona tenía autorizados.
 
 **Bloqueada por:** HU-ACC-08, HU-USR-05
 **Relacionada con:** HU-ACC-01, HU-ACC-03, HU-ACC-05, HU-ACC-11
@@ -314,12 +490,21 @@ Que cada persona entre con su identidad, elija una función y un ámbito autoriz
 
 **Criterios de aceptación**
 
-- CA-01 — **DADO** que la sesión sigue vigente y la asignación permanece activa,\
-  **CUANDO** la persona vuelve a la plataforma,\
-  **ENTONCES** se revalida cuenta y ámbito y puede continuar sin volver a presentar credenciales.
-- CA-02 — **DADO** que la asignación anterior se revocó o ya no hay una sesión vigente,\
-  **CUANDO** la persona intenta retomar su trabajo,\
-  **ENTONCES** el sistema deniega el contexto anterior y ofrece ingreso u otro ámbito vigente según corresponda.
+CA-01 — Reanudar una sesión con acceso vigente
+
+Dado que la sesión sigue vigente y la asignación de la persona permanece activa,
+
+Cuando la persona vuelve a la plataforma,
+
+Entonces el sistema comprueba la cuenta y la asignación y deja que la persona continúe sin volver a ingresar sus credenciales.
+
+CA-02 — Retomar el trabajo tras una revocación o el vencimiento de la sesión
+
+Dado que la asignación anterior fue revocada o la sesión ya no está vigente,
+
+Cuando la persona intenta retomar su trabajo,
+
+Entonces el sistema impide el acceso al ámbito anterior. Ofrece iniciar sesión o elegir otro ámbito vigente, según la situación de la cuenta.
 
 **Bloqueada por:** HU-ACC-08
 **Relacionada con:** HU-ACC-06, HU-ACC-10
@@ -352,12 +537,21 @@ Que el Propietario y los administradores modelen el negocio en organización, ma
 
 **Criterios de aceptación**
 
-- CA-01 — **DADO** que el Propietario está autenticado y tiene los datos comerciales, dirección y contribuyente requeridos,\
-  **CUANDO** confirma la configuración inicial,\
-  **ENTONCES** quedan vinculados una organización, una marca y su primera sucursal, y se abre un destino autorizado sin selecciones redundantes.
-- CA-02 — **DADO** que falta un dato obligatorio o el vínculo legal no es válido,\
-  **CUANDO** confirma la configuración,\
-  **ENTONCES** se señala el dato a corregir y no se crean entidades parciales ni se emiten documentos durante el alta.
+CA-01 — Configurar el primer almacén
+
+Dado que el Propietario inició sesión y tiene los datos comerciales, la dirección y el contribuyente requeridos,
+
+Cuando confirma la configuración inicial,
+
+Entonces el sistema vincula la organización, la marca y su primera sucursal. Después abre una pantalla autorizada sin pedir que vuelva a elegir esos datos.
+
+CA-02 — Rechazar un alta incompleta o un vínculo inválido
+
+Dado que falta un dato obligatorio o el vínculo con el contribuyente no es válido,
+
+Cuando el Propietario confirma la configuración inicial,
+
+Entonces el sistema indica qué dato debe corregir. No crea registros parciales ni emite documentos durante el alta.
 
 **Bloqueada por:** HU-ACC-08
 **Relacionada con:** HU-ACC-07, HU-ORG-02, HU-ORG-03, HU-ORG-04
@@ -369,15 +563,29 @@ Que el Propietario y los administradores modelen el negocio en organización, ma
 
 **Criterios de aceptación**
 
-- CA-01 — **DADO** que el Propietario tiene facultad en A,\
-  **CUANDO** crea una marca comercial en esa organización,\
-  **ENTONCES** la marca aparece en A, con identidad comercial propia, sin crear contribuyente ni asignarla automáticamente a Administradores Generales.
-- CA-02 — **DADO** que la organización elegida está fuera del alcance del Propietario,\
-  **CUANDO** intenta crear la marca,\
-  **ENTONCES** se deniega el alta y las marcas existentes quedan intactas.
-- CA-03 — **DADO** que se creó la marca y se perdió la respuesta del guardado,\
-  **CUANDO** se reenvía la misma confirmación,\
-  **ENTONCES** se obtiene la referencia original y no se duplica la marca.
+CA-01 — Crear una marca en la organización autorizada
+
+Dado que el Propietario tiene permiso para crear marcas en la organización A,
+
+Cuando registra una marca comercial en esa organización,
+
+Entonces la marca aparece en la organización A con identidad comercial propia. El alta no crea un contribuyente ni asigna la marca automáticamente a los Administradores Generales.
+
+CA-02 — Intentar crear una marca en otra organización
+
+Dado que la organización elegida está fuera de los permisos del Propietario,
+
+Cuando el Propietario intenta registrar una marca,
+
+Entonces el sistema deniega el alta y las marcas existentes quedan intactas.
+
+CA-03 — Reenviar un alta ya confirmada
+
+Dado que la marca se creó, pero el Propietario no recibió la confirmación,
+
+Cuando vuelve a enviar la misma solicitud,
+
+Entonces el sistema devuelve la referencia de la marca creada sin generar otra.
 
 **Bloqueada por:** —
 **Relacionada con:** HU-ORG-01, HU-ORG-07
@@ -389,15 +597,29 @@ Que el Propietario y los administradores modelen el negocio en organización, ma
 
 **Criterios de aceptación**
 
-- CA-01 — **DADO** que la marca y el contribuyente pertenecen a A,\
-  **CUANDO** el Propietario registra una sucursal,\
-  **ENTONCES** la ficha identifica su marca, dirección e identidad legal registrada, y el local inicia sin existencias ni turnos heredados.
-- CA-02 — **DADO** que el contribuyente pertenece a B,\
-  **CUANDO** se envía el alta para A,\
-  **ENTONCES** el sistema rechaza el vínculo y no crea una sucursal parcial.
-- CA-03 — **DADO** que una persona solo tiene acceso a otro local,\
-  **CUANDO** se crea la nueva sucursal,\
-  **ENTONCES** su asignación conserva el ámbito original.
+CA-01 — Crear una sucursal con su contribuyente
+
+Dado que la marca y el contribuyente pertenecen a la organización A,
+
+Cuando el Propietario registra una sucursal para esa marca,
+
+Entonces la ficha muestra la marca, la dirección y la identidad legal registrada. La sucursal inicia sin existencias ni turnos heredados.
+
+CA-02 — Rechazar un contribuyente de otra organización
+
+Dado que el contribuyente pertenece a la organización B,
+
+Cuando el Propietario intenta asociarlo al dar de alta una sucursal en la organización A,
+
+Entonces el sistema rechaza el vínculo y no deja una sucursal creada a medias.
+
+CA-03 — Conservar el acceso limitado al local anterior
+
+Dado que una persona solo está asignada a una sucursal existente,
+
+Cuando el Propietario crea otra sucursal,
+
+Entonces la asignación de la persona sigue limitada a la sucursal original.
 
 **Bloqueada por:** HU-ORG-02, HU-ORG-04
 **Relacionada con:** —
@@ -409,15 +631,29 @@ Que el Propietario y los administradores modelen el negocio en organización, ma
 
 **Criterios de aceptación**
 
-- CA-01 — **DADO** que el Propietario administra A,\
-  **CUANDO** registra un contribuyente válido y lo vincula a una sucursal de A,\
-  **ENTONCES** la ficha legal y el local muestran el RUT y la razón social registrados sin crear otro nivel comercial.
-- CA-02 — **DADO** que el RUT tiene formato inválido o la razón social está vacía,\
-  **CUANDO** se intenta guardar,\
-  **ENTONCES** se indica el campo y se conserva el registro anterior.
-- CA-03 — **DADO** que el Administrador de Sucursal solo tiene consulta o el Administrador General carece de facultad legal vigente,\
-  **CUANDO** intenta editar la ficha,\
-  **ENTONCES** se rechaza el cambio y los documentos históricos conservan sus datos originales.
+CA-01 — Vincular un contribuyente válido a una sucursal
+
+Dado que el Propietario administra la organización A,
+
+Cuando registra un contribuyente válido y lo vincula a una sucursal de esa organización,
+
+Entonces la ficha legal y la ficha de la sucursal muestran el RUT y la razón social registrados. El vínculo no crea otro nivel en la estructura comercial.
+
+CA-02 — Señalar un RUT inválido o una razón social vacía
+
+Dado que el RUT tiene un formato inválido o la razón social está vacía,
+
+Cuando el Propietario intenta guardar la ficha,
+
+Entonces el sistema indica qué campo debe corregir y conserva los datos ya guardados.
+
+CA-03 — Impedir la edición de datos legales sin permiso
+
+Dado que el Administrador de Sucursal solo tiene permiso de consulta, o el Administrador General no tiene una facultad legal vigente,
+
+Cuando intenta editar la ficha del contribuyente,
+
+Entonces el sistema rechaza el cambio y los documentos anteriores mantienen sus datos originales.
 
 **Bloqueada por:** —
 **Relacionada con:** HU-ORG-01
@@ -429,15 +665,29 @@ Que el Propietario y los administradores modelen el negocio en organización, ma
 
 **Criterios de aceptación**
 
-- CA-01 — **DADO** que el Propietario administra una marca o el Administrador General administra una sucursal de su ámbito,\
-  **CUANDO** guarda un cambio permitido,\
-  **ENTONCES** se actualiza solo la entidad elegida y la bitácora registra persona, fecha y cambio.
-- CA-02 — **DADO** que el Propietario renombra A y existe otra marca B,\
-  **CUANDO** consulta la estructura,\
-  **ENTONCES** A conserva sus sucursales bajo el nuevo nombre y B mantiene los suyos.
-- CA-03 — **DADO** que un Administrador General sin facultad de edición de marca o un Administrador de Sucursal fuera de su ámbito intenta guardar,\
-  **CUANDO** se procesa la edición,\
-  **ENTONCES** se rechaza la modificación, incluso para titularidad desde la edición común.
+CA-01 — Guardar un cambio permitido
+
+Dado que el Propietario administra una marca, o el Administrador General administra una sucursal dentro de su ámbito,
+
+Cuando guarda un cambio permitido en la ficha que administra,
+
+Entonces el sistema actualiza solo esa marca o sucursal. La bitácora muestra quién hizo el cambio, cuándo y qué cambió.
+
+CA-02 — Consultar la estructura después de renombrar una marca
+
+Dado que el Propietario cambió el nombre de la marca A y existe otra marca B,
+
+Cuando consulta las marcas y sus sucursales,
+
+Entonces la marca A conserva sus sucursales bajo el nombre nuevo y la marca B mantiene su nombre y sus sucursales.
+
+CA-03 — Rechazar una edición fuera de los permisos
+
+Dado que un Administrador General carece de permiso para editar la marca, o un Administrador de Sucursal está fuera de su ámbito,
+
+Cuando intenta guardar una modificación, incluido un cambio de titularidad desde la edición común,
+
+Entonces el sistema deniega la edición y conserva los datos registrados.
 
 **Bloqueada por:** HU-ORG-03
 **Relacionada con:** HU-ORG-09, HU-ORG-12
@@ -449,12 +699,37 @@ Que el Propietario y los administradores modelen el negocio en organización, ma
 
 **Criterios de aceptación**
 
-- CA-01 — **DADO** que el Propietario tiene dos marcas y selecciona un período,\
-  **CUANDO** navega de organización a marca, luego a sucursal y vuelve,\
-  **ENTONCES** cada vista identifica su ámbito, muestra solo el agregado correspondiente y conserva el período si la vista lo admite.
-- CA-02 — **DADO** que otra organización registra ventas en el mismo período,\
-  **CUANDO** se consulta el total consolidado,\
-  **ENTONCES** sus datos no aparecen y los indicadores locales se distinguen de los consolidados.
+CA-01 — Pasar del resumen de la organización al de una marca
+
+Dado que el Propietario tiene dos marcas y eligió un período en el resumen de su organización,
+
+Cuando abre el resumen de una de sus marcas,
+
+Entonces la vista identifica la marca y muestra solo las cifras de esa marca. Mantiene el período elegido si la vista admite ese filtro.
+
+CA-02 — Abrir el resumen de una sucursal
+
+Dado que el Propietario está viendo el resumen de una marca y tiene un período seleccionado,
+
+Cuando abre una sucursal de esa marca,
+
+Entonces la vista identifica la sucursal y muestra solo sus cifras. Mantiene el período elegido si la vista admite ese filtro.
+
+CA-03 — Regresar a un resumen general
+
+Dado que el Propietario está consultando los datos de una sucursal,
+
+Cuando regresa al resumen de la marca o de la organización,
+
+Entonces el sistema identifica la marca o la organización que vuelve a mostrar, presenta solo sus cifras y conserva el período si esa vista lo admite.
+
+CA-04 — Excluir las ventas de otra organización
+
+Dado que otra organización registró ventas durante el mismo período,
+
+Cuando el Propietario consulta el total de su organización,
+
+Entonces el total excluye las ventas ajenas y la vista permite distinguir las cifras de cada local de las cifras consolidadas.
 
 **Bloqueada por:** HU-ORG-03
 **Relacionada con:** HU-ACC-03, HU-REP-02, HU-REP-03
@@ -466,15 +741,29 @@ Que el Propietario y los administradores modelen el negocio en organización, ma
 
 **Criterios de aceptación**
 
-- CA-01 — **DADO** que la cuenta SaaS está vinculada inequívocamente a A,\
-  **CUANDO** el Superadministrador confirma la suspensión,\
-  **ENTONCES** queda auditado el cambio y las sesiones nuevas y abiertas quedan impedidas de operar en A sin afectar otras organizaciones ni borrar su historial.
-- CA-02 — **DADO** que la cuenta está suspendida,\
-  **CUANDO** un Superadministrador autorizado confirma la reactivación,\
-  **ENTONCES** se recupera el acceso que permitan las asignaciones vigentes y se conservan ventas, stock y turnos.
-- CA-03 — **DADO** que el vínculo entre cuenta y organización es ambiguo,\
-  **CUANDO** se intenta confirmar la suspensión,\
-  **ENTONCES** el sistema requiere identificar el objetivo y no cambia estados.
+CA-01 — Suspender el acceso de una organización
+
+Dado que la cuenta de la plataforma está vinculada claramente a la organización A,
+
+Cuando el Superadministrador confirma la suspensión,
+
+Entonces el sistema registra el cambio en la bitácora. Las sesiones nuevas y las que ya estaban abiertas pierden acceso para operar en la organización A. Las demás organizaciones y el historial quedan intactos.
+
+CA-02 — Reactivar el acceso de una organización
+
+Dado que la cuenta de la organización está suspendida,
+
+Cuando un Superadministrador autorizado confirma la reactivación,
+
+Entonces las personas recuperan solo el acceso de sus asignaciones vigentes. Las ventas, las existencias y los turnos conservan su historial.
+
+CA-03 — Detener la suspensión si la organización no está identificada
+
+Dado que la cuenta no está vinculada claramente a una organización,
+
+Cuando el Superadministrador intenta confirmar la suspensión,
+
+Entonces el sistema pide identificar la organización y mantiene las cuentas en su estado anterior.
 
 **Bloqueada por:** —
 **Relacionada con:** HU-ACC-06, HU-ORG-02, HU-SUP-01
@@ -486,15 +775,29 @@ Que el Propietario y los administradores modelen el negocio en organización, ma
 
 **Criterios de aceptación**
 
-- CA-01 — **DADO** que una sucursal está habilitada,\
-  **CUANDO** el Propietario autorizado registra dos cajas,\
-  **ENTONCES** cada caja queda identificada y permite consultar por separado sus turnos, asignaciones y movimientos.
-- CA-02 — **DADO** que una caja tiene un turno abierto,\
-  **CUANDO** el Propietario solicita desactivarla,\
-  **ENTONCES** se rechaza la baja y se conservan la caja, el turno y los movimientos.
-- CA-03 — **DADO** que una persona carece de acceso a una caja,\
-  **CUANDO** intenta usarla por acceso directo,\
-  **ENTONCES** se rechaza el acceso.
+CA-01 — Registrar dos cajas en un local
+
+Dado que la sucursal está habilitada,
+
+Cuando el Propietario autorizado registra dos cajas,
+
+Entonces el sistema identifica cada caja por separado y permite consultar sus turnos, asignaciones y movimientos.
+
+CA-02 — Impedir la baja de una caja con turno abierto
+
+Dado que la caja tiene un turno abierto,
+
+Cuando el Propietario solicita desactivarla,
+
+Entonces el sistema rechaza la baja y conserva la caja, su turno y sus movimientos.
+
+CA-03 — Restringir el acceso directo a una caja
+
+Dado que la persona carece de acceso a una caja,
+
+Cuando intenta usarla desde un acceso directo,
+
+Entonces el sistema deniega el acceso a esa caja.
 
 **Bloqueada por:** HU-ORG-03
 **Relacionada con:** HU-CAJ-01, HU-ORG-14
@@ -506,12 +809,21 @@ Que el Propietario y los administradores modelen el negocio en organización, ma
 
 **Criterios de aceptación**
 
-- CA-01 — **DADO** que hay un parámetro nuevo para la marca A y operaciones históricas bajo el anterior,\
-  **CUANDO** el Propietario guarda el cambio y se registra una nueva operación,\
-  **ENTONCES** A aplica el valor vigente a la nueva operación, B conserva su política y el historial mantiene los valores originales.
-- CA-02 — **DADO** que un Administrador General puede editar un parámetro comercial concreto,\
-  **CUANDO** intenta cambiar otro parámetro o aprobar una excepción sin autorización,\
-  **ENTONCES** se deniega esa acción ajena a la facultad concedida.
+CA-01 — Aplicar un cambio solo a operaciones nuevas de la marca
+
+Dado que el Propietario dispone de un nuevo valor para un parámetro de la marca A y ya hay operaciones registradas con el valor anterior,
+
+Cuando guarda el cambio y después se registra una operación nueva,
+
+Entonces la nueva operación de la marca A usa el valor vigente. La marca B conserva su política y las operaciones anteriores mantienen los valores con que se registraron.
+
+CA-02 — Denegar cambios y aprobaciones fuera de la delegación
+
+Dado que un Administrador General solo tiene permiso para editar un parámetro comercial concreto,
+
+Cuando intenta modificar otro parámetro o aprobar una excepción sin autorización,
+
+Entonces el sistema rechaza la acción que excede su permiso.
 
 **Bloqueada por:** HU-ORG-03
 **Relacionada con:** HU-ORG-05
@@ -523,12 +835,21 @@ Que el Propietario y los administradores modelen el negocio en organización, ma
 
 **Criterios de aceptación**
 
-- CA-01 — **DADO** que el Propietario puede reasignar la responsabilidad de A y la persona candidata es elegible,\
-  **CUANDO** confirma el cambio,\
-  **ENTONCES** A muestra la nueva responsabilidad, se auditan titular anterior y nuevo y se respeta la regla de responsables vigente.
-- CA-02 — **DADO** que el cambio retira la asignación previa de A,\
-  **CUANDO** la persona anterior vuelve a operar,\
-  **ENTONCES** el acceso retirado se bloquea y sus otras asignaciones e historial se conservan.
+CA-01 — Cambiar al responsable de una sucursal
+
+Dado que el Propietario puede reasignar la sucursal A y la persona candidata cumple las condiciones,
+
+Cuando confirma el cambio de responsable,
+
+Entonces la sucursal A muestra al nuevo responsable. La bitácora identifica a la persona anterior y a la nueva. La asignación respeta la política vigente sobre responsables.
+
+CA-02 — Bloquear a quien dejó de ser responsable
+
+Dado que el cambio de responsable retiró a una persona su asignación a la sucursal A,
+
+Cuando esa persona intenta volver a operar en la sucursal,
+
+Entonces el sistema bloquea el acceso retirado y conserva sus otras asignaciones y su historial.
 
 **Bloqueada por:** HU-USR-03
 **Relacionada con:** HU-USR-04, HU-USR-09
@@ -540,15 +861,29 @@ Que el Propietario y los administradores modelen el negocio en organización, ma
 
 **Criterios de aceptación**
 
-- CA-01 — **DADO** que el Administrador General tiene delegación vigente sobre A y el contribuyente pertenece a su organización,\
-  **CUANDO** registra una sucursal dentro de ese alcance,\
-  **ENTONCES** el local queda vinculado a A y se registra la delegación aplicada.
-- CA-02 — **DADO** que la delegación está vencida, revocada o es para otra acción o ámbito,\
-  **CUANDO** se intenta crear la sucursal,\
-  **ENTONCES** se deniega el alta sin crear entidades.
-- CA-03 — **DADO** que el Propietario concede o revoca la delegación,\
-  **CUANDO** se consulta su historial,\
-  **ENTONCES** figuran otorgante, beneficiario, acción, ámbito y vigencia, y el rol base conserva sus facultades.
+CA-01 — Crear una sucursal con una delegación vigente
+
+Dado que el Administrador General tiene una delegación vigente para la marca A y el contribuyente pertenece a su organización,
+
+Cuando registra una sucursal dentro del ámbito autorizado,
+
+Entonces el sistema vincula el local a la marca A y registra qué delegación se utilizó.
+
+CA-02 — Rechazar un alta con una delegación que no autoriza la acción
+
+Dado que la delegación venció, fue revocada o corresponde a otra acción o a otro ámbito,
+
+Cuando el Administrador General intenta crear la sucursal,
+
+Entonces el sistema rechaza el alta sin crear una sucursal ni otros registros.
+
+CA-03 — Consultar el historial de una delegación
+
+Dado que el Propietario concedió o revocó una delegación,
+
+Cuando consulta su historial,
+
+Entonces la bitácora muestra quién la concedió, quién la recibió, qué acción cubría, su ámbito y su vigencia. El rol base conserva sus permisos.
 
 **Bloqueada por:** HU-ORG-03, HU-USR-02
 **Relacionada con:** HU-ORG-12, HU-ORG-13, HU-USR-06
@@ -560,12 +895,29 @@ Que el Propietario y los administradores modelen el negocio en organización, ma
 
 **Criterios de aceptación**
 
-- CA-01 — **DADO** que el Administrador General tiene una delegación comercial vigente para un parámetro de A,\
-  **CUANDO** guarda ese parámetro,\
-  **ENTONCES** el valor cambia solo en el ámbito concedido y el historial identifica la delegación.
-- CA-02 — **DADO** que la delegación se revocó o el cambio afecta titularidad, RUT u otro parámetro fuera de alcance,\
-  **CUANDO** intenta guardar,\
-  **ENTONCES** se rechaza la edición y se conservan los datos previos.
+CA-01 — Editar un parámetro delegado
+
+Dado que el Administrador General tiene una delegación vigente para un parámetro comercial de la marca A,
+
+Cuando guarda un nuevo valor para ese parámetro,
+
+Entonces el sistema cambia el valor solo en el ámbito autorizado y registra qué delegación se usó.
+
+CA-02 — Rechazar un cambio con una delegación revocada
+
+Dado que el Propietario revocó la delegación comercial,
+
+Cuando el Administrador General intenta guardar el cambio,
+
+Entonces el sistema rechaza la edición y conserva el valor anterior.
+
+CA-03 — Rechazar un cambio fuera de la delegación
+
+Dado que la delegación comercial no cubre el cambio de titularidad, RUT u otro parámetro que se intenta editar,
+
+Cuando el Administrador General intenta guardar el cambio,
+
+Entonces el sistema rechaza la edición y conserva los datos registrados.
 
 **Bloqueada por:** HU-ORG-09, HU-USR-02
 **Relacionada con:** HU-ORG-05, HU-ORG-11, HU-ORG-13, HU-USR-06
@@ -577,12 +929,21 @@ Que el Propietario y los administradores modelen el negocio en organización, ma
 
 **Criterios de aceptación**
 
-- CA-01 — **DADO** que el Propietario delegó expresamente la creación de marca en A y la facultad sigue vigente,\
-  **CUANDO** el Administrador General guarda una marca en A,\
-  **ENTONCES** la marca queda en A y la bitácora identifica la facultad utilizada.
-- CA-02 — **DADO** que falta la delegación, venció, corresponde a otra organización o solo permite consultar,\
-  **CUANDO** intenta crear la marca,\
-  **ENTONCES** se deniega el alta sin crear entidades ni ampliar permisos legales.
+CA-01 — Crear una marca con permiso delegado
+
+Dado que el Propietario autorizó expresamente al Administrador General a crear marcas en la organización A y el permiso sigue vigente,
+
+Cuando el Administrador General registra una marca en esa organización,
+
+Entonces la marca queda vinculada a la organización A y la bitácora identifica el permiso utilizado.
+
+CA-02 — Intentar crear una marca sin autorización vigente
+
+Dado que el Administrador General carece de una delegación vigente para esa organización o solo tiene permiso de consulta,
+
+Cuando intenta crear una marca,
+
+Entonces el sistema rechaza el alta sin crear registros ni ampliar permisos legales.
 
 **Bloqueada por:** HU-USR-02
 **Relacionada con:** HU-ORG-11, HU-ORG-12, HU-USR-06
@@ -594,12 +955,21 @@ Que el Propietario y los administradores modelen el negocio en organización, ma
 
 **Criterios de aceptación**
 
-- CA-01 — **DADO** que una sucursal está habilitada,\
-  **CUANDO** el Propietario autorizado registra una bodega,\
-  **ENTONCES** el sistema la vincula a la sucursal mediante un identificador propio y permite distinguir sus asignaciones y movimientos de los de otras ubicaciones.
-- CA-02 — **DADO** que una persona carece de acceso a una bodega,\
-  **CUANDO** intenta usarla por acceso directo,\
-  **ENTONCES** se rechaza el acceso y se conservan las existencias.
+CA-01 — Registrar una bodega en una sucursal
+
+Dado que la sucursal está habilitada,
+
+Cuando el Propietario autorizado registra una bodega,
+
+Entonces el sistema vincula la bodega a la sucursal con un identificador propio. Sus asignaciones y movimientos se distinguen de los de otras ubicaciones.
+
+CA-02 — Bloquear el acceso directo a una bodega
+
+Dado que la persona carece de acceso a la bodega,
+
+Cuando intenta usarla desde un acceso directo,
+
+Entonces el sistema rechaza el acceso y mantiene intactas sus existencias.
 
 **Bloqueada por:** HU-ORG-03
 **Relacionada con:** HU-INV-16, HU-ORG-08, HU-USR-03
@@ -629,15 +999,37 @@ Que cada persona reciba solo las asignaciones y tareas que le corresponden, con 
 
 **Criterios de aceptación**
 
-- CA-01 — **DADO** que el gestor tiene facultad de incorporación y selecciona un rol y ámbito permitidos,\
-  **CUANDO** registra al trabajador y envía una invitación,\
-  **ENTONCES** se vincula una sola identidad a la asignación elegida y se distingue la invitación pendiente de la cuenta habilitada.
-- CA-02 — **DADO** que el canal de invitación devuelve un fallo,\
-  **CUANDO** el gestor consulta el estado o vuelve a enviar,\
-  **ENTONCES** se muestra el fallo y el reenvío no crea otro trabajador ni más permisos.
-- CA-03 — **DADO** que se intenta conceder un rol superior o un ámbito ajeno,\
-  **CUANDO** se guarda la ficha con esa asignación,\
-  **ENTONCES** el sistema rechaza la concesión.
+CA-01 — Registrar a un trabajador con su asignación inicial
+
+Dado que el gestor puede incorporar personas y ha elegido un rol y un ámbito permitidos,
+
+Cuando registra al trabajador y envía la invitación,
+
+Entonces el sistema vincula una sola identidad con la asignación elegida y distingue la invitación pendiente de una cuenta habilitada.
+
+CA-02 — Consultar una invitación cuyo envío falló
+
+Dado que el canal de envío informó un fallo,
+
+Cuando el gestor consulta la invitación,
+
+Entonces el sistema muestra que el envío falló.
+
+CA-03 — Reenviar una invitación después de un fallo
+
+Dado que el canal de envío informó un fallo y el trabajador ya está registrado,
+
+Cuando el gestor vuelve a enviar la invitación,
+
+Entonces el reenvío no crea otro trabajador ni concede permisos adicionales.
+
+CA-04 — Rechazar una asignación fuera de los permisos del gestor
+
+Dado que el gestor selecciona un rol superior o un ámbito que no puede conceder,
+
+Cuando intenta guardar la ficha con esa asignación,
+
+Entonces el sistema rechaza la concesión.
 
 **Bloqueada por:** HU-ACC-08
 **Relacionada con:** HU-ACC-07, HU-USR-02, HU-USR-03
@@ -649,15 +1041,37 @@ Que cada persona reciba solo las asignaciones y tareas que le corresponden, con 
 
 **Criterios de aceptación**
 
-- CA-01 — **DADO** que A y B son marcas del Propietario,\
-  **CUANDO** asigna un Administrador General a A y otro a B,\
-  **ENTONCES** cada persona administra las entidades permitidas de su marca sin acceso a la otra.
-- CA-02 — **DADO** que se crea C o se retira la asignación de A,\
-  **CUANDO** las personas consultan sus contextos activos,\
-  **ENTONCES** C requiere asignación explícita y la revocación de A no afecta B.
-- CA-03 — **DADO** que un Administrador General quiere asignar el mismo rol a otra persona,\
-  **CUANDO** envía la solicitud,\
-  **ENTONCES** se deniega y se conservan las asignaciones.
+CA-01 — Separar la administración de dos marcas
+
+Dado que las marcas A y B pertenecen al Propietario,
+
+Cuando asigna un Administrador General distinto a cada marca,
+
+Entonces cada administrador puede gestionar los registros permitidos de su marca y no puede acceder a la otra.
+
+CA-02 — Verificar el acceso a una marca nueva
+
+Dado que el Propietario creó la marca C,
+
+Cuando los Administradores Generales consultan las marcas que pueden administrar,
+
+Entonces la marca C solo está disponible para quien recibió una asignación explícita.
+
+CA-03 — Conservar el acceso a la otra marca tras una revocación
+
+Dado que el Propietario retiró la asignación para la marca A,
+
+Cuando los Administradores Generales consultan sus marcas autorizadas,
+
+Entonces el acceso retirado a la marca A deja de estar disponible y la asignación para la marca B queda intacta.
+
+CA-04 — Impedir que un Administrador General conceda su propio rol
+
+Dado que un Administrador General intenta asignar ese mismo rol a otra persona,
+
+Cuando envía la solicitud de asignación,
+
+Entonces el sistema rechaza la solicitud y mantiene las asignaciones existentes.
 
 **Bloqueada por:** HU-ORG-02
 **Relacionada con:** HU-ORG-13, HU-USR-01, HU-USR-03, HU-USR-06
@@ -669,12 +1083,21 @@ Que cada persona reciba solo las asignaciones y tareas que le corresponden, con 
 
 **Criterios de aceptación**
 
-- CA-01 — **DADO** que un gestor autorizado asigna a un Cajero a la sucursal A, caja y turno permitidos,\
-  **CUANDO** la persona entra y consulta sus recursos,\
-  **ENTONCES** ve los de A vinculados a su asignación y se bloquean otros recursos del mismo local o de otra marca.
-- CA-02 — **DADO** que un encargado está asignado a una bodega concreta,\
-  **CUANDO** intenta registrar un movimiento en otra bodega,\
-  **ENTONCES** se rechaza el movimiento y sus existencias se mantienen.
+CA-01 — Consultar los recursos asignados al Cajero
+
+Dado que un gestor autorizado asignó al Cajero a la sucursal A, con una caja y un turno específicos,
+
+Cuando el Cajero inicia sesión y consulta sus recursos,
+
+Entonces el sistema permite acceder a los recursos de la sucursal A que figuran en su asignación y bloquea los demás, incluso los del mismo local o los de otra marca.
+
+CA-02 — Bloquear movimientos en una bodega no asignada
+
+Dado que el Encargado de Inventario está asignado a una bodega concreta,
+
+Cuando intenta registrar un movimiento en otra bodega,
+
+Entonces el sistema rechaza el movimiento y conserva las existencias.
 
 **Bloqueada por:** HU-ORG-08, HU-ORG-14
 **Relacionada con:** HU-CAJ-01, HU-USR-01, HU-USR-02, HU-USR-06
@@ -686,12 +1109,21 @@ Que cada persona reciba solo las asignaciones y tareas que le corresponden, con 
 
 **Criterios de aceptación**
 
-- CA-01 — **DADO** que la persona tiene dos asignaciones y el gestor solo controla una,\
-  **CUANDO** edita el rol o ámbito permitido de esa asignación,\
-  **ENTONCES** solo cambia ese registro, la sesión aplica el nuevo alcance y el historial conserva el anterior.
-- CA-02 — **DADO** que el nuevo alcance está fuera de su facultad,\
-  **CUANDO** intenta guardar,\
-  **ENTONCES** se rechaza la edición y no cambian las otras asignaciones.
+CA-01 — Editar una sola asignación
+
+Dado que la persona tiene dos asignaciones y el gestor puede administrar solo una,
+
+Cuando edita el rol o el ámbito permitido de esa asignación,
+
+Entonces el sistema cambia solo la asignación elegida. La sesión aplica los nuevos permisos y el historial conserva la asignación anterior.
+
+CA-02 — Rechazar una ampliación fuera de los permisos del gestor
+
+Dado que el gestor eligió un nuevo ámbito que no tiene permiso para conceder,
+
+Cuando intenta guardar la edición,
+
+Entonces el sistema rechaza el cambio y todas las asignaciones conservan sus datos.
 
 **Bloqueada por:** —
 **Relacionada con:** HU-ORG-10, HU-USR-02, HU-USR-03, HU-USR-06, HU-USR-11
@@ -703,12 +1135,21 @@ Que cada persona reciba solo las asignaciones y tareas que le corresponden, con 
 
 **Criterios de aceptación**
 
-- CA-01 — **DADO** que un trabajador tiene una identidad registrada,\
-  **CUANDO** el Propietario le asigna Cajero en A e Inventario en B,\
-  **ENTONCES** se crean dos asignaciones vinculadas a la misma identidad, cada una con su ámbito.
-- CA-02 — **DADO** que el trabajador elige una de sus funciones,\
-  **CUANDO** intenta ejecutar una acción exclusiva de la otra,\
-  **ENTONCES** se deniega la acción y siguen visibles su identidad, su función activa y el ámbito asociado.
+CA-01 — Asignar dos funciones a la misma persona
+
+Dado que el trabajador ya tiene una cuenta registrada,
+
+Cuando el Propietario le asigna Cajero en la sucursal A y Encargado de Inventario en la sucursal B,
+
+Entonces el sistema registra dos asignaciones para la misma identidad, cada una con su rol y su sucursal.
+
+CA-02 — Restringir acciones de la función inactiva
+
+Dado que el trabajador activó una de sus funciones,
+
+Cuando intenta ejecutar una acción reservada a su otra función,
+
+Entonces el sistema deniega la acción y sigue mostrando quién es, qué función está activa y dónde puede usarla.
 
 **Bloqueada por:** HU-USR-03
 **Relacionada con:** —
@@ -720,12 +1161,29 @@ Que cada persona reciba solo las asignaciones y tareas que le corresponden, con 
 
 **Criterios de aceptación**
 
-- CA-01 — **DADO** que el gestor puede administrar roles inferiores en A,\
-  **CUANDO** intenta ampliarse permisos o conceder acceso a B,\
-  **ENTONCES** el sistema deniega la operación y conserva asignaciones y delegaciones previas.
-- CA-02 — **DADO** que el gestor intenta realizar el mismo cambio fuera de la interfaz,\
-  **CUANDO** la solicitud llega al servicio,\
-  **ENTONCES** se aplica la misma validación de actor, acción y ámbito.
+CA-01 — Impedir que un gestor amplíe sus propios permisos
+
+Dado que el gestor puede administrar roles inferiores en la sucursal A,
+
+Cuando intenta ampliar sus propios permisos,
+
+Entonces el sistema deniega el cambio y conserva las asignaciones y delegaciones existentes.
+
+CA-02 — Impedir que un gestor conceda acceso a otro local
+
+Dado que el gestor solo puede administrar roles inferiores en la sucursal A,
+
+Cuando intenta conceder acceso a la sucursal B,
+
+Entonces el sistema rechaza la concesión y conserva las asignaciones y delegaciones existentes.
+
+CA-03 — Aplicar los permisos a una solicitud directa
+
+Dado que el gestor intenta ampliar sus permisos o conceder acceso fuera de su sucursal sin usar la pantalla,
+
+Cuando envía el cambio directamente al servicio,
+
+Entonces el sistema comprueba quién hizo la solicitud, qué acción pidió y sobre qué sucursal. Rechaza el cambio si excede sus permisos.
 
 **Bloqueada por:** —
 **Relacionada con:** HU-ACC-04, HU-USR-02, HU-USR-03, HU-USR-04, HU-USR-05
@@ -737,15 +1195,37 @@ Que cada persona reciba solo las asignaciones y tareas que le corresponden, con 
 
 **Criterios de aceptación**
 
-- CA-01 — **DADO** que el Administrador de Sucursal coordina a una persona de su local,\
-  **CUANDO** le asigna una tarea con vencimiento,\
-  **ENTONCES** la ficha registra quién asignó, responsable, sucursal, fecha de creación y fecha objetivo, y queda pendiente.
-- CA-02 — **DADO** que la tarea está pendiente,\
-  **CUANDO** una persona autorizada confirma su finalización,\
-  **ENTONCES** se registra quién y cuándo la completó, mientras que consultar la ficha conserva su estado.
-- CA-03 — **DADO** que el trabajador pertenece a un negocio fuera del ámbito,\
-  **CUANDO** se intenta asignar la tarea,\
-  **ENTONCES** se rechaza la asignación.
+CA-01 — Asignar una tarea con vencimiento
+
+Dado que el Administrador de Sucursal coordina a un trabajador de su local,
+
+Cuando le asigna una tarea con fecha de vencimiento,
+
+Entonces la tarea queda pendiente y la ficha muestra quién la asignó, quién debe completarla, la sucursal y las fechas de creación y vencimiento.
+
+CA-02 — Confirmar que una tarea se completó
+
+Dado que la tarea está pendiente y la persona tiene permiso para cerrarla,
+
+Cuando confirma la finalización,
+
+Entonces la ficha registra quién completó la tarea y cuándo.
+
+CA-03 — Consultar una tarea pendiente sin completarla
+
+Dado que la tarea sigue pendiente,
+
+Cuando una persona autorizada abre su ficha para consultarla,
+
+Entonces el sistema muestra la tarea sin cambiar su estado.
+
+CA-04 — Intentar asignar una tarea a otro negocio
+
+Dado que el trabajador pertenece a un negocio fuera del alcance del administrador,
+
+Cuando el administrador intenta asignarle la tarea,
+
+Entonces el sistema rechaza la asignación.
 
 **Bloqueada por:** HU-USR-03
 **Relacionada con:** HU-CAL-03, HU-USR-08
@@ -757,15 +1237,29 @@ Que cada persona reciba solo las asignaciones y tareas que le corresponden, con 
 
 **Criterios de aceptación**
 
-- CA-01 — **DADO** que una caja tiene una asignación planificada para un período,\
-  **CUANDO** el Administrador intenta coordinar otra incompatible en el mismo intervalo,\
-  **ENTONCES** el sistema identifica el conflicto y conserva la primera asignación.
-- CA-02 — **DADO** que hay un turno abierto y se requiere cambiar el responsable,\
-  **CUANDO** el administrador tramita el cambio,\
-  **ENTONCES** se exige un cierre o traspaso conforme a la política y se guarda fecha, actor y responsables sin perder el historial.
-- CA-03 — **DADO** que la persona no tiene facultad para operar la caja,\
-  **CUANDO** se intenta asignar el turno,\
-  **ENTONCES** se deniega sin modificar la planificación.
+CA-01 — Detectar asignaciones de caja incompatibles
+
+Dado que una caja ya tiene una asignación planificada para un período,
+
+Cuando el Administrador intenta registrar otra asignación incompatible para el mismo período,
+
+Entonces el sistema indica el conflicto y mantiene la primera asignación.
+
+CA-02 — Cambiar al responsable de un turno abierto
+
+Dado que la caja tiene un turno abierto y es necesario cambiar a la persona responsable,
+
+Cuando el Administrador tramita el cambio,
+
+Entonces el sistema exige cerrar o traspasar el turno según la política vigente. Registra la fecha, quién hizo el cambio y quiénes son las personas responsables, y conserva el historial.
+
+CA-03 — Intentar asignar un turno a alguien sin permiso de caja
+
+Dado que la persona no está autorizada a operar la caja,
+
+Cuando el Administrador intenta asignarle el turno,
+
+Entonces el sistema deniega la asignación y deja la planificación sin cambios.
 
 **Bloqueada por:** HU-USR-03
 **Relacionada con:** HU-CAJ-07, HU-USR-07
@@ -777,12 +1271,29 @@ Que cada persona reciba solo las asignaciones y tareas que le corresponden, con 
 
 **Criterios de aceptación**
 
-- CA-01 — **DADO** que una facultad fue concedida y después revocada,\
-  **CUANDO** el Propietario consulta la bitácora,\
-  **ENTONCES** puede identificar ambos eventos con persona, fecha, acción y ámbito.
-- CA-02 — **DADO** que hay eventos de dos organizaciones y el usuario solo administra una,\
-  **CUANDO** filtra por actor, período o tipo,\
-  **ENTONCES** los resultados siguen dentro de su ámbito y la ficha de usuario no permite borrar los eventos.
+CA-01 — Consultar la concesión y la revocación de un permiso
+
+Dado que primero se concedió y después se revocó una facultad,
+
+Cuando el Propietario abre la bitácora,
+
+Entonces puede ver ambos registros con la persona, la fecha, la acción y el ámbito.
+
+CA-02 — Filtrar solo los eventos de la organización autorizada
+
+Dado que hay eventos de dos organizaciones y el usuario solo administra una,
+
+Cuando filtra por persona, período o tipo de acción,
+
+Entonces los resultados muestran únicamente los eventos de su organización.
+
+CA-03 — Impedir el borrado de eventos desde la ficha
+
+Dado que el historial de una persona contiene registros de acciones o delegaciones,
+
+Cuando el usuario busca borrarlos desde la ficha de esa persona,
+
+Entonces la ficha no permite eliminar esos eventos.
 
 **Bloqueada por:** —
 **Relacionada con:** HU-AUT-02, HU-ORG-10, HU-USR-04, HU-USR-10, HU-USR-11
@@ -794,12 +1305,21 @@ Que cada persona reciba solo las asignaciones y tareas que le corresponden, con 
 
 **Criterios de aceptación**
 
-- CA-01 — **DADO** que un trabajador tiene asignaciones en A y B y el gestor controla A,\
-  **CUANDO** revoca A,\
-  **ENTONCES** el siguiente acceso a A se deniega aunque exista una sesión abierta y B sigue operativa.
-- CA-02 — **DADO** que la revocación ya está registrada,\
-  **CUANDO** se reenvía la misma confirmación,\
-  **ENTONCES** el historial mantiene una sola revocación y las demás asignaciones conservan su estado.
+CA-01 — Retirar el acceso a una sola sucursal
+
+Dado que el trabajador está asignado a las sucursales A y B y el gestor puede administrar la sucursal A,
+
+Cuando el gestor revoca la asignación a la sucursal A,
+
+Entonces el siguiente acceso a la sucursal A se deniega, incluso si el trabajador tiene una sesión abierta. La asignación a la sucursal B sigue funcionando.
+
+CA-02 — Reenviar una revocación ya registrada
+
+Dado que el sistema ya registró la revocación,
+
+Cuando el gestor vuelve a enviar la misma confirmación,
+
+Entonces el historial conserva una sola revocación y las demás asignaciones conservan sus permisos y su vigencia.
 
 **Bloqueada por:** —
 **Relacionada con:** HU-ACC-06, HU-USR-02, HU-USR-03, HU-USR-04
@@ -811,12 +1331,21 @@ Que cada persona reciba solo las asignaciones y tareas que le corresponden, con 
 
 **Criterios de aceptación**
 
-- CA-01 — **DADO** que el gestor tiene autoridad para desactivar a una persona en todos sus ámbitos,\
-  **CUANDO** confirma la desactivación,\
-  **ENTONCES** se bloquean las sesiones y acciones de todas sus funciones y se conservan ventas, turnos y cambios históricos.
-- CA-02 — **DADO** que el gestor solo administra una asignación local,\
-  **CUANDO** intenta desactivar toda la cuenta,\
-  **ENTONCES** se rechaza la operación y todas las asignaciones mantienen su estado.
+CA-01 — Desactivar a un trabajador en todas sus funciones
+
+Dado que el gestor puede desactivar a la persona en todos sus ámbitos,
+
+Cuando confirma la desactivación,
+
+Entonces el sistema bloquea las sesiones y las acciones de todas sus funciones. Las ventas, los turnos y los cambios anteriores siguen en el historial.
+
+CA-02 — Impedir la desactivación con permiso sobre un solo local
+
+Dado que el gestor solo puede administrar una asignación local,
+
+Cuando intenta desactivar la cuenta completa,
+
+Entonces el sistema rechaza la desactivación y mantiene todas las asignaciones en su estado anterior.
 
 **Bloqueada por:** —
 **Relacionada con:** HU-ACC-06, HU-SUP-07, HU-USR-04, HU-USR-09, HU-USR-10
@@ -853,15 +1382,29 @@ Que el stock sea confiable por sucursal, con trazabilidad de conteos, lotes, aju
 
 **Criterios de aceptación**
 
-- CA-01 — **DADO** que un artículo tiene 12 unidades físicas, 3 comprometidas en A y 20 físicas en B,\
-  **CUANDO** se consulta el inventario de A,\
-  **ENTONCES** la ficha identifica A y muestra 12 físicas, 3 comprometidas y 9 disponibles.
-- CA-02 — **DADO** que el filtro no coincide con artículos de A,\
-  **CUANDO** se aplica la búsqueda,\
-  **ENTONCES** se muestra un resultado vacío y el ámbito sigue siendo A.
-- CA-03 — **DADO** que la persona tiene solo consulta,\
-  **CUANDO** intenta cambiar existencias desde cualquier entrada,\
-  **ENTONCES** se rechaza el ajuste y se conservan los saldos y movimientos.
+CA-01 — Consultar existencias de un local
+
+Dado que de un mismo artículo hay 12 unidades físicas y 3 comprometidas en la sucursal A, y 20 unidades físicas en la sucursal B,
+
+Cuando el Encargado de Inventario consulta el artículo en la sucursal A,
+
+Entonces la ficha identifica la sucursal A y muestra 12 unidades físicas, 3 comprometidas y 9 disponibles.
+
+CA-02 — Buscar sin encontrar artículos en la sucursal
+
+Dado que ningún artículo de la sucursal A coincide con el filtro elegido,
+
+Cuando la persona aplica el filtro,
+
+Entonces el sistema indica que no encontró artículos y mantiene la búsqueda en la sucursal A.
+
+CA-03 — Impedir ajustes con permiso de consulta
+
+Dado que la persona solo tiene permiso para consultar el inventario,
+
+Cuando intenta cambiar las existencias desde cualquier vía de acceso,
+
+Entonces el sistema rechaza el ajuste y conserva las cantidades y los movimientos registrados.
 
 **Bloqueada por:** HU-ORG-03
 **Relacionada con:** HU-POS-08
@@ -873,12 +1416,21 @@ Que el stock sea confiable por sucursal, con trazabilidad de conteos, lotes, aju
 
 **Criterios de aceptación**
 
-- CA-01 — **DADO** que el catálogo contiene el producto y su código, pero la sucursal activa no tiene unidades,\
-  **CUANDO** se busca por código leído o ingresado manualmente,\
-  **ENTONCES** se abre la ficha existente con disponibilidad local de cero, sin crear otra ficha ni inferir precio del código.
-- CA-02 — **DADO** que el código no coincide con ninguna ficha autorizada,\
-  **CUANDO** la persona realiza la búsqueda,\
-  **ENTONCES** se informa que no hay coincidencias y puede buscar también por texto sin hardware adicional.
+CA-01 — Abrir una ficha existente desde su código
+
+Dado que el producto y su código existen en el catálogo, pero la sucursal activa no tiene unidades,
+
+Cuando el Encargado de Inventario escanea el código o lo escribe,
+
+Entonces el sistema abre la ficha existente y muestra cero unidades disponibles en la sucursal. No crea otra ficha ni deduce el precio a partir del código.
+
+CA-02 — Buscar un código sin coincidencias
+
+Dado que el código no coincide con ninguna ficha que la persona pueda consultar,
+
+Cuando la persona busca ese código,
+
+Entonces el sistema indica que no encontró coincidencias y también permite buscar por texto sin necesitar un lector adicional.
 
 **Bloqueada por:** —
 **Relacionada con:** HU-INV-01
@@ -890,15 +1442,29 @@ Que el stock sea confiable por sucursal, con trazabilidad de conteos, lotes, aju
 
 **Criterios de aceptación**
 
-- CA-01 — **DADO** que un Encargado tiene facultad de alta y el código no existe en el catálogo aplicable,\
-  **CUANDO** consulta una fuente configurada,\
-  **ENTONCES** sus datos aparecen como sugerencias identificadas y editables antes de guardar.
-- CA-02 — **DADO** que la fuente no responde, no identifica el artículo o el producto no tiene código,\
-  **CUANDO** el Encargado completa los datos manualmente,\
-  **ENTONCES** puede registrar una sola ficha dentro de su facultad y el precio solo se guarda con permiso de edición.
-- CA-03 — **DADO** que otro usuario ya registró el mismo identificador,\
-  **CUANDO** se confirma el alta,\
-  **ENTONCES** se recupera o informa la ficha existente sin duplicación.
+CA-01 — Revisar sugerencias para una ficha nueva
+
+Dado que el Encargado de Inventario puede registrar productos y el código aún no existe en el catálogo de su ámbito,
+
+Cuando consulta la fuente configurada,
+
+Entonces el sistema identifica los datos devueltos como sugerencias y permite corregirlos antes de guardar.
+
+CA-02 — Completar la ficha sin datos externos
+
+Dado que la fuente no responde, no identifica el artículo o el producto no tiene código,
+
+Cuando el Encargado de Inventario completa los datos a mano,
+
+Entonces puede registrar una sola ficha dentro de sus permisos. El precio solo se guarda si tiene permiso para editarlo.
+
+CA-03 — Evitar una ficha duplicada
+
+Dado que otra persona ya registró un producto con el mismo identificador,
+
+Cuando el Encargado de Inventario confirma el alta,
+
+Entonces el sistema abre o señala la ficha existente sin duplicarla.
 
 **Bloqueada por:** —
 **Relacionada con:** HU-INV-02
@@ -910,12 +1476,21 @@ Que el stock sea confiable por sucursal, con trazabilidad de conteos, lotes, aju
 
 **Criterios de aceptación**
 
-- CA-01 — **DADO** que el producto existe en el catálogo de la marca pero aún no está habilitado en B,\
-  **CUANDO** el responsable incorpora esa ficha a B,\
-  **ENTONCES** se conserva la identidad del producto, el saldo de B comienza en cero y A conserva sus existencias.
-- CA-02 — **DADO** que B ya tiene asociada la ficha,\
-  **CUANDO** se repite la incorporación,\
-  **ENTONCES** no se crea otra ficha ni un movimiento de stock.
+CA-01 — Habilitar un producto existente en otra sucursal
+
+Dado que el producto está en el catálogo de la marca y en la sucursal A, pero aún no está habilitado en la sucursal B,
+
+Cuando la persona responsable incorpora la ficha existente a la sucursal B,
+
+Entonces el producto conserva su identificador. La sucursal B comienza con cero unidades y la sucursal A mantiene sus existencias.
+
+CA-02 — Repetir la incorporación de una ficha ya vinculada
+
+Dado que la sucursal B ya tiene asociada la ficha del producto,
+
+Cuando la persona responsable vuelve a incorporarla,
+
+Entonces el sistema conserva una sola ficha vinculada y no registra un movimiento de inventario.
 
 **Bloqueada por:** HU-ORG-03
 **Relacionada con:** HU-INV-01, HU-INV-03, HU-INV-17
@@ -927,12 +1502,21 @@ Que el stock sea confiable por sucursal, con trazabilidad de conteos, lotes, aju
 
 **Criterios de aceptación**
 
-- CA-01 — **DADO** que la ubicación registra 8 unidades y el encargado cuenta 8,\
-  **CUANDO** confirma el conteo,\
-  **ENTONCES** queda historial de conteo con actor, fecha, producto y ubicación y se conservan las 8 unidades sin movimiento de ajuste.
-- CA-02 — **DADO** que otra bodega contiene el mismo producto,\
-  **CUANDO** se consulta su kardex después del conteo,\
-  **ENTONCES** no aparecen ajustes o conteos atribuidos a esa bodega.
+CA-01 — Registrar un conteo que coincide
+
+Dado que el sistema registra 8 unidades en la ubicación y el Encargado de Inventario cuenta 8,
+
+Cuando el encargado confirma el conteo,
+
+Entonces el historial muestra quién hizo el conteo, la fecha, el producto y la ubicación. Las 8 unidades se conservan sin registrar un ajuste.
+
+CA-02 — Consultar otra bodega tras el conteo
+
+Dado que el mismo producto existe en otra bodega distinta de la que se contó,
+
+Cuando el Encargado de Inventario consulta el historial de movimientos de esa otra bodega,
+
+Entonces no aparecen conteos ni ajustes atribuidos a esa bodega por la operación anterior.
 
 **Bloqueada por:** HU-INV-01
 **Relacionada con:** HU-INV-06
@@ -944,12 +1528,21 @@ Que el stock sea confiable por sucursal, con trazabilidad de conteos, lotes, aju
 
 **Criterios de aceptación**
 
-- CA-01 — **DADO** que el stock registrado es 8 y el conteo físico da 6,\
-  **CUANDO** el Encargado solicita el ajuste,\
-  **ENTONCES** se guarda producto, ubicación, saldo de referencia, conteo, motivo y persona y el stock registrado sigue en 8.
-- CA-02 — **DADO** que la solicitud fue rechazada,\
-  **CUANDO** se consulta su estado y el historial del producto,\
-  **ENTONCES** se muestra la decisión y no se registra salida ni cambio de saldo.
+CA-01 — Solicitar un ajuste por diferencia
+
+Dado que el sistema registra 8 unidades del producto en la ubicación y el Encargado de Inventario cuenta 6,
+
+Cuando el encargado solicita un ajuste,
+
+Entonces el sistema registra el producto, la ubicación, las 8 unidades registradas, las 6 contadas, el motivo y quién hizo la solicitud. Las existencias registradas siguen en 8.
+
+CA-02 — Consultar un ajuste rechazado
+
+Dado que la solicitud de ajuste fue rechazada,
+
+Cuando el Encargado de Inventario consulta la solicitud y el historial del producto,
+
+Entonces el sistema muestra el rechazo. El historial no registra una salida por esa solicitud y la cantidad permanece igual.
 
 **Bloqueada por:** HU-INV-01, HU-AUT-01
 **Relacionada con:** HU-AUT-02, HU-INV-05, HU-INV-07, HU-INV-16
@@ -961,12 +1554,29 @@ Que el stock sea confiable por sucursal, con trazabilidad de conteos, lotes, aju
 
 **Criterios de aceptación**
 
-- CA-01 — **DADO** que hay unidades dañadas o perdidas y la persona tiene la facultad y aprobación aplicables,\
-  **CUANDO** confirma la merma,\
-  **ENTONCES** se registra motivo, tipo, cantidad, responsable y ubicación y se descuentan las unidades sin registrar venta ni cobro.
-- CA-02 — **DADO** que la cantidad excede lo permitido por la política o ya se procesó la misma merma,\
-  **CUANDO** se intenta confirmar,\
-  **ENTONCES** se impide la salida no autorizada o duplicada y se conserva el saldo válido.
+CA-01 — Descontar una merma autorizada
+
+Dado que hay unidades dañadas o perdidas y la persona tiene el permiso y la aprobación exigidos,
+
+Cuando confirma la merma,
+
+Entonces el sistema descuenta las unidades y registra tipo de merma, motivo, cantidad, responsable y ubicación. No registra venta ni cobro.
+
+CA-02 — Rechazar una cantidad superior a la permitida
+
+Dado que la cantidad de la merma supera lo que permite la política,
+
+Cuando el Encargado de Inventario intenta confirmarla,
+
+Entonces el sistema rechaza la salida y conserva la cantidad registrada.
+
+CA-03 — Reenviar una merma ya registrada
+
+Dado que el sistema ya descontó las unidades de esa merma,
+
+Cuando el Encargado de Inventario vuelve a enviar la confirmación,
+
+Entonces el sistema conserva un solo movimiento y no vuelve a descontar las unidades.
 
 **Bloqueada por:** HU-INV-01
 **Relacionada con:** HU-AUT-01, HU-AUT-07, HU-INV-06, HU-INV-18
@@ -978,15 +1588,29 @@ Que el stock sea confiable por sucursal, con trazabilidad de conteos, lotes, aju
 
 **Criterios de aceptación**
 
-- CA-01 — **DADO** que un producto tiene dos lotes con vencimientos distintos y unidades sin lote,\
-  **CUANDO** se consulta la ficha,\
-  **ENTONCES** se ven cantidades y fechas por lote y el total coincide con la suma de las cantidades registradas.
-- CA-02 — **DADO** que un lote venció y otro vence fuera del umbral vigente,\
-  **CUANDO** se consultan alertas en la fecha actual,\
-  **ENTONCES** el primero se identifica como vencido y el segundo queda fuera de la alerta de próximos vencimientos.
-- CA-03 — **DADO** que hay una regla de salida por lote vigente,\
-  **CUANDO** se confirma una salida,\
-  **ENTONCES** se identifica el lote afectado y solo se descuentan de él las unidades confirmadas una vez.
+CA-01 — Consultar cantidades y fechas por lote
+
+Dado que el producto tiene dos lotes con fechas de vencimiento distintas y unidades sin lote,
+
+Cuando el Encargado de Inventario abre la ficha,
+
+Entonces la ficha muestra las unidades y la fecha por lote. El total coincide con la suma de las unidades registradas, incluidas las que no tienen lote.
+
+CA-02 — Distinguir lotes vencidos y próximos a vencer
+
+Dado que un lote ya venció y el otro vence fuera del plazo definido para alertas,
+
+Cuando el Encargado de Inventario consulta las alertas en la fecha actual,
+
+Entonces el sistema identifica el primer lote como vencido y excluye el segundo de las alertas de próximo vencimiento.
+
+CA-03 — Registrar una salida del lote identificado
+
+Dado que hay una regla vigente para elegir el lote del que salen las unidades,
+
+Cuando el Encargado de Inventario confirma una salida,
+
+Entonces el sistema identifica el lote afectado y solo descuenta de ese lote las unidades confirmadas una vez.
 
 **Bloqueada por:** HU-INV-01
 **Relacionada con:** HU-INV-03
@@ -998,12 +1622,21 @@ Que el stock sea confiable por sucursal, con trazabilidad de conteos, lotes, aju
 
 **Criterios de aceptación**
 
-- CA-01 — **DADO** que el producto tiene stock 4 frente a mínimo 12 y existe un lote próximo a vencer según el umbral vigente,\
-  **CUANDO** se consultan las alertas,\
-  **ENTONCES** cada alerta identifica causa, producto y sucursal, y presenta cantidades o fecha aplicable.
-- CA-02 — **DADO** que la alerta pertenece a B y el usuario tiene acceso a esa sucursal,\
-  **CUANDO** abre el detalle desde A,\
-  **ENTONCES** se identifica el cambio de contexto y se muestra la ficha de B, sin incluir alertas de ámbitos ajenos.
+CA-01 — Mostrar alertas de cantidad y vencimiento
+
+Dado que el producto tiene 4 unidades frente a un mínimo de 12 y uno de sus lotes está próximo a vencer según el plazo vigente,
+
+Cuando el Encargado de Inventario consulta las alertas,
+
+Entonces cada alerta identifica el motivo, el producto y la sucursal. La alerta de existencias muestra las cantidades y la de vencimiento muestra la fecha.
+
+CA-02 — Abrir una alerta de otro local autorizado
+
+Dado que una alerta pertenece a la sucursal B y la persona tiene permiso para consultarla,
+
+Cuando abre el detalle desde la sucursal A,
+
+Entonces el sistema indica que cambió a la sucursal B y muestra la ficha de ese local sin incluir alertas de ámbitos ajenos.
 
 **Bloqueada por:** HU-INV-08
 **Relacionada con:** —
@@ -1015,12 +1648,29 @@ Que el stock sea confiable por sucursal, con trazabilidad de conteos, lotes, aju
 
 **Criterios de aceptación**
 
-- CA-01 — **DADO** que origen y destino son ubicaciones autorizadas, distintas, y hay cantidad suficiente,\
-  **CUANDO** el Encargado solicita un traslado,\
-  **ENTONCES** se guarda una solicitud pendiente con sucursales, responsables y unidades sin descontar existencias físicas.
-- CA-02 — **DADO** que falta disponibilidad o la persona no está habilitada para el destino,\
-  **CUANDO** intenta solicitar el traslado,\
-  **ENTONCES** se informa la restricción y no se genera despacho ni movimiento.
+CA-01 — Solicitar un traslado entre dos locales
+
+Dado que el encargado tiene permiso para operar en dos ubicaciones distintas y hay unidades suficientes en la de origen,
+
+Cuando solicita el traslado,
+
+Entonces el sistema guarda una solicitud pendiente con las sucursales, las personas responsables y la cantidad solicitada. Las existencias físicas quedan intactas.
+
+CA-02 — Bloquear un traslado por falta de unidades
+
+Dado que la ubicación de origen no tiene unidades suficientes,
+
+Cuando el encargado intenta enviar la solicitud,
+
+Entonces el sistema informa que faltan unidades y no genera un despacho ni un movimiento.
+
+CA-03 — Bloquear un traslado a un destino sin permiso
+
+Dado que el encargado carece de permiso para usar el destino elegido,
+
+Cuando intenta enviar la solicitud,
+
+Entonces el sistema informa la restricción de acceso y no genera un despacho ni un movimiento.
 
 **Bloqueada por:** HU-INV-01
 **Relacionada con:** HU-INV-12
@@ -1032,12 +1682,29 @@ Que el stock sea confiable por sucursal, con trazabilidad de conteos, lotes, aju
 
 **Criterios de aceptación**
 
-- CA-01 — **DADO** que el origen registra 15 unidades y el traslado de 10 está aprobado,\
-  **CUANDO** se confirma su despacho,\
-  **ENTONCES** origen queda con 5, el traslado registra 10 en tránsito y el destino conserva su stock físico.
-- CA-02 — **DADO** que el despacho ya está confirmado o su autorización dejó de ser válida,\
-  **CUANDO** se intenta confirmar el mismo movimiento,\
-  **ENTONCES** no se crea un segundo despacho ni se incrementa el stock de destino.
+CA-01 — Dejar unidades en tránsito al despachar
+
+Dado que el origen tiene 15 unidades y el traslado de 10 está aprobado,
+
+Cuando el Encargado de Inventario confirma el despacho,
+
+Entonces el origen queda con 5 unidades y el traslado registra 10 en tránsito. Las existencias físicas del destino permanecen iguales.
+
+CA-02 — Repetir un despacho ya confirmado
+
+Dado que el despacho ya está confirmado,
+
+Cuando el Encargado de Inventario vuelve a enviar la confirmación,
+
+Entonces el sistema conserva un solo despacho y mantiene las existencias del destino.
+
+CA-03 — Rechazar un despacho sin autorización vigente
+
+Dado que la autorización de despacho dejó de estar vigente,
+
+Cuando el Encargado de Inventario intenta confirmarlo,
+
+Entonces el sistema rechaza el despacho y no aumenta las existencias del destino.
 
 **Bloqueada por:** HU-INV-10
 **Relacionada con:** —
@@ -1049,15 +1716,37 @@ Que el stock sea confiable por sucursal, con trazabilidad de conteos, lotes, aju
 
 **Criterios de aceptación**
 
-- CA-01 — **DADO** que hay 10 unidades despachadas y el responsable de destino recibe 6,\
-  **CUANDO** confirma la recepción parcial,\
-  **ENTONCES** destino suma 6, el traslado conserva 4 pendientes con motivo y responsable y no se modifica de nuevo el saldo de origen.
-- CA-02 — **DADO** que aún faltan 4 unidades sin resolución,\
-  **CUANDO** se intenta registrar una recepción completa o repetir la primera recepción,\
-  **ENTONCES** no se cierra como completa ni se vuelve a sumar 6.
-- CA-03 — **DADO** que las 4 restantes llegan al destino,\
-  **CUANDO** el responsable confirma la segunda recepción,\
-  **ENTONCES** el traslado registra un único despacho de 10 y dos recepciones de 6 y 4, y el pendiente queda en cero.
+CA-01 — Confirmar una recepción parcial
+
+Dado que se despacharon 10 unidades y el responsable de destino recibió 6,
+
+Cuando confirma la recepción parcial,
+
+Entonces el destino suma 6 unidades. El traslado conserva 4 pendientes con su motivo y responsable, y las existencias de origen no vuelven a cambiar.
+
+CA-02 — Bloquear el cierre con unidades pendientes
+
+Dado que quedan 4 unidades pendientes sin resolver,
+
+Cuando el responsable de destino intenta registrar la recepción como completa,
+
+Entonces el traslado sigue pendiente y el sistema no incorpora las 4 unidades.
+
+CA-03 — Reenviar la primera recepción
+
+Dado que el destino ya registró la recepción de 6 unidades y aún faltan 4,
+
+Cuando el responsable reenvía la confirmación de las primeras 6,
+
+Entonces el sistema conserva las 6 registradas y las 4 pendientes sin sumar unidades otra vez.
+
+CA-04 — Confirmar las unidades restantes
+
+Dado que las 4 unidades pendientes llegaron al destino,
+
+Cuando el responsable confirma la segunda recepción,
+
+Entonces el historial del traslado muestra un despacho de 10 unidades y dos recepciones de 6 y 4. El pendiente queda en cero.
 
 **Bloqueada por:** HU-INV-11
 **Relacionada con:** HU-INV-10
@@ -1069,12 +1758,29 @@ Que el stock sea confiable por sucursal, con trazabilidad de conteos, lotes, aju
 
 **Criterios de aceptación**
 
-- CA-01 — **DADO** que existe una recepción vinculada a un proveedor y hay unidades disponibles en el lote,\
-  **CUANDO** se solicita y después se confirma la salida física autorizada,\
-  **ENTONCES** el stock disminuye una vez al despachar y la salida queda vinculada al proveedor, recepción y lote.
-- CA-02 — **DADO** que se intenta devolver más unidades que las disponibles o registrar un crédito sin confirmación,\
-  **CUANDO** se procesa la solicitud,\
-  **ENTONCES** no se registra la cantidad excedente ni se confirma un crédito no acreditado.
+CA-01 — Descontar mercancía al devolverla al proveedor
+
+Dado que la recepción está vinculada al proveedor, hay unidades disponibles en el lote y la devolución fue solicitada y autorizada,
+
+Cuando el Encargado de Inventario confirma la salida física,
+
+Entonces las existencias disminuyen una sola vez al despachar. La salida queda vinculada al proveedor, la recepción y el lote.
+
+CA-02 — Impedir una devolución superior a la cantidad disponible
+
+Dado que la devolución al proveedor supera las unidades disponibles del lote,
+
+Cuando el Encargado de Inventario intenta registrarla,
+
+Entonces el sistema rechaza la cantidad excedente.
+
+CA-03 — Impedir la confirmación de un crédito sin respaldo
+
+Dado que el crédito del proveedor no tiene confirmación,
+
+Cuando la persona intenta registrarlo como confirmado,
+
+Entonces el sistema no confirma ese crédito.
 
 **Bloqueada por:** HU-INV-01
 **Relacionada con:** HU-COM-05, HU-COM-06
@@ -1086,12 +1792,21 @@ Que el stock sea confiable por sucursal, con trazabilidad de conteos, lotes, aju
 
 **Criterios de aceptación**
 
-- CA-01 — **DADO** que la persona tiene concedida la facultad limitada de consultar indicadores logísticos de A y existen movimientos y vencimientos,\
-  **CUANDO** consulta indicadores logísticos de A,\
-  **ENTONCES** los indicadores usan los datos vigentes de A y puede abrir el movimiento autorizado que explica una diferencia.
-- CA-02 — **DADO** que el informe incluye columnas comerciales fuera de su permiso u otra sucursal,\
-  **CUANDO** intenta consultarlas por acceso directo,\
-  **ENTONCES** se deniega ese alcance y no se muestran costos, márgenes ni datos ajenos.
+CA-01 — Consultar indicadores de inventario autorizados
+
+Dado que el Encargado de Inventario tiene permiso limitado para consultar indicadores de la sucursal A y esa sucursal registra movimientos y vencimientos,
+
+Cuando consulta los indicadores de la sucursal A,
+
+Entonces los indicadores se calculan con los datos vigentes de la sucursal. El encargado puede abrir el movimiento autorizado que explica una diferencia.
+
+CA-02 — Restringir costos, márgenes y datos de otros locales
+
+Dado que el informe incluye información comercial fuera del permiso del encargado o datos de otra sucursal,
+
+Cuando el encargado intenta abrir esa información por acceso directo,
+
+Entonces el sistema deniega el acceso a esos datos y no muestra los costos, los márgenes ni la información ajena.
 
 **Bloqueada por:** HU-INV-01
 **Relacionada con:** HU-REP-01
@@ -1103,15 +1818,29 @@ Que el stock sea confiable por sucursal, con trazabilidad de conteos, lotes, aju
 
 **Criterios de aceptación**
 
-- CA-01 — **DADO** que una línea de orden pide 10 unidades y llegan 6 aptas con lote identificado,\
-  **CUANDO** se confirma la primera recepción,\
-  **ENTONCES** el stock del lote aumenta 6, quedan 4 pendientes y el registro conserva línea, proveedor, fecha, lote y responsable.
-- CA-02 — **DADO** que llegan las 4 restantes,\
-  **CUANDO** se confirma esa nueva recepción,\
-  **ENTONCES** se cierra el pendiente con dos recepciones asociadas sin duplicar las primeras 6.
-- CA-03 — **DADO** que la recepción aún es borrador,\
-  **CUANDO** se cancela,\
-  **ENTONCES** no cambian stock ni cantidades recibidas de la orden.
+CA-01 — Recibir seis unidades de un lote identificado
+
+Dado que la orden pide 10 unidades en una línea y llegan 6 aptas de un lote identificado,
+
+Cuando el Encargado de Inventario confirma la primera recepción,
+
+Entonces se suman 6 unidades al lote y quedan 4 pendientes. La recepción identifica la línea, el proveedor, la fecha, el lote y la persona responsable.
+
+CA-02 — Completar una recepción con las unidades pendientes
+
+Dado que las 4 unidades restantes llegaron,
+
+Cuando el Encargado de Inventario confirma la segunda recepción,
+
+Entonces la línea queda sin unidades pendientes. El historial conserva las dos recepciones y el sistema no vuelve a sumar las primeras 6.
+
+CA-03 — Cancelar una recepción en borrador
+
+Dado que la recepción todavía no se confirmó,
+
+Cuando el Encargado de Inventario cancela el borrador,
+
+Entonces las existencias y las cantidades recibidas de la orden mantienen los valores anteriores.
 
 **Bloqueada por:** HU-COM-06, HU-INV-08
 **Relacionada con:** HU-COM-05
@@ -1123,12 +1852,29 @@ Que el stock sea confiable por sucursal, con trazabilidad de conteos, lotes, aju
 
 **Criterios de aceptación**
 
-- CA-01 — **DADO** que el mismo producto está en dos bodegas y existe aprobación para ajustar solo la primera,\
-  **CUANDO** se confirma el ajuste,\
-  **ENTONCES** la primera conserva un movimiento con saldos, motivo y actor y la segunda permanece igual.
-- CA-02 — **DADO** que se reutiliza la aprobación para otro producto o bodega, o el ajuste infringe la política de saldo negativo,\
-  **CUANDO** se intenta confirmar,\
-  **ENTONCES** se deniega sin consumir una aprobación ajena ni mover inventario.
+CA-01 — Ajustar solo la bodega aprobada
+
+Dado que dos bodegas tienen el mismo producto y la aprobación permite ajustarlo solo en la primera,
+
+Cuando el Encargado de Inventario confirma el ajuste,
+
+Entonces el sistema registra en la primera bodega las cantidades anterior y nueva, el motivo y quién hizo el ajuste. Las existencias de la otra bodega permanecen iguales.
+
+CA-02 — Rechazar una aprobación para otro producto o bodega
+
+Dado que la aprobación corresponde a otro producto o a otra bodega,
+
+Cuando el Encargado de Inventario intenta confirmar el ajuste,
+
+Entonces el sistema lo rechaza sin cambiar las existencias ni consumir la aprobación.
+
+CA-03 — Rechazar un saldo negativo fuera de la política
+
+Dado que el ajuste dejaría una cantidad negativa que la política no admite,
+
+Cuando el Encargado de Inventario intenta confirmarlo,
+
+Entonces el sistema rechaza el cambio, conserva las existencias y no consume una aprobación ajena.
 
 **Bloqueada por:** HU-INV-18, HU-ORG-14
 **Relacionada con:** HU-INV-05, HU-INV-06
@@ -1140,12 +1886,21 @@ Que el stock sea confiable por sucursal, con trazabilidad de conteos, lotes, aju
 
 **Criterios de aceptación**
 
-- CA-01 — **DADO** que el código corresponde a una ficha existente, el local tiene 8 unidades y la orden tiene 24 pendientes,\
-  **CUANDO** el Encargado abre la ficha y recibe 5 contra la orden,\
-  **ENTONCES** el local queda con 13 y la orden conserva 19 pendientes, sin crear otro producto ni variar sus precios o costos por la recepción.
-- CA-02 — **DADO** que se abre la ficha o se crea una propuesta de pedido sin confirmación de recepción,\
-  **CUANDO** se consulta el inventario,\
-  **ENTONCES** las 8 unidades originales y las existencias de otros locales se conservan.
+CA-01 — Recibir contra una orden con una ficha existente
+
+Dado que el Encargado de Inventario abrió la ficha por su código. El local cuenta con 8 unidades y la orden tiene 24 unidades pendientes,
+
+Cuando el Encargado confirma la recepción de 5 unidades contra la orden,
+
+Entonces el local queda con 13 unidades y la orden con 19 pendientes. El sistema no crea otra ficha ni cambia sus precios o costos.
+
+CA-02 — Consultar el inventario antes de confirmar una recepción
+
+Dado que el encargado abrió la ficha o creó una propuesta de pedido, pero aún no confirmó ninguna recepción,
+
+Cuando consulta el inventario,
+
+Entonces el local conserva las 8 unidades originales y las existencias de los demás locales no cambian.
 
 **Bloqueada por:** HU-INV-02, HU-COM-06
 **Relacionada con:** HU-COM-05, HU-INV-03, HU-INV-04
@@ -1157,12 +1912,29 @@ Que el stock sea confiable por sucursal, con trazabilidad de conteos, lotes, aju
 
 **Criterios de aceptación**
 
-- CA-01 — **DADO** que el saldo es 8 y existe aprobación vigente para dejar 6 del producto y ubicación indicados,\
-  **CUANDO** el Encargado aplica el ajuste y luego reenvía esa confirmación,\
-  **ENTONCES** el saldo termina en 6 y hay un único movimiento con saldos, motivo y responsables.
-- CA-02 — **DADO** que la autorización es para otro producto, ubicación o cantidad,\
-  **CUANDO** se intenta utilizarla,\
-  **ENTONCES** el saldo permanece en 8 y no se consume la aprobación.
+CA-01 — Aplicar un ajuste con autorización vigente
+
+Dado que hay 8 unidades registradas y una aprobación vigente para dejar 6 en el producto y la ubicación indicados,
+
+Cuando el Encargado de Inventario confirma el ajuste,
+
+Entonces el saldo queda en 6. El sistema registra un movimiento con las cantidades anterior y nueva, el motivo y las personas responsables.
+
+CA-02 — Reenviar un ajuste aplicado
+
+Dado que el ajuste autorizado de 8 a 6 unidades ya quedó registrado,
+
+Cuando el Encargado de Inventario reenvía la confirmación,
+
+Entonces el saldo sigue en 6 y el historial conserva un solo movimiento con las cantidades, el motivo y las personas responsables.
+
+CA-03 — Intentar usar una autorización para otro ajuste
+
+Dado que hay 8 unidades registradas y la autorización corresponde a otro producto, ubicación o cantidad,
+
+Cuando el Encargado de Inventario intenta usarla,
+
+Entonces el sistema rechaza el ajuste, conserva las 8 unidades y no consume la aprobación.
 
 **Bloqueada por:** HU-INV-06, HU-AUT-07
 **Relacionada con:** HU-AUT-02, HU-INV-07
@@ -1189,18 +1961,37 @@ Que el comercio reponga existencias con órdenes, autorizaciones y recepciones t
 
 **Criterios de aceptación**
 
-- CA-01 — **DADO** que el Administrador de Sucursal tiene facultad sobre el ámbito y completa la ficha con los datos requeridos,\
-  **CUANDO** guarda un proveedor nuevo,\
-  **ENTONCES** la ficha obtiene un identificador y el proveedor activo queda disponible en nuevas órdenes autorizadas.
-- CA-02 — **DADO** que hay un proveedor activo con órdenes vinculadas,\
-  **CUANDO** un Administrador autorizado corrige un dato permitido de su ficha,\
-  **ENTONCES** se actualiza la ficha con el mismo identificador y sus órdenes conservan su vínculo.
-- CA-03 — **DADO** que los datos coinciden con una ficha existente según la regla de identificación acordada,\
-  **CUANDO** el Administrador intenta registrar otra ficha,\
-  **ENTONCES** el sistema señala la coincidencia antes de confirmar el alta y aplica la regla acordada para permitir o impedir el guardado.
-- CA-04 — **DADO** que hay órdenes vinculadas al proveedor,\
-  **CUANDO** un Administrador autorizado desactiva su ficha,\
-  **ENTONCES** el proveedor deja de ofrecerse en nuevas órdenes del ámbito afectado y las órdenes existentes conservan su vínculo y su historial.
+CA-01 — Registrar un proveedor
+
+Dado que el Administrador de Sucursal tiene permiso para gestionar proveedores en su ámbito y completó los datos obligatorios,
+
+Cuando guarda la ficha nueva,
+
+Entonces la ficha recibe un identificador y el proveedor activo queda disponible para las nuevas órdenes autorizadas.
+
+CA-02 — Editar la ficha sin cambiar sus vínculos
+
+Dado que el proveedor está activo y tiene órdenes vinculadas,
+
+Cuando un Administrador autorizado corrige un dato que puede editar,
+
+Entonces el sistema guarda la ficha con el mismo identificador y las órdenes siguen vinculadas al proveedor.
+
+CA-03 — Advertir una posible ficha duplicada
+
+Dado que los datos coinciden con una ficha existente según la regla de identificación acordada,
+
+Cuando el Administrador intenta registrar otra ficha,
+
+Entonces el sistema muestra la coincidencia antes de confirmar el alta. La regla acordada determina si se permite guardar.
+
+CA-04 — Desactivar a un proveedor y conservar sus órdenes
+
+Dado que el proveedor tiene órdenes vinculadas,
+
+Cuando un Administrador autorizado desactiva su ficha,
+
+Entonces el proveedor deja de aparecer como opción en nuevas órdenes del ámbito afectado. Las órdenes existentes mantienen su vínculo y su historial.
 
 **Bloqueada por:** HU-ORG-03
 **Relacionada con:** HU-COM-03, HU-COM-08
@@ -1212,12 +2003,29 @@ Que el comercio reponga existencias con órdenes, autorizaciones y recepciones t
 
 **Criterios de aceptación**
 
-- CA-01 — **DADO** que hay existencias por debajo del mínimo y parte de la reposición ya está encargada,\
-  **CUANDO** se genera la propuesta,\
-  **ENTONCES** la cantidad sugerida considera lo pendiente y puede revisarse antes de enviarse, sin emitir una orden al proveedor.
-- CA-02 — **DADO** que la necesidad ya está cubierta o se repite la misma confirmación de propuesta,\
-  **CUANDO** se solicita otra vez,\
-  **ENTONCES** no se sugieren cantidades negativas ni se duplica una orden.
+CA-01 — Sugerir una reposición considerando los pedidos en curso
+
+Dado que las existencias están por debajo del mínimo y parte de la reposición ya se pidió,
+
+Cuando la persona genera una propuesta,
+
+Entonces el sistema considera las cantidades pendientes de llegar y permite revisar la sugerencia antes de enviarla. Generar la propuesta no envía una orden al proveedor.
+
+CA-02 — Evitar una propuesta con cantidades negativas
+
+Dado que los pedidos pendientes ya cubren la reposición necesaria,
+
+Cuando la persona genera una propuesta,
+
+Entonces el sistema no sugiere cantidades negativas.
+
+CA-03 — Evitar órdenes duplicadas al repetir una confirmación
+
+Dado que ya se confirmó la propuesta,
+
+Cuando la persona reenvía la confirmación,
+
+Entonces el sistema no crea una segunda orden.
 
 **Bloqueada por:** HU-INV-01, HU-COM-03
 **Relacionada con:** HU-INV-09
@@ -1229,15 +2037,29 @@ Que el comercio reponga existencias con órdenes, autorizaciones y recepciones t
 
 **Criterios de aceptación**
 
-- CA-01 — **DADO** que un gestor de compras tiene alcance sobre la sucursal y sus productos,\
-  **CUANDO** prepara una orden manual,\
-  **ENTONCES** cada línea conserva producto, cantidad y costo previsto y puede editarse antes de la aprobación.
-- CA-02 — **DADO** que se guarda una orden válida,\
-  **CUANDO** se consultan inventario y caja,\
-  **ENTONCES** la orden está disponible para seguimiento y los saldos de inventario y caja permanecen iguales.
-- CA-03 — **DADO** que se intenta incluir un producto fuera del ámbito autorizado,\
-  **CUANDO** se confirma la orden,\
-  **ENTONCES** se rechaza la línea y se informa qué debe corregirse.
+CA-01 — Preparar una orden manual
+
+Dado que el gestor de compras tiene permiso sobre la sucursal y sus productos,
+
+Cuando prepara una orden de compra,
+
+Entonces cada línea muestra el producto, la cantidad y el costo previsto. El gestor puede editarla antes de que se apruebe.
+
+CA-02 — Consultar los saldos después de guardar una orden
+
+Dado que el gestor ya guardó una orden válida,
+
+Cuando consulta la orden, el inventario y la caja,
+
+Entonces la orden queda disponible para seguimiento. Las existencias y el saldo de caja conservan sus valores anteriores.
+
+CA-03 — Rechazar un producto fuera de los permisos
+
+Dado que el gestor incluyó un producto de un ámbito no autorizado,
+
+Cuando intenta confirmar la orden,
+
+Entonces el sistema rechaza esa línea e indica qué debe corregir.
 
 **Bloqueada por:** HU-COM-01
 **Relacionada con:** HU-CAL-01, HU-COM-02
@@ -1249,15 +2071,37 @@ Que el comercio reponga existencias con órdenes, autorizaciones y recepciones t
 
 **Criterios de aceptación**
 
-- CA-01 — **DADO** que una solicitud pendiente está dentro de las facultades del responsable en A,\
-  **CUANDO** se aprueba y se repite la confirmación,\
-  **ENTONCES** se emite una sola orden vinculada a la solicitud, con registro de decisor y fecha.
-- CA-02 — **DADO** que la solicitud está dentro del alcance del responsable,\
-  **CUANDO** la rechaza con motivo,\
-  **ENTONCES** se conserva la solicitud con cantidades y proveedor originales y no se emite orden.
-- CA-03 — **DADO** que la solicitud excede la facultad asignada,\
-  **CUANDO** se escala según la política vigente,\
-  **ENTONCES** se asigna al responsable competente, se conserva el historial y no se emite orden durante el escalamiento.
+CA-01 — Aprobar una solicitud de compra
+
+Dado que hay una solicitud pendiente dentro de las facultades de quien decide en la sucursal A,
+
+Cuando esa persona aprueba la solicitud,
+
+Entonces el sistema emite una orden vinculada a la solicitud y registra quién decidió y cuándo.
+
+CA-02 — Repetir una aprobación ya registrada
+
+Dado que la aprobación ya generó una orden de compra,
+
+Cuando la persona reenvía la confirmación,
+
+Entonces el sistema conserva una sola orden, vinculada a la solicitud con la identidad y la fecha de quien decidió.
+
+CA-03 — Rechazar una solicitud de compra
+
+Dado que la solicitud está dentro de las facultades de la persona responsable,
+
+Cuando la rechaza e indica el motivo,
+
+Entonces el sistema conserva la solicitud con las cantidades y el proveedor originales. No emite una orden de compra.
+
+CA-04 — Derivar una solicitud que requiere otra autoridad
+
+Dado que la solicitud supera las facultades de la persona responsable,
+
+Cuando la deriva según la política vigente,
+
+Entonces el sistema la asigna a quien tiene permiso para resolverla y conserva el historial. No emite una orden por el solo hecho de derivarla.
 
 **Bloqueada por:** HU-COM-03, HU-AUT-02
 **Relacionada con:** HU-AUT-04
@@ -1269,12 +2113,21 @@ Que el comercio reponga existencias con órdenes, autorizaciones y recepciones t
 
 **Criterios de aceptación**
 
-- CA-01 — **DADO** que un encargado autorizado recibe completas y conformes las líneas de una orden,\
-  **CUANDO** confirma la recepción,\
-  **ENTONCES** el stock del local aumenta por lo recibido y se registra fecha, responsable y proveedor, con cantidad pendiente cero.
-- CA-02 — **DADO** que la recepción ya está aplicada,\
-  **CUANDO** se reenvía la misma confirmación,\
-  **ENTONCES** el saldo y la orden mantienen un solo movimiento de entrada.
+CA-01 — Confirmar la recepción completa
+
+Dado que el Encargado de Inventario autorizado recibió todas las unidades de la orden en condiciones aceptables,
+
+Cuando confirma la recepción,
+
+Entonces el inventario del local aumenta por la cantidad recibida y la orden queda sin unidades pendientes. La recepción registra la fecha, la persona responsable y el proveedor.
+
+CA-02 — Reenviar una recepción completa ya registrada
+
+Dado que el sistema ya sumó las unidades al inventario,
+
+Cuando el encargado vuelve a enviar la confirmación,
+
+Entonces el saldo y la orden reflejan un solo movimiento de entrada.
 
 **Bloqueada por:** HU-COM-03
 **Relacionada con:** HU-COM-04, HU-COM-06, HU-INV-17
@@ -1286,12 +2139,29 @@ Que el comercio reponga existencias con órdenes, autorizaciones y recepciones t
 
 **Criterios de aceptación**
 
-- CA-01 — **DADO** que la orden pide 10 y llegan 6 aptas, 2 dañadas y faltan 2,\
-  **CUANDO** se confirma la recepción parcial,\
-  **ENTONCES** el stock vendible aumenta 6 y la orden muestra 4 pendientes de resolver, con daño y faltante vinculados a línea, proveedor e incidencia.
-- CA-02 — **DADO** que existen pendientes sin resolver o la recepción ya fue aplicada,\
-  **CUANDO** se intenta marcar la orden como completa o confirmar otra vez la misma entrega,\
-  **ENTONCES** la orden conserva el pendiente y no se duplica el ingreso.
+CA-01 — Registrar unidades aptas, dañadas y faltantes
+
+Dado que la orden pide 10 unidades: llegaron 6 aptas, se detectaron 2 dañadas y faltan 2,
+
+Cuando el Encargado de Inventario confirma la recepción parcial,
+
+Entonces las existencias disponibles para venta aumentan en 6 y quedan 4 unidades por resolver. El daño y el faltante quedan vinculados a la línea, al proveedor y a la incidencia.
+
+CA-02 — Impedir completar una orden con pendientes
+
+Dado que la orden aún tiene unidades pendientes de resolver,
+
+Cuando el encargado intenta marcarla como completa,
+
+Entonces la orden no se completa y sigue mostrando las unidades pendientes.
+
+CA-03 — Reenviar una entrega parcial ya registrada
+
+Dado que la misma entrega parcial ya se incorporó al inventario,
+
+Cuando el encargado reenvía la confirmación,
+
+Entonces las unidades pendientes y las existencias mantienen sus cantidades sin duplicar la entrada.
 
 **Bloqueada por:** HU-COM-03
 **Relacionada con:** HU-COM-04, HU-COM-05, HU-INV-13, HU-INV-15, HU-INV-17
@@ -1303,12 +2173,21 @@ Que el comercio reponga existencias con órdenes, autorizaciones y recepciones t
 
 **Criterios de aceptación**
 
-- CA-01 — **DADO** que una orden tiene unidades pendientes y su fecha prometida es anterior a la fecha de consulta,\
-  **CUANDO** el administrador revisa sus compras,\
-  **ENTONCES** la orden se muestra como atrasada sin marcarla recibida.
-- CA-02 — **DADO** que un responsable autorizado reprograma la entrega,\
-  **CUANDO** se consulta el historial,\
-  **ENTONCES** se ve la nueva fecha y se conserva la anterior junto con el actor y la fecha de cambio.
+CA-01 — Mostrar una orden atrasada
+
+Dado que la orden tiene unidades pendientes y ya pasó la fecha de entrega prometida,
+
+Cuando el Administrador revisa sus compras,
+
+Entonces el sistema muestra la orden como atrasada. La revisión no la marca como recibida.
+
+CA-02 — Consultar el historial de una reprogramación
+
+Dado que una persona autorizada cambió la fecha de entrega,
+
+Cuando el Administrador consulta el historial,
+
+Entonces el historial muestra la fecha nueva, la anterior, quién hizo el cambio y cuándo.
 
 **Bloqueada por:** HU-COM-03
 **Relacionada con:** HU-COM-08
@@ -1320,12 +2199,21 @@ Que el comercio reponga existencias con órdenes, autorizaciones y recepciones t
 
 **Criterios de aceptación**
 
-- CA-01 — **DADO** que existe una orden histórica y el usuario puede comprar al proveedor vigente,\
-  **CUANDO** la usa como base de una nueva,\
-  **ENTONCES** se crea un borrador editable sin cambiar la histórica, copiar su estado de recepción ni sumar inventario.
-- CA-02 — **DADO** que un producto está inactivo o el proveedor ya no puede elegirse,\
-  **CUANDO** se intenta continuar con el nuevo pedido,\
-  **ENTONCES** se identifica qué debe corregirse y se impide emitirlo con datos no autorizados.
+CA-01 — Crear un borrador a partir de una orden anterior
+
+Dado que existe una orden anterior y la persona puede comprar al proveedor vigente,
+
+Cuando usa la orden como base de un nuevo pedido,
+
+Entonces el sistema crea un borrador editable. La orden anterior y las existencias no cambian, y el borrador no hereda el estado de recepción.
+
+CA-02 — Bloquear un pedido con un producto o proveedor no habilitado
+
+Dado que el borrador incluye un producto inactivo o un proveedor que ya no se puede seleccionar,
+
+Cuando la persona intenta continuar con el pedido,
+
+Entonces el sistema identifica el producto o proveedor que debe corregir y no emite el pedido con esos datos.
 
 **Bloqueada por:** HU-COM-03
 **Relacionada con:** HU-COM-05, HU-COM-07
@@ -1359,12 +2247,29 @@ Que el Cajero y el Supervisor registren ventas correctas, cobren por cualquier m
 
 **Criterios de aceptación**
 
-- CA-01 — **DADO** que el Cajero tiene sucursal, terminal y turno autorizados con caja abierta,\
-  **CUANDO** abre POS,\
-  **ENTONCES** se muestran los datos de la operación y puede preparar una venta en ese ámbito.
-- CA-02 — **DADO** que la caja requerida está cerrada, el turno no está habilitado o la caja es ajena,\
-  **CUANDO** intenta confirmar la venta,\
-  **ENTONCES** el sistema explica el requisito y no registra operación.
+CA-01 — Preparar una venta con caja abierta
+
+Dado que el Cajero tiene una sucursal, un terminal y un turno autorizados y la caja está abierta,
+
+Cuando abre el Punto de Venta (POS),
+
+Entonces el sistema muestra la sucursal, el terminal y el turno activos y permite preparar una venta dentro de esa asignación.
+
+CA-02 — Impedir una venta con la caja cerrada o el turno inactivo
+
+Dado que la caja requerida está cerrada o el turno no está habilitado,
+
+Cuando el Cajero intenta confirmar la venta,
+
+Entonces el sistema indica qué requisito falta y no registra la operación.
+
+CA-03 — Impedir una venta en una caja ajena
+
+Dado que la caja no está asignada al Cajero,
+
+Cuando el Cajero intenta confirmar la venta,
+
+Entonces el sistema informa que carece de acceso a esa caja y no registra la operación.
 
 **Bloqueada por:** HU-CAJ-01
 **Relacionada con:** HU-CAJ-04
@@ -1376,21 +2281,53 @@ Que el Cajero y el Supervisor registren ventas correctas, cobren por cualquier m
 
 **Criterios de aceptación**
 
-- CA-01 — **DADO** que el precio final unitario es $1.500 en A y $1.700 en B, y A tiene al menos tres unidades disponibles,\
-  **CUANDO** el Cajero de A busca el artículo por nombre o código, añade dos unidades y cambia la cantidad a tres,\
-  **ENTONCES** el carrito muestra el precio de A y cambia el total de $3.000 a $4.500, sin registrar salida de inventario.
-- CA-02 — **DADO** que un descuento autorizado o un tratamiento tributario vigente afecta la venta,\
-  **CUANDO** el Cajero cambia la cantidad,\
-  **ENTONCES** el carrito recalcula los importes de línea y el total con las reglas aplicables y presenta el nuevo importe antes de cobrar.
-- CA-03 — **DADO** que la cantidad solicitada supera la disponibilidad de la sucursal,\
-  **CUANDO** el Cajero valida el carrito,\
-  **ENTONCES** el sistema identifica el artículo y la cantidad disponible y permite corregir el carrito. HU-POS-08 describe el caso de excepción de stock.
-- CA-04 — **DADO** que el Cajero carece de permiso para modificar precios,\
-  **CUANDO** intenta sobrescribir el precio de una línea,\
-  **ENTONCES** el sistema rechaza el cambio y conserva el precio autorizado.
-- CA-05 — **DADO** que el precio mostrado difiere del que resulta de la política vigente para esa operación,\
-  **CUANDO** el Cajero intenta confirmar el cobro,\
-  **ENTONCES** el sistema presenta el importe aplicable para revisión y evita cobrar el importe desactualizado sin confirmación.
+CA-01 — Añadir un producto con el precio de la sucursal
+
+Dado que el precio final por unidad es $1.500 en la sucursal A y $1.700 en la sucursal B. La sucursal A tiene al menos tres unidades,
+
+Cuando el Cajero de la sucursal A busca el artículo por nombre o código y añade dos unidades,
+
+Entonces el carrito usa el precio de $1.500 de la sucursal A y muestra un total de $3.000. Las existencias aún no disminuyen.
+
+CA-02 — Recalcular el total al cambiar la cantidad
+
+Dado que el carrito tiene dos unidades de $1.500 de la sucursal A por un total de $3.000 y queda al menos una unidad más disponible,
+
+Cuando el Cajero aumenta la cantidad a tres,
+
+Entonces el carrito mantiene el precio unitario de la sucursal A y cambia el total a $4.500 sin registrar una salida de inventario.
+
+CA-03 — Recalcular una venta con descuento o impuestos
+
+Dado que la venta tiene un descuento autorizado o está sujeta a un tratamiento tributario vigente,
+
+Cuando el Cajero cambia la cantidad de un artículo,
+
+Entonces el carrito vuelve a calcular el importe de cada línea y el total con el descuento o tratamiento tributario vigente. El Cajero ve el nuevo importe antes de cobrar.
+
+CA-04 — Avisar que la cantidad supera las existencias
+
+Dado que el carrito pide más unidades de las que hay disponibles en la sucursal,
+
+Cuando el Cajero valida el carrito,
+
+Entonces el sistema identifica el artículo y muestra cuántas unidades están disponibles. El Cajero puede corregir la cantidad. HU-POS-08 describe la excepción de stock.
+
+CA-05 — Impedir que el Cajero cambie un precio sin permiso
+
+Dado que el Cajero carece de permiso para modificar precios,
+
+Cuando intenta reemplazar el precio de un artículo del carrito,
+
+Entonces el sistema rechaza el cambio y conserva el precio autorizado.
+
+CA-06 — Mostrar el importe actualizado antes de cobrar
+
+Dado que el precio del carrito difiere del que determina la política vigente para esa venta,
+
+Cuando el Cajero intenta confirmar el cobro,
+
+Entonces el sistema muestra el importe que debe revisar y no cobra el importe desactualizado sin confirmación.
 
 **Bloqueada por:** HU-POS-01, HU-INV-01
 **Relacionada con:** HU-POS-13
@@ -1402,15 +2339,29 @@ Que el Cajero y el Supervisor registren ventas correctas, cobren por cualquier m
 
 **Criterios de aceptación**
 
-- CA-01 — **DADO** que el total es $1.300 y el turno está habilitado,\
-  **CUANDO** el Cajero confirma $2.000 recibidos en efectivo,\
-  **ENTONCES** se muestra vuelto de $700, el turno suma $1.300 y la venta y la salida de stock se registran una sola vez.
-- CA-02 — **DADO** que se intenta un pago íntegro de $1.300 con solo $1.200,\
-  **CUANDO** el Cajero confirma,\
-  **ENTONCES** se informa el faltante de $100 y no se registra cobro, venta ni salida.
-- CA-03 — **DADO** que el cobro fue confirmado pero se perdió la respuesta,\
-  **CUANDO** se reenvía la misma operación,\
-  **ENTONCES** se recupera la misma referencia sin duplicar cobro ni movimiento.
+CA-01 — Cobrar en efectivo y mostrar el vuelto
+
+Dado que la venta cuesta $1.300 y el turno está habilitado,
+
+Cuando el Cajero confirma que recibió $2.000 en efectivo,
+
+Entonces el sistema muestra $700 de vuelto y suma $1.300 al efectivo del turno. Registra la venta y la salida de inventario una sola vez.
+
+CA-02 — Avisar que el efectivo no alcanza
+
+Dado que el cliente entrega $1.200 para pagar por completo una venta de $1.300,
+
+Cuando el Cajero intenta confirmar el cobro,
+
+Entonces el sistema avisa que faltan $100 y no registra el cobro, la venta ni la salida de inventario.
+
+CA-03 — Recuperar la referencia de un cobro confirmado
+
+Dado que el cobro fue confirmado, pero el Cajero no recibió la respuesta,
+
+Cuando vuelve a enviar la misma operación,
+
+Entonces el sistema devuelve la referencia original sin duplicar el cobro ni el movimiento.
 
 **Bloqueada por:** HU-POS-02
 **Relacionada con:** HU-CAJ-02, HU-POS-04
@@ -1422,15 +2373,37 @@ Que el Cajero y el Supervisor registren ventas correctas, cobren por cualquier m
 
 **Criterios de aceptación**
 
-- CA-01 — **DADO** que la operación con tarjeta tiene un rechazo definitivo,\
-  **CUANDO** se registra la respuesta,\
-  **ENTONCES** el intento queda rechazado, el carrito sigue disponible y no se registra venta pagada, salida de stock ni ingreso de efectivo.
-- CA-02 — **DADO** que el medio confirma el importe con una referencia única,\
-  **CUANDO** se procesa esa respuesta incluso si vuelve a llegar,\
-  **ENTONCES** la venta queda vinculada una vez al cobro y la caja de efectivo conserva su saldo.
-- CA-03 — **DADO** que el medio aún no confirma el resultado,\
-  **CUANDO** el Cajero consulta la operación,\
-  **ENTONCES** el cobro figura pendiente hasta su conciliación.
+CA-01 — Registrar el rechazo definitivo de una tarjeta
+
+Dado que el medio de pago rechazó definitivamente la operación con tarjeta,
+
+Cuando el sistema recibe la respuesta de rechazo,
+
+Entonces el intento figura como rechazado y el carrito sigue disponible. No se registra una venta pagada, una salida de inventario ni un ingreso de efectivo.
+
+CA-02 — Vincular un cobro confirmado con tarjeta
+
+Dado que el medio de pago confirma el importe con una referencia única,
+
+Cuando el sistema recibe la confirmación,
+
+Entonces el cobro queda vinculado a la venta y el saldo de efectivo de la caja permanece igual.
+
+CA-03 — Recibir de nuevo la confirmación de la tarjeta
+
+Dado que la venta ya tiene vinculado el cobro confirmado con esa referencia,
+
+Cuando el medio de pago reenvía la misma confirmación,
+
+Entonces el sistema conserva un solo cobro vinculado y no altera el saldo de efectivo de la caja.
+
+CA-04 — Consultar un pago aún pendiente
+
+Dado que el medio de pago todavía no confirma el resultado,
+
+Cuando el Cajero consulta la operación,
+
+Entonces el cobro aparece pendiente hasta que se compruebe su resultado.
 
 **Bloqueada por:** HU-POS-02
 **Relacionada con:** HU-CAJ-08, HU-CFG-01, HU-POS-03
@@ -1442,12 +2415,21 @@ Que el Cajero y el Supervisor registren ventas correctas, cobren por cualquier m
 
 **Criterios de aceptación**
 
-- CA-01 — **DADO** que una venta por $10.000 contempla $4.000 netos en efectivo y $6.000 por transferencia habilitada,\
-  **CUANDO** ambos componentes se confirman con evidencia aplicable,\
-  **ENTONCES** la venta queda pagada con desglose de ambos importes y el efectivo del turno suma solo $4.000.
-- CA-02 — **DADO** que la transferencia aún no se verificó o la suma no cubre el total,\
-  **CUANDO** se intenta cerrar la operación como pagada,\
-  **ENTONCES** se conservan los estados e importes realmente registrados y no se declara pagada la venta.
+CA-01 — Confirmar un pago con efectivo y transferencia
+
+Dado que una venta de $10.000 se paga con $4.000 netos en efectivo y $6.000 por un medio de transferencia habilitado,
+
+Cuando el Cajero confirma ambos pagos con la evidencia exigida para cada medio,
+
+Entonces la venta queda pagada y muestra cuánto se recibió por cada medio. El efectivo del turno aumenta solo en $4.000.
+
+CA-02 — Impedir el cierre con un pago incompleto o sin verificar
+
+Dado que la transferencia aún no se verificó o las cantidades confirmadas no cubren el total,
+
+Cuando el Cajero intenta marcar la venta como pagada,
+
+Entonces el sistema conserva el importe y el estado registrados para cada medio y no muestra la venta como pagada.
 
 **Bloqueada por:** HU-POS-03
 **Relacionada con:** HU-POS-04, HU-POS-10
@@ -1459,15 +2441,29 @@ Que el Cajero y el Supervisor registren ventas correctas, cobren por cualquier m
 
 **Criterios de aceptación**
 
-- CA-01 — **DADO** que el descuento requiere autorización según la política,\
-  **CUANDO** el Cajero lo solicita sobre un carrito identificado,\
-  **ENTONCES** el responsable autorizado puede revisar alcance, carrito y descuento y el total anterior se conserva hasta la aprobación.
-- CA-02 — **DADO** que se aprueba un descuento vigente para ese carrito y se confirma la venta sin cambios,\
-  **CUANDO** se aplica el descuento,\
-  **ENTONCES** se registra una única aplicación y su aprobador.
-- CA-03 — **DADO** que se rechaza, vence o cambian productos, cantidades o total aprobado,\
-  **CUANDO** se intenta usar la decisión anterior,\
-  **ENTONCES** se impide aplicarla y se requiere una nueva validación.
+CA-01 — Solicitar autorización para un descuento
+
+Dado que la política exige aprobar el descuento y el carrito está identificado,
+
+Cuando el Cajero envía la solicitud,
+
+Entonces la persona autorizada puede revisar el ámbito, el carrito y el descuento solicitado. El carrito conserva su total anterior hasta la aprobación.
+
+CA-02 — Aplicar un descuento aprobado al carrito original
+
+Dado que la aprobación para ese carrito está vigente y la venta conserva los datos aprobados,
+
+Cuando el Cajero confirma la venta con el descuento,
+
+Entonces el sistema registra una sola aplicación del descuento e identifica quién lo aprobó.
+
+CA-03 — Bloquear un descuento que ya no está autorizado
+
+Dado que el descuento fue rechazado, la aprobación venció o cambiaron los productos, las cantidades o el total aprobado,
+
+Cuando el Cajero intenta aplicar la decisión anterior,
+
+Entonces el sistema bloquea el descuento y exige una nueva validación.
 
 **Bloqueada por:** HU-POS-02
 **Relacionada con:** HU-AUT-05, HU-POS-07
@@ -1479,12 +2475,21 @@ Que el Cajero y el Supervisor registren ventas correctas, cobren por cualquier m
 
 **Criterios de aceptación**
 
-- CA-01 — **DADO** que el cliente tiene $3.000 de deuda, límite de $10.000 y una venta elegible de $5.000,\
-  **CUANDO** el Cajero confirma el fiado conforme a la política,\
-  **ENTONCES** se registra una venta a crédito y un cargo del cliente, que queda debiendo $8.000 sin ingreso de efectivo.
-- CA-02 — **DADO** que el cliente no está identificado, supera el límite autorizado o se reutiliza una aprobación de otra venta,\
-  **CUANDO** se intenta cobrar a fiado,\
-  **ENTONCES** no se registra la venta a crédito ni se modifica la deuda.
+CA-01 — Registrar una venta a fiado dentro del límite
+
+Dado que el cliente debe $3.000, su límite es $10.000 y la compra de $5.000 cumple la política de fiado,
+
+Cuando el Cajero confirma la venta a crédito,
+
+Entonces el sistema registra la venta y un cargo en la cuenta del cliente. La deuda sube a $8.000 y la caja no recibe efectivo.
+
+CA-02 — Impedir un fiado que no cumple las condiciones
+
+Dado que el cliente no está identificado, el importe supera el límite autorizado o la aprobación pertenece a otra venta,
+
+Cuando el Cajero intenta confirmar la venta a fiado,
+
+Entonces el sistema no registra la venta a crédito y la deuda no cambia.
 
 **Bloqueada por:** HU-POS-02, HU-FIA-01
 **Relacionada con:** HU-AUT-05, HU-FIA-02, HU-FIA-05, HU-POS-06
@@ -1496,12 +2501,21 @@ Que el Cajero y el Supervisor registren ventas correctas, cobren por cualquier m
 
 **Criterios de aceptación**
 
-- CA-01 — **DADO** que el carrito pide 3 unidades y quedan 2 disponibles en la sucursal,\
-  **CUANDO** se intenta confirmar sin una excepción aplicable,\
-  **ENTONCES** se identifica el producto y la disponibilidad real y se conserva el carrito para corregirlo sin generar cobro ni stock negativo.
-- CA-02 — **DADO** que dos carritos compiten por la última unidad,\
-  **CUANDO** se confirman sin una excepción autorizada,\
-  **ENTONCES** solo uno puede descontar la unidad y el otro recibe un resultado de disponibilidad insuficiente.
+CA-01 — Avisar que faltan unidades al confirmar la venta
+
+Dado que el carrito pide 3 unidades, pero la sucursal solo tiene 2 disponibles y no hay una excepción autorizada,
+
+Cuando el Cajero intenta confirmar la venta,
+
+Entonces el sistema identifica el artículo, muestra las 2 unidades disponibles y conserva el carrito para corregirlo. No genera un cobro ni deja existencias negativas.
+
+CA-02 — Resolver la venta simultánea de la última unidad
+
+Dado que dos carritos incluyen la última unidad disponible y ninguno tiene una excepción aprobada,
+
+Cuando los Cajeros confirman las dos ventas,
+
+Entonces solo una venta puede descontar la unidad. El otro Cajero recibe un aviso de existencias insuficientes.
 
 **Bloqueada por:** HU-POS-02
 **Relacionada con:** HU-INV-01, HU-POS-09
@@ -1513,12 +2527,29 @@ Que el Cajero y el Supervisor registren ventas correctas, cobren por cualquier m
 
 **Criterios de aceptación**
 
-- CA-01 — **DADO** que hay un carrito sin cobros ni venta confirmada,\
-  **CUANDO** el Cajero solicita cancelarlo y confirma después de la advertencia,\
-  **ENTONCES** se descarta el carrito, puede iniciar otro y no se registran venta, anulación, documento ni deuda.
-- CA-02 — **DADO** que la persona cancela la advertencia o existe un pago ya iniciado,\
-  **CUANDO** intenta abandonar la operación,\
-  **ENTONCES** se conserva el carrito al cancelar la advertencia y un pago iniciado se tramita según su estado antes de declarar descartada la operación.
+CA-01 — Descartar un carrito sin pago
+
+Dado que el carrito no tiene cobros ni una venta confirmada y el Cajero ya recibió la advertencia de cancelación,
+
+Cuando el Cajero confirma que quiere descartarlo,
+
+Entonces el sistema elimina el carrito pendiente y permite iniciar otro. No registra una venta, anulación, documento ni deuda.
+
+CA-02 — Mantener el carrito si el Cajero decide continuar
+
+Dado que el sistema advierte que el carrito está por descartarse,
+
+Cuando el Cajero cancela la salida,
+
+Entonces el carrito se mantiene disponible.
+
+CA-03 — Revisar el pago antes de descartar una operación
+
+Dado que ya se inició un pago para el carrito,
+
+Cuando el Cajero intenta abandonar la operación,
+
+Entonces el sistema tramita el pago según su estado antes de presentar la operación como descartada.
 
 **Bloqueada por:** HU-POS-02
 **Relacionada con:** HU-ACC-05, HU-POS-08
@@ -1530,12 +2561,29 @@ Que el Cajero y el Supervisor registren ventas correctas, cobren por cualquier m
 
 **Criterios de aceptación**
 
-- CA-01 — **DADO** que el pago está confirmado pero la emisión documental falla,\
-  **CUANDO** se consulta la venta,\
-  **ENTONCES** se muestran por separado la venta, el cobro confirmado y el estado documental con acción de seguimiento, manteniendo un solo cobro.
-- CA-02 — **DADO** que el pago está rechazado o el documento sigue pendiente,\
-  **CUANDO** se consulta el estado correspondiente,\
-  **ENTONCES** no se muestra la venta como pagada por el rechazo ni se declara emitido un documento sin evidencia, y se identifica al contribuyente de la sucursal.
+CA-01 — Consultar una venta cobrada con emisión fallida
+
+Dado que el pago está confirmado, pero falló la emisión del documento,
+
+Cuando la persona consulta la venta,
+
+Entonces la vista separa el estado de la venta, el cobro confirmado y el fallo de emisión. Ofrece una forma de dar seguimiento al documento y conserva un solo cobro.
+
+CA-02 — Consultar una venta con un pago rechazado
+
+Dado que el medio de pago rechazó el cobro,
+
+Cuando la persona consulta el estado de la venta,
+
+Entonces la venta no figura como pagada y se identifica al contribuyente de la sucursal.
+
+CA-03 — Consultar un documento sin confirmación de emisión
+
+Dado que el documento de venta sigue pendiente,
+
+Cuando la persona consulta su estado,
+
+Entonces el sistema identifica al contribuyente de la sucursal y no muestra el documento como emitido sin evidencia.
 
 **Bloqueada por:** HU-POS-03
 **Relacionada con:** HU-POS-05
@@ -1547,12 +2595,29 @@ Que el Cajero y el Supervisor registren ventas correctas, cobren por cualquier m
 
 **Criterios de aceptación**
 
-- CA-01 — **DADO** que hay ventas y correcciones en distintas sucursales y fechas,\
-  **CUANDO** un usuario con alcance acotado filtra el historial,\
-  **ENTONCES** los resultados coinciden con los filtros autorizados y el detalle muestra actor, importe, referencias reales y correcciones vinculadas.
-- CA-02 — **DADO** que se intenta abrir una venta ajena o se navega un detalle permitido,\
-  **CUANDO** se procesa la consulta,\
-  **ENTONCES** se bloquea el acceso ajeno y consultar no modifica la venta.
+CA-01 — Filtrar ventas y consultar sus correcciones
+
+Dado que hay ventas y correcciones en distintas fechas y sucursales y la persona solo puede consultar parte de ellas,
+
+Cuando la persona filtra el historial y abre una venta autorizada,
+
+Entonces la lista respeta los filtros y sus permisos. El detalle muestra quién registró la venta, su importe, las referencias que existen y las correcciones vinculadas.
+
+CA-02 — Bloquear un detalle de venta ajeno
+
+Dado que la venta está fuera del ámbito de la persona,
+
+Cuando intenta abrir su detalle,
+
+Entonces el sistema deniega el acceso.
+
+CA-03 — Consultar una venta sin modificarla
+
+Dado que la persona tiene permiso para consultar la venta,
+
+Cuando abre el detalle,
+
+Entonces la consulta no cambia sus datos ni su estado.
 
 **Bloqueada por:** HU-POS-03
 **Relacionada con:** HU-DEV-01, HU-DEV-06
@@ -1564,12 +2629,29 @@ Que el Cajero y el Supervisor registren ventas correctas, cobren por cualquier m
 
 **Criterios de aceptación**
 
-- CA-01 — **DADO** que un Supervisor tiene asignada una caja de su sucursal y el turno está habilitado,\
-  **CUANDO** confirma una venta válida,\
-  **ENTONCES** la operación se registra a su nombre y con su función, aplicando las validaciones de stock, importe, pago y excepciones.
-- CA-02 — **DADO** que la caja es ajena, el turno no está habilitado o falta autorización para una excepción,\
-  **CUANDO** intenta completar la operación,\
-  **ENTONCES** se deniega la acción sin venta ni movimiento.
+CA-01 — Registrar una venta a nombre del Supervisor
+
+Dado que el Supervisor tiene una caja asignada en su sucursal y el turno está habilitado,
+
+Cuando confirma una venta válida,
+
+Entonces el sistema verifica las existencias, el importe, el pago y las autorizaciones de excepción. Registra la venta a nombre del Supervisor y con su función.
+
+CA-02 — Impedir una venta en una caja ajena o en un turno inactivo
+
+Dado que la caja no está asignada al Supervisor o el turno no está habilitado,
+
+Cuando intenta completar la venta,
+
+Entonces el sistema indica qué caja o turno no está habilitado y no registra una venta ni un movimiento.
+
+CA-03 — Impedir una venta con una excepción sin autorizar
+
+Dado que la venta requiere una excepción y el Supervisor no cuenta con la autorización,
+
+Cuando intenta completarla,
+
+Entonces el sistema indica que falta autorización y no registra una venta ni un movimiento.
 
 **Bloqueada por:** HU-POS-03
 **Relacionada con:** HU-CAJ-07, HU-CAJ-08
@@ -1581,12 +2663,21 @@ Que el Cajero y el Supervisor registren ventas correctas, cobren por cualquier m
 
 **Criterios de aceptación**
 
-- CA-01 — **DADO** que un Cajero puede consultar artículos del local,\
-  **CUANDO** busca un código o nombre sin abrir una venta,\
-  **ENTONCES** ve la disponibilidad y el precio permitidos de su sucursal, sin costos fuera de su permiso ni modificación de carrito o stock.
-- CA-02 — **DADO** que el producto no existe en el catálogo autorizado,\
-  **CUANDO** realiza la búsqueda,\
-  **ENTONCES** se informa que no hay coincidencia y no se crea un artículo.
+CA-01 — Consultar precio y existencias sin abrir una venta
+
+Dado que el Cajero puede consultar productos de su sucursal,
+
+Cuando busca un artículo por código o nombre sin abrir una venta,
+
+Entonces el sistema muestra la disponibilidad y el precio que el Cajero puede consultar en su local. No muestra costos fuera de su permiso ni cambia el carrito o las existencias.
+
+CA-02 — Buscar un producto que no está en el catálogo del Cajero
+
+Dado que el producto no está en el catálogo que el Cajero tiene autorizado,
+
+Cuando el Cajero realiza la búsqueda,
+
+Entonces el sistema informa que no encontró coincidencias y no crea un producto.
 
 **Bloqueada por:** HU-INV-01
 **Relacionada con:** HU-POS-02, HU-POS-14
@@ -1598,12 +2689,29 @@ Que el Cajero y el Supervisor registren ventas correctas, cobren por cualquier m
 
 **Criterios de aceptación**
 
-- CA-01 — **DADO** que el Cajero tiene ventas propias y hay ventas de terceros fuera de su alcance,\
-  **CUANDO** consulta su historial o intenta abrir un detalle ajeno,\
-  **ENTONCES** solo obtiene los registros autorizados y puede distinguir venta, pago y documento.
-- CA-02 — **DADO** que su permiso es de consulta,\
-  **CUANDO** intenta devolver o corregir una de sus ventas,\
-  **ENTONCES** la modificación se deniega y se conservan los estados previos.
+CA-01 — Consultar el historial de ventas propias
+
+Dado que el Cajero tiene ventas propias y existen ventas de otras personas fuera de su alcance,
+
+Cuando consulta su historial,
+
+Entonces el sistema muestra solo los registros que tiene autorizados. Permite distinguir el estado de la venta, el pago y el documento.
+
+CA-02 — Intentar consultar una venta ajena
+
+Dado que el Cajero carece de acceso a una venta de otra persona,
+
+Cuando intenta abrir su detalle,
+
+Entonces el sistema deniega el acceso y no muestra el registro ajeno.
+
+CA-03 — Impedir una devolución con permiso de consulta
+
+Dado que el Cajero solo tiene permiso para consultar sus ventas,
+
+Cuando intenta devolver o corregir una de ellas,
+
+Entonces el sistema deniega la modificación y conserva el estado de la operación.
 
 **Bloqueada por:** HU-POS-11
 **Relacionada con:** HU-POS-13
@@ -1615,12 +2723,29 @@ Que el Cajero y el Supervisor registren ventas correctas, cobren por cualquier m
 
 **Criterios de aceptación**
 
-- CA-01 — **DADO** que la venta está registrada y el documento espera confirmación,\
-  **CUANDO** el Cajero consulta su estado,\
-  **ENTONCES** se muestra el seguimiento vinculado a esa venta sin presentar un folio oficial anticipado ni repetir el cobro.
-- CA-02 — **DADO** que el emisor confirma y reenvía la respuesta de esa misma emisión,\
-  **CUANDO** se procesa el resultado,\
-  **ENTONCES** el documento se muestra emitido con una sola referencia asociada a la venta.
+CA-01 — Dar seguimiento a un documento pendiente
+
+Dado que la venta está registrada y aún falta confirmar la emisión del documento,
+
+Cuando el Cajero consulta el documento,
+
+Entonces el sistema muestra el seguimiento vinculado a la venta. No muestra un folio oficial antes de la confirmación ni repite el cobro.
+
+CA-02 — Mostrar el documento emitido
+
+Dado que el emisor confirma la emisión del documento,
+
+Cuando el sistema recibe la confirmación,
+
+Entonces el documento figura como emitido con una referencia vinculada a la venta.
+
+CA-03 — Recibir de nuevo la confirmación de emisión
+
+Dado que ese documento ya figura como emitido para la venta,
+
+Cuando el emisor reenvía la misma respuesta,
+
+Entonces el sistema conserva una sola referencia del documento para esa venta.
 
 **Bloqueada por:** HU-POS-10, HU-CFG-02
 **Relacionada con:** —
@@ -1646,12 +2771,21 @@ Que una venta pueda corregirse con autorización, reintegro y efecto exacto sobr
 
 **Criterios de aceptación**
 
-- CA-01 — **DADO** que existe una venta verificable en el ámbito del Cajero,\
-  **CUANDO** solicita devolver líneas o unidades con un motivo,\
-  **ENTONCES** la solicitud queda pendiente, vinculada a la venta y dirigida a un responsable autorizado, sin cambios de dinero ni stock.
-- CA-02 — **DADO** que no existe una venta original válida o la cantidad supera lo devolvible,\
-  **CUANDO** se intenta enviar la solicitud,\
-  **ENTONCES** el sistema informa qué debe corregirse y no se registra un reintegro.
+CA-01 — Solicitar una devolución sin ejecutarla
+
+Dado que el Cajero tiene acceso a una venta original que puede identificarse,
+
+Cuando indica las líneas o unidades que quiere devolver y envía la solicitud con un motivo,
+
+Entonces la solicitud queda pendiente, vinculada a la venta y dirigida a una persona autorizada. El dinero y las existencias no cambian.
+
+CA-02 — Rechazar una solicitud sin una venta válida o por exceso de unidades
+
+Dado que no hay una venta original válida o la cantidad solicitada supera las unidades que se pueden devolver,
+
+Cuando el Cajero envía la solicitud,
+
+Entonces el sistema indica qué debe corregir y no registra un reintegro.
 
 **Bloqueada por:** HU-POS-03
 **Relacionada con:** HU-POS-11
@@ -1663,18 +2797,37 @@ Que una venta pueda corregirse con autorización, reintegro y efecto exacto sobr
 
 **Criterios de aceptación**
 
-- CA-01 — **DADO** que la solicitud identifica la venta, las unidades y el importe, y está dentro de las facultades del Supervisor,\
-  **CUANDO** el Supervisor aprueba con motivo,\
-  **ENTONCES** queda registrada una aprobación para esa devolución, vinculada al actor y la fecha y aplicable a una sola ejecución. Caja, stock y venta quedan intactos hasta ejecutar.
-- CA-02 — **DADO** que la solicitud está dentro de las facultades del Supervisor,\
-  **CUANDO** el Supervisor la rechaza con motivo,\
-  **ENTONCES** queda registrado el rechazo y se conservan la venta, el efectivo y las existencias.
-- CA-03 — **DADO** que la solicitud supera la facultad del Supervisor y la política permite escalarla,\
-  **CUANDO** el Supervisor la deriva,\
-  **ENTONCES** el responsable autorizado recibe la solicitud con su historial y la derivación no concede una aprobación ni ejecuta la devolución.
-- CA-04 — **DADO** que la solicitud pertenece a otra caja fuera del alcance del Supervisor,\
-  **CUANDO** intenta aprobarla,\
-  **ENTONCES** se deniega el cambio y la solicitud conserva su estado.
+CA-01 — Aprobar una devolución dentro del ámbito asignado
+
+Dado que la solicitud identifica la venta, las unidades y el importe, y el Supervisor está autorizado a resolverla,
+
+Cuando el Supervisor la aprueba e indica el motivo,
+
+Entonces el sistema registra quién aprobó, cuándo y con qué motivo. La aprobación solo permite ejecutar esa devolución una vez. La caja, las existencias y la venta no cambian hasta la ejecución.
+
+CA-02 — Registrar el rechazo de una devolución
+
+Dado que el Supervisor tiene permiso para resolver la solicitud,
+
+Cuando la rechaza e indica el motivo,
+
+Entonces el sistema registra el rechazo y mantiene la venta, el efectivo y las existencias.
+
+CA-03 — Derivar una devolución a otra persona autorizada
+
+Dado que la solicitud supera las facultades del Supervisor y la política permite derivarla,
+
+Cuando el Supervisor deriva la solicitud,
+
+Entonces la persona autorizada recibe la solicitud con su historial. Derivarla no la aprueba ni ejecuta la devolución.
+
+CA-04 — Rechazar una aprobación fuera de la caja asignada
+
+Dado que la solicitud pertenece a una caja fuera del alcance del Supervisor,
+
+Cuando intenta aprobarla,
+
+Entonces el sistema rechaza la aprobación y la solicitud conserva su estado anterior.
 
 **Bloqueada por:** HU-DEV-01, HU-AUT-02
 **Relacionada con:** HU-AUT-04, HU-DEV-06
@@ -1686,12 +2839,21 @@ Que una venta pueda corregirse con autorización, reintegro y efecto exacto sobr
 
 **Criterios de aceptación**
 
-- CA-01 — **DADO** que una venta pagada de dos unidades se devuelve completa con permiso y solo una unidad está apta para vender,\
-  **CUANDO** se confirma la devolución,\
-  **ENTONCES** se registra un ajuste por el importe efectivamente cobrado, solo una unidad vuelve al stock vendible y el reporte neto refleja la corrección sin borrar la venta.
-- CA-02 — **DADO** que corresponde corrección documental,\
-  **CUANDO** se consulta la devolución,\
-  **ENTONCES** se muestra el vínculo con el documento original y la emisión solo figura confirmada cuando existe evidencia del emisor.
+CA-01 — Registrar una devolución total con una unidad no apta
+
+Dado que la venta de dos unidades fue pagada, la devolución total está autorizada y solo una unidad se puede volver a vender,
+
+Cuando la persona autorizada confirma la devolución,
+
+Entonces el sistema registra un ajuste por el importe efectivamente cobrado. Solo vuelve al inventario vendible la unidad apta. El reporte neto refleja la corrección y el historial conserva la venta original.
+
+CA-02 — Consultar la corrección del documento original
+
+Dado que la devolución requiere una corrección del documento de venta,
+
+Cuando la persona consulta el detalle de la devolución,
+
+Entonces puede ver el vínculo con el documento original. La emisión figura confirmada solo si hay evidencia del emisor.
 
 **Bloqueada por:** HU-DEV-02
 **Relacionada con:** HU-DEV-05
@@ -1703,12 +2865,29 @@ Que una venta pueda corregirse con autorización, reintegro y efecto exacto sobr
 
 **Criterios de aceptación**
 
-- CA-01 — **DADO** que se vendieron dos unidades a $1.000 netos cada una y hay autorización para devolver una,\
-  **CUANDO** se confirma la devolución parcial,\
-  **ENTONCES** se registra el ajuste por $1.000 y el reintegro conserva su medio y estado, queda una unidad devolvible y el stock vendible suma una solo si está apta.
-- CA-02 — **DADO** que queda una unidad devolvible o ya se confirmó la misma devolución,\
-  **CUANDO** se intenta devolver dos o se reenvía la confirmación,\
-  **ENTONCES** el exceso se rechaza y ningún reenvío duplica el reintegro ni la reposición.
+CA-01 — Devolver una unidad de una venta de dos
+
+Dado que se vendieron dos unidades a $1.000 netos cada una y hay autorización para devolver una,
+
+Cuando la persona autorizada confirma la devolución parcial,
+
+Entonces el sistema registra el ajuste de $1.000 y conserva el medio y el estado del reintegro. Queda una unidad que se puede devolver. La unidad devuelta solo vuelve al inventario vendible si está apta.
+
+CA-02 — Rechazar una devolución superior a la cantidad restante
+
+Dado que solo queda una unidad que se puede devolver,
+
+Cuando la persona intenta devolver dos,
+
+Entonces el sistema rechaza la cantidad que supera lo disponible para devolución.
+
+CA-03 — Reenviar una devolución parcial ya confirmada
+
+Dado que la devolución parcial ya fue confirmada,
+
+Cuando la persona reenvía la confirmación,
+
+Entonces el sistema no vuelve a registrar el reintegro ni la reposición.
 
 **Bloqueada por:** HU-DEV-02
 **Relacionada con:** —
@@ -1720,18 +2899,45 @@ Que una venta pueda corregirse con autorización, reintegro y efecto exacto sobr
 
 **Criterios de aceptación**
 
-- CA-01 — **DADO** que la venta identificada es elegible según sus estados de pago y documento y el Supervisor tiene las autorizaciones aplicables,\
-  **CUANDO** confirma la anulación,\
-  **ENTONCES** se registra una anulación vinculada a la venta, con motivo, actor y fecha. La venta original y su historial se conservan y el ajuste no se clasifica como devolución.
-- CA-02 — **DADO** que la anulación aprobada tiene efectos sobre dinero, existencias o documentos según la política acordada,\
-  **CUANDO** se ejecuta o se reenvía la misma confirmación,\
-  **ENTONCES** se conserva un solo registro de anulación y se muestran los efectos aplicables con su estado y referencia, sin duplicar movimientos ni mostrar un reintegro o corrección documental como confirmado antes de contar con evidencia.
-- CA-03 — **DADO** que la política exige autorización para esa anulación y falta una aprobación vigente para la venta,\
-  **CUANDO** el Supervisor intenta anularla,\
-  **ENTONCES** se rechaza la ejecución y se conservan los estados de la venta, el pago y el documento, así como los movimientos de caja y stock.
-- CA-04 — **DADO** que la venta está fuera de la ventana o de las condiciones aprobadas,\
-  **CUANDO** se intenta anular,\
-  **ENTONCES** se informa la condición que impide la anulación, sin borrar la venta ni convertirla en una devolución.
+CA-01 — Registrar la anulación vinculada a la venta
+
+Dado que la venta está identificada y sus estados de pago y documento permiten anularla. El Supervisor cuenta con las autorizaciones exigidas,
+
+Cuando el Supervisor confirma la anulación,
+
+Entonces el sistema la vincula a la venta y registra el motivo, quién la confirmó y cuándo. Conserva la venta original y su historial. La registra como anulación, no como devolución.
+
+CA-02 — Mostrar los efectos de una anulación
+
+Dado que la anulación está aprobada y, según la política acordada, afecta el dinero, las existencias o los documentos,
+
+Cuando la persona autorizada la ejecuta,
+
+Entonces el sistema guarda un registro de anulación y muestra el estado y la referencia de cada efecto. Un reintegro o una corrección documental solo figuran confirmados si existe evidencia.
+
+CA-03 — Reenviar una anulación ya ejecutada
+
+Dado que el sistema ya registró la anulación y sus efectos sobre el dinero, las existencias o los documentos,
+
+Cuando la persona reenvía la confirmación,
+
+Entonces se conserva una sola anulación con los estados y referencias de sus efectos. No se duplican los movimientos ni se confirma un reintegro o una corrección documental sin evidencia.
+
+CA-04 — Bloquear una anulación sin autorización vigente
+
+Dado que la política exige autorización para anular esa venta y no hay aprobación vigente,
+
+Cuando el Supervisor intenta anularla,
+
+Entonces el sistema rechaza la anulación. La venta, el pago, el documento y los movimientos de caja e inventario quedan intactos.
+
+CA-05 — Explicar por qué una venta no se puede anular
+
+Dado que la venta está fuera del plazo o de las condiciones de anulación aprobadas,
+
+Cuando el Supervisor intenta anularla,
+
+Entonces el sistema explica qué condición lo impide, conserva la venta y no la convierte en una devolución.
 
 **Bloqueada por:** HU-POS-10
 **Relacionada con:** HU-DEV-03, HU-DEV-07
@@ -1743,12 +2949,29 @@ Que una venta pueda corregirse con autorización, reintegro y efecto exacto sobr
 
 **Criterios de aceptación**
 
-- CA-01 — **DADO** que se solicitó un reintegro para una venta identificada en la caja asignada,\
-  **CUANDO** el Supervisor revisa la operación,\
-  **ENTONCES** ve el medio original, lo cobrado, lo ya reintegrado y el saldo elegible, incluidos los efectos permitidos sobre stock.
-- CA-02 — **DADO** que el importe excede el saldo elegible o la operación autorizada ya fue ejecutada,\
-  **CUANDO** se intenta confirmar,\
-  **ENTONCES** se rechaza el exceso o la repetición y una unidad no apta queda fuera del stock vendible.
+CA-01 — Revisar el cobro original y el importe reintegrable
+
+Dado que se solicitó un reintegro para una venta identificada de una caja asignada al Supervisor,
+
+Cuando el Supervisor revisa la operación,
+
+Entonces puede ver el medio de pago original, cuánto se cobró, cuánto ya se reintegró, cuánto todavía puede reintegrarse y los efectos permitidos sobre las existencias.
+
+CA-02 — Rechazar un reintegro superior al saldo disponible
+
+Dado que el importe solicitado supera lo que todavía puede reintegrarse,
+
+Cuando el Supervisor intenta confirmarlo,
+
+Entonces el sistema rechaza el exceso y mantiene fuera del inventario vendible las unidades no aptas.
+
+CA-03 — Impedir que se confirme de nuevo un reintegro
+
+Dado que la operación autorizada ya fue ejecutada,
+
+Cuando el Supervisor intenta confirmarla otra vez,
+
+Entonces el sistema rechaza la repetición y mantiene fuera del inventario vendible las unidades no aptas.
 
 **Bloqueada por:** HU-DEV-01
 **Relacionada con:** HU-DEV-02, HU-DEV-03, HU-DEV-04, HU-POS-11
@@ -1760,15 +2983,29 @@ Que una venta pueda corregirse con autorización, reintegro y efecto exacto sobr
 
 **Criterios de aceptación**
 
-- CA-01 — **DADO** que hay una solicitud de anulación vigente y el responsable tiene alcance y facultad,\
-  **CUANDO** la aprueba,\
-  **ENTONCES** queda una autorización para esa venta y anulación, con actor, fecha y motivo, sin ejecutar aún la corrección.
-- CA-02 — **DADO** que el responsable competente rechaza la solicitud con motivo,\
-  **CUANDO** se registra la decisión,\
-  **ENTONCES** el estado de la solicitud y el historial reflejan el rechazo, sin afectar venta, caja o stock.
-- CA-03 — **DADO** que la solicitud excede la facultad del Supervisor,\
-  **CUANDO** intenta resolverla,\
-  **ENTONCES** se deniega la decisión y el caso puede escalar según la política, sin modificar la venta.
+CA-01 — Autorizar la anulación de una venta concreta
+
+Dado que hay una solicitud vigente y la persona responsable tiene permiso para resolverla en ese ámbito,
+
+Cuando aprueba la solicitud,
+
+Entonces la autorización queda vinculada a esa venta y esa anulación. El sistema registra quién aprobó, cuándo y con qué motivo, sin ejecutar aún la corrección.
+
+CA-02 — Registrar el rechazo de una solicitud de anulación
+
+Dado que la persona responsable tiene permiso para resolver la solicitud,
+
+Cuando la rechaza e indica el motivo,
+
+Entonces la solicitud y su historial muestran el rechazo. La venta, la caja y las existencias quedan intactas.
+
+CA-03 — Denegar una decisión fuera de las facultades del Supervisor
+
+Dado que la solicitud supera las facultades del Supervisor,
+
+Cuando intenta resolverla,
+
+Entonces el sistema deniega la decisión y permite derivar el caso si la política lo contempla. La venta no cambia.
 
 **Bloqueada por:** HU-POS-10, HU-AUT-02
 **Relacionada con:** HU-AUT-04, HU-DEV-05
@@ -1798,12 +3035,21 @@ Que la caja de cada sucursal cuadre, conserve sus turnos y resuelva diferencias 
 
 **Criterios de aceptación**
 
-- CA-01 — **DADO** que la caja está cerrada y el Cajero tiene la asignación y autorización de apertura aplicables,\
-  **CUANDO** confirma un fondo inicial de $20.000,\
-  **ENTONCES** se identifica el nuevo turno, sucursal, caja, responsable, hora y fondo y POS puede operar en ese turno.
-- CA-02 — **DADO** que dos confirmaciones intentan abrir turnos incompatibles en la misma caja,\
-  **CUANDO** se procesan las solicitudes,\
-  **ENTONCES** una sola crea turno y la otra informa que la caja ya está abierta.
+CA-01 — Abrir una caja con fondo inicial
+
+Dado que la caja está cerrada y el Cajero tiene la asignación y la autorización de apertura exigidas,
+
+Cuando confirma la apertura con un fondo de $20.000,
+
+Entonces el sistema identifica el nuevo turno, la sucursal, la caja, la persona responsable, la hora y el fondo. El Punto de Venta queda habilitado para ese turno.
+
+CA-02 — Evitar dos aperturas simultáneas en la misma caja
+
+Dado que hay dos solicitudes incompatibles para abrir turnos en una misma caja,
+
+Cuando se confirman ambas solicitudes,
+
+Entonces solo una crea un turno. La otra recibe el aviso de que la caja ya está abierta.
 
 **Bloqueada por:** HU-ORG-08
 **Relacionada con:** —
@@ -1815,12 +3061,37 @@ Que la caja de cada sucursal cuadre, conserve sus turnos y resuelva diferencias 
 
 **Criterios de aceptación**
 
-- CA-01 — **DADO** que el turno tiene $20.000 esperados,\
-  **CUANDO** el operador autorizado registra ingreso de $5.000 y retiro de $3.000 con los motivos exigidos,\
-  **ENTONCES** el efectivo esperado queda en $22.000 y el historial conserva ambos movimientos, actores y caja, separados de ventas.
-- CA-02 — **DADO** que el importe es negativo, falta un motivo obligatorio o se intenta registrar en otra caja,\
-  **CUANDO** se confirma el movimiento,\
-  **ENTONCES** se rechaza sin afectar los saldos.
+CA-01 — Registrar un ingreso de efectivo
+
+Dado que el turno tiene un efectivo esperado de $20.000 y el operador puede registrar ingresos en esa caja,
+
+Cuando registra un ingreso de $5.000 con el motivo exigido,
+
+Entonces el efectivo esperado sube a $25.000. El historial registra el ingreso, la persona responsable y la caja, separado de las ventas.
+
+CA-02 — Registrar un retiro de efectivo
+
+Dado que el turno tenía $20.000 esperados y ya se registró un ingreso autorizado de $5.000,
+
+Cuando el operador autorizado registra un retiro de $3.000 con el motivo exigido,
+
+Entonces el efectivo esperado queda en $22.000. El historial conserva el ingreso y el retiro, sus responsables y su caja, separados de las ventas.
+
+CA-03 — Rechazar un importe negativo o un movimiento sin motivo obligatorio
+
+Dado que el importe del movimiento es negativo o falta un motivo exigido,
+
+Cuando el operador intenta confirmarlo,
+
+Entonces el sistema rechaza el registro y conserva los saldos de caja.
+
+CA-04 — Bloquear un movimiento en otra caja
+
+Dado que el operador intenta registrar un movimiento en una caja que no le corresponde,
+
+Cuando confirma el movimiento,
+
+Entonces el sistema lo rechaza sin cambiar los saldos.
 
 **Bloqueada por:** HU-CAJ-01
 **Relacionada con:** HU-CAJ-03, HU-POS-03
@@ -1832,12 +3103,21 @@ Que la caja de cada sucursal cuadre, conserve sus turnos y resuelva diferencias 
 
 **Criterios de aceptación**
 
-- CA-01 — **DADO** que se registra un gasto operativo y un retiro personal por $2.000 cada uno desde la misma caja,\
-  **CUANDO** se consultan efectivo y egresos,\
-  **ENTONCES** el efectivo baja $4.000 y solo el gasto operativo reduce el resultado de ese tipo, clasificándose el retiro por separado.
-- CA-02 — **DADO** que un gasto se relaciona con una compra de inventario,\
-  **CUANDO** se registra con su referencia,\
-  **ENTONCES** se puede consultar el vínculo sin generar otra venta ni duplicar el egreso.
+CA-01 — Consultar por separado un gasto y un retiro personal
+
+Dado que se registró un gasto operativo de $2.000 y un retiro personal de $2.000 en la misma caja,
+
+Cuando la persona consulta el efectivo y los egresos,
+
+Entonces el efectivo disminuye en $4.000. Solo los $2.000 del gasto operativo reducen el resultado operativo. El retiro personal se muestra por separado.
+
+CA-02 — Vincular un gasto con su compra de inventario
+
+Dado que un gasto corresponde a una compra de inventario,
+
+Cuando la persona registra el gasto con la referencia de esa compra,
+
+Entonces el sistema permite consultar el vínculo sin generar otra venta ni duplicar el egreso.
 
 **Bloqueada por:** HU-CAJ-01
 **Relacionada con:** HU-CAJ-02, HU-REP-01
@@ -1849,15 +3129,29 @@ Que la caja de cada sucursal cuadre, conserve sus turnos y resuelva diferencias 
 
 **Criterios de aceptación**
 
-- CA-01 — **DADO** que el efectivo esperado y contado coinciden y se cumplen las autorizaciones de cierre,\
-  **CUANDO** la persona responsable confirma el arqueo,\
-  **ENTONCES** se cierra el turno con saldo esperado, contado y diferencia cero, y se conservan sus movimientos.
-- CA-02 — **DADO** que el turno anterior fue cerrado con arqueo,\
-  **CUANDO** se abre un nuevo turno en la misma caja,\
-  **ENTONCES** sus movimientos, fondo y fecha se registran por separado del turno cerrado.
-- CA-03 — **DADO** que el arqueo es obligatorio y aún no existe,\
-  **CUANDO** se intenta cerrar el turno,\
-  **ENTONCES** se rechaza el cierre y el turno queda abierto.
+CA-01 — Cerrar un turno con diferencia cero
+
+Dado que el efectivo contado coincide con el esperado y se cumplen las autorizaciones de cierre,
+
+Cuando la persona responsable confirma el arqueo,
+
+Entonces el turno queda cerrado con ambos importes y diferencia cero. El historial conserva sus movimientos.
+
+CA-02 — Abrir otro turno después de un cierre
+
+Dado que el turno anterior de la caja se cerró con arqueo,
+
+Cuando la persona autorizada abre un turno nuevo en la misma caja,
+
+Entonces el sistema registra los movimientos, el fondo y la fecha del nuevo turno por separado de los del turno cerrado.
+
+CA-03 — Bloquear el cierre si falta el arqueo
+
+Dado que el arqueo es obligatorio y aún no está registrado,
+
+Cuando la persona responsable intenta cerrar el turno,
+
+Entonces el sistema rechaza el cierre y mantiene el turno abierto.
 
 **Bloqueada por:** HU-CAJ-01
 **Relacionada con:** HU-CAJ-05, HU-CAJ-10, HU-CAJ-11, HU-POS-01, HU-POS-03
@@ -1869,12 +3163,29 @@ Que la caja de cada sucursal cuadre, conserve sus turnos y resuelva diferencias 
 
 **Criterios de aceptación**
 
-- CA-01 — **DADO** que el turno registra $30.000 esperados y el Cajero cuenta $28.000,\
-  **CUANDO** guarda el arqueo,\
-  **ENTONCES** se registra un faltante de $2.000 con persona y turno, visible en la revisión y en el cierre con observaciones si se autoriza.
-- CA-02 — **DADO** que existe un descuadre registrado,\
-  **CUANDO** se intenta cuadrar sobrescribiendo movimientos o abrir un turno siguiente,\
-  **ENTONCES** el historial conserva el cálculo original y la evidencia del descuadre.
+CA-01 — Registrar un faltante de caja
+
+Dado que el turno tiene $30.000 esperados y el Cajero cuenta $28.000,
+
+Cuando guarda el arqueo,
+
+Entonces el sistema registra un faltante de $2.000 y lo vincula al Cajero y al turno. El faltante se ve al revisar el arqueo y en el cierre con observaciones, si se autoriza.
+
+CA-02 — Conservar el descuadre ante una corrección de movimientos
+
+Dado que el descuadre del turno ya está registrado,
+
+Cuando la persona intenta cuadrar la caja sobrescribiendo movimientos,
+
+Entonces el historial conserva el cálculo original y la evidencia del descuadre.
+
+CA-03 — Conservar el descuadre al abrir otro turno
+
+Dado que el turno anterior tiene un descuadre registrado,
+
+Cuando la persona autorizada abre el turno siguiente,
+
+Entonces el historial del turno anterior conserva el cálculo original y la evidencia del descuadre.
 
 **Bloqueada por:** HU-CAJ-01
 **Relacionada con:** HU-AUT-01, HU-CAJ-04, HU-CAJ-10, HU-CAJ-11
@@ -1886,12 +3197,37 @@ Que la caja de cada sucursal cuadre, conserve sus turnos y resuelva diferencias 
 
 **Criterios de aceptación**
 
-- CA-01 — **DADO** que una caja tiene dos turnos históricos con movimientos distintos,\
-  **CUANDO** el usuario filtra primero por uno y luego por el otro,\
-  **ENTONCES** cada período muestra únicamente movimientos, caja, sucursal y efectivo esperado de ese turno.
-- CA-02 — **DADO** que se abre un turno nuevo o se intenta consultar una caja ajena,\
-  **CUANDO** se revisa el historial,\
-  **ENTONCES** los turnos anteriores se conservan y los movimientos de ámbitos ajenos no aparecen.
+CA-01 — Filtrar los registros de un solo turno
+
+Dado que la caja tiene dos turnos anteriores con movimientos distintos,
+
+Cuando la persona elige uno de los turnos en el filtro,
+
+Entonces el sistema muestra solo los movimientos de ese turno, su caja, su sucursal y su efectivo esperado.
+
+CA-02 — Cambiar el filtro a otro turno
+
+Dado que la persona está consultando el primero de dos turnos de la misma caja,
+
+Cuando cambia el filtro al segundo turno,
+
+Entonces el sistema muestra únicamente los movimientos, la caja, la sucursal y el efectivo esperado del segundo turno.
+
+CA-03 — Consultar turnos anteriores después de una apertura
+
+Dado que se abrió un turno nuevo,
+
+Cuando la persona vuelve al historial de la caja,
+
+Entonces el sistema conserva los turnos anteriores y sus movimientos.
+
+CA-04 — Excluir movimientos de una caja ajena
+
+Dado que la persona carece de permiso para una caja,
+
+Cuando intenta consultar su historial,
+
+Entonces el sistema no muestra los movimientos de esa caja.
 
 **Bloqueada por:** HU-CAJ-01
 **Relacionada con:** HU-CAJ-04, HU-CAJ-05, HU-REP-01
@@ -1903,12 +3239,21 @@ Que la caja de cada sucursal cuadre, conserve sus turnos y resuelva diferencias 
 
 **Criterios de aceptación**
 
-- CA-01 — **DADO** que el Supervisor tiene dos cajas asignadas y la sucursal tiene una tercera fuera de su ámbito,\
-  **CUANDO** consulta turnos y movimientos,\
-  **ENTONCES** ve los resultados separados por las dos cajas permitidas y se bloquea el acceso a la tercera.
-- CA-02 — **DADO** que el Supervisor ejecuta una acción autorizada en una de sus cajas,\
-  **CUANDO** se consulta la bitácora,\
-  **ENTONCES** la acción identifica a la persona supervisora, la caja y el turno correctos.
+CA-01 — Consultar las cajas asignadas al Supervisor
+
+Dado que el Supervisor tiene dos cajas asignadas y hay una tercera fuera de sus permisos,
+
+Cuando consulta los turnos y movimientos de la sucursal,
+
+Entonces el sistema muestra por separado los turnos y movimientos de las dos cajas permitidas y bloquea el acceso a la tercera.
+
+CA-02 — Identificar al Supervisor en la bitácora
+
+Dado que el Supervisor realizó una acción autorizada en una de sus cajas,
+
+Cuando consulta la bitácora,
+
+Entonces el registro muestra quién ejecutó la acción, en qué caja y en qué turno.
 
 **Bloqueada por:** HU-CAJ-01
 **Relacionada con:** HU-CAJ-09, HU-USR-08
@@ -1920,15 +3265,37 @@ Que la caja de cada sucursal cuadre, conserve sus turnos y resuelva diferencias 
 
 **Criterios de aceptación**
 
-- CA-01 — **DADO** que hay un pago rechazado o incierto de una caja asignada,\
-  **CUANDO** el Supervisor abre la incidencia,\
-  **ENTONCES** ve caja, venta o intento, fecha, actor, referencia y estado verificado.
-- CA-02 — **DADO** que el resultado sigue incierto,\
-  **CUANDO** el Supervisor intenta cerrar sin evidencia,\
-  **ENTONCES** la incidencia sigue pendiente y la venta no figura cobrada por el solo paso del tiempo.
-- CA-03 — **DADO** que llega confirmación del medio de pago o evidencia de rechazo,\
-  **CUANDO** el Supervisor concilia la operación,\
-  **ENTONCES** se registra el resultado y su evidencia, y una respuesta repetida no duplica el cobro.
+CA-01 — Consultar una incidencia de pago de una caja asignada
+
+Dado que hay un pago rechazado o de resultado incierto en una caja asignada al Supervisor,
+
+Cuando el Supervisor abre la incidencia,
+
+Entonces puede ver la caja, la venta o el intento, la fecha, quién participó, la referencia y el estado verificado.
+
+CA-02 — Mantener abierta una incidencia sin evidencia
+
+Dado que el resultado del pago todavía es incierto,
+
+Cuando el Supervisor intenta cerrar la incidencia sin evidencia del resultado,
+
+Entonces la incidencia sigue pendiente y la venta no figura como cobrada por el solo paso del tiempo.
+
+CA-03 — Registrar el resultado comprobado de un pago
+
+Dado que el Supervisor recibió la confirmación del medio de pago o evidencia del rechazo,
+
+Cuando concilia la operación,
+
+Entonces el sistema guarda el resultado del pago y la evidencia que lo respalda.
+
+CA-04 — Evitar un cobro duplicado al recibir otra respuesta
+
+Dado que el resultado del intento de pago ya se registró,
+
+Cuando llega la misma respuesta nuevamente,
+
+Entonces el sistema conserva el registro previo sin duplicar el cobro.
 
 **Bloqueada por:** HU-POS-04
 **Relacionada con:** HU-AUT-06, HU-POS-12
@@ -1940,12 +3307,21 @@ Que la caja de cada sucursal cuadre, conserve sus turnos y resuelva diferencias 
 
 **Criterios de aceptación**
 
-- CA-01 — **DADO** que el turno tiene una diferencia y una incidencia de pago pendientes y la política permite traspasarlo,\
-  **CUANDO** los responsables confirman la entrega,\
-  **ENTONCES** el receptor puede consultar los pendientes, el historial identifica quién entrega y recibe, y los movimientos previos conservan su autor.
-- CA-02 — **DADO** que el traspaso no equivale al cierre según la política vigente,\
-  **CUANDO** se consulta el estado de las incidencias,\
-  **ENTONCES** siguen abiertas y no se presenta un cierre confirmado solo por la entrega.
+CA-01 — Entregar un turno con dos incidencias pendientes
+
+Dado que el turno tiene una diferencia de caja y una incidencia de pago pendientes, y la política permite el traspaso,
+
+Cuando las personas responsables confirman la entrega,
+
+Entonces la persona que recibe puede revisar ambos pendientes. El historial identifica a quien entrega y a quien recibe. Los movimientos anteriores conservan su autor.
+
+CA-02 — Consultar pendientes después de una entrega sin cierre
+
+Dado que la política vigente distingue ese traspaso del cierre del turno,
+
+Cuando la persona que recibe consulta las incidencias,
+
+Entonces las incidencias continúan abiertas y el turno no figura cerrado solo por la entrega.
 
 **Bloqueada por:** HU-CAJ-08
 **Relacionada con:** HU-CAJ-04, HU-CAJ-07, HU-CAJ-10, HU-CAJ-11
@@ -1957,12 +3333,21 @@ Que la caja de cada sucursal cuadre, conserve sus turnos y resuelva diferencias 
 
 **Criterios de aceptación**
 
-- CA-01 — **DADO** que el Cajero cuenta el efectivo y la política exige autorización supervisora,\
-  **CUANDO** registra el arqueo y solicita cierre,\
-  **ENTONCES** el turno sigue abierto y la solicitud pendiente identifica Cajero, caja, turno, importe esperado, contado y diferencia.
-- CA-02 — **DADO** que el arqueo presenta un faltante,\
-  **CUANDO** el Supervisor consulta la solicitud,\
-  **ENTONCES** puede ver el faltante sin que se cambie el conteo ni se atribuya al Supervisor.
+CA-01 — Registrar el arqueo y solicitar el cierre
+
+Dado que el Cajero contó el efectivo y la política exige autorización del Supervisor,
+
+Cuando registra el arqueo y envía la solicitud de cierre,
+
+Entonces el turno sigue abierto. La solicitud queda pendiente e identifica al Cajero, la caja, el turno, los importes esperado y contado, y la diferencia.
+
+CA-02 — Consultar un faltante registrado por el Cajero
+
+Dado que el arqueo enviado muestra un faltante,
+
+Cuando el Supervisor consulta la solicitud,
+
+Entonces puede ver el faltante sin cambiar el conteo ni atribuirlo a su propio nombre.
 
 **Bloqueada por:** HU-CAJ-01
 **Relacionada con:** HU-AUT-01, HU-CAJ-04, HU-CAJ-05, HU-CAJ-09, HU-CAJ-11
@@ -1974,12 +3359,29 @@ Que la caja de cada sucursal cuadre, conserve sus turnos y resuelva diferencias 
 
 **Criterios de aceptación**
 
-- CA-01 — **DADO** que hay una solicitud de cierre con arqueo válido de una caja asignada,\
-  **CUANDO** el Supervisor aprueba,\
-  **ENTONCES** el turno se cierra y el historial distingue al Cajero que contó de la persona que aprobó.
-- CA-02 — **DADO** que el Supervisor rechaza con motivo o la solicitud pertenece a otra caja,\
-  **CUANDO** intenta resolverla,\
-  **ENTONCES** el rechazo autorizado conserva el arqueo con su motivo y el turno abierto, y el intento fuera de alcance no cambia la solicitud.
+CA-01 — Aprobar el cierre de una caja asignada
+
+Dado que hay una solicitud con un arqueo válido de una caja asignada al Supervisor,
+
+Cuando el Supervisor aprueba la solicitud de cierre,
+
+Entonces el sistema cierra el turno y el historial distingue al Cajero que hizo el conteo del Supervisor que aprobó.
+
+CA-02 — Registrar un rechazo y mantener el turno abierto
+
+Dado que el Supervisor puede resolver la solicitud de cierre presentada,
+
+Cuando la rechaza e indica el motivo,
+
+Entonces el sistema conserva el arqueo y el motivo del rechazo. El turno sigue abierto.
+
+CA-03 — Impedir una decisión sobre una caja no asignada
+
+Dado que la solicitud de cierre pertenece a una caja que no está asignada al Supervisor,
+
+Cuando el Supervisor intenta resolverla,
+
+Entonces el sistema deniega la acción y conserva la solicitud en su estado anterior.
 
 **Bloqueada por:** HU-CAJ-10
 **Relacionada con:** HU-CAJ-04, HU-CAJ-05, HU-CAJ-09
@@ -2004,12 +3406,37 @@ Que el cliente tenga una cuenta confiable de su deuda, con cargos, abonos y segu
 
 **Criterios de aceptación**
 
-- CA-01 — **DADO** que la persona tiene facultad vigente para crear fichas de clientes,\
-  **CUANDO** registra los datos requeridos y consulta la ficha,\
-  **ENTONCES** la ficha se conserva en el ámbito aplicable y muestra el saldo con su origen, sin exigir datos ajenos al propósito.
-- CA-02 — **DADO** que el usuario carece de acceso al cliente o el contacto externo no está autorizado,\
-  **CUANDO** intenta consultar datos personales o enviar un mensaje,\
-  **ENTONCES** se deniega la acción correspondiente y no se exponen datos de otros negocios.
+CA-01 — Registrar una ficha de cliente
+
+Dado que la persona tiene permiso vigente para crear fichas de clientes,
+
+Cuando registra los datos requeridos,
+
+Entonces el sistema guarda la ficha en el ámbito autorizado y solo pide datos necesarios para registrar al cliente.
+
+CA-02 — Consultar el saldo y su origen
+
+Dado que la ficha del cliente está guardada dentro del ámbito autorizado,
+
+Cuando la persona abre la ficha,
+
+Entonces la ficha muestra el saldo del cliente y la información que explica su origen.
+
+CA-03 — Bloquear la consulta de un cliente fuera del ámbito
+
+Dado que la persona carece de acceso a la ficha del cliente,
+
+Cuando intenta consultar sus datos personales,
+
+Entonces el sistema deniega la consulta y no muestra datos de otros negocios.
+
+CA-04 — Impedir un mensaje externo sin autorización
+
+Dado que el contacto externo con el cliente no está autorizado,
+
+Cuando la persona intenta enviarle un mensaje,
+
+Entonces el sistema deniega el envío y no expone datos de otros negocios.
 
 **Bloqueada por:** HU-ORG-03
 **Relacionada con:** —
@@ -2021,12 +3448,21 @@ Que el cliente tenga una cuenta confiable de su deuda, con cargos, abonos y segu
 
 **Criterios de aceptación**
 
-- CA-01 — **DADO** que la venta a crédito es válida y está vinculada al cliente autorizado,\
-  **CUANDO** se confirma la operación,\
-  **ENTONCES** el libro del cliente muestra un único cargo con importe, venta, fecha y actor, el saldo aumenta y el efectivo se mantiene.
-- CA-02 — **DADO** que no puede registrarse el cargo o el cliente no tiene autorización vigente,\
-  **CUANDO** se intenta confirmar,\
-  **ENTONCES** la venta a fiado no figura como completada y no se registra una deuda sin su venta ni un ingreso en efectivo.
+CA-01 — Registrar un cargo junto con la venta a fiado
+
+Dado que la venta a crédito es válida y está vinculada a un cliente autorizado,
+
+Cuando el Cajero confirma la venta,
+
+Entonces la cuenta del cliente muestra un solo cargo con importe, venta, fecha y Cajero. El saldo de la deuda aumenta y el efectivo de caja no cambia.
+
+CA-02 — Impedir que se complete un fiado sin cargo o sin autorización
+
+Dado que el cargo no se puede registrar o el cliente no tiene autorización vigente,
+
+Cuando el Cajero intenta confirmar la venta a fiado,
+
+Entonces la venta no figura como completada. No se registra una deuda sin su venta ni se suma efectivo a la caja.
 
 **Bloqueada por:** HU-FIA-01
 **Relacionada con:** HU-FIA-05, HU-POS-07
@@ -2038,12 +3474,29 @@ Que el cliente tenga una cuenta confiable de su deuda, con cargos, abonos y segu
 
 **Criterios de aceptación**
 
-- CA-01 — **DADO** que el cliente debe $10.000 y el Cajero confirma un abono en efectivo por $4.000 en su turno,\
-  **CUANDO** se procesa y luego se repite la misma confirmación,\
-  **ENTONCES** el saldo queda en $6.000 y caja y reportes muestran un solo cobro de $4.000 sin otra venta.
-- CA-02 — **DADO** que el importe es negativo, supera el saldo permitido o corresponde a otro cliente,\
-  **CUANDO** se intenta confirmar,\
-  **ENTONCES** se deniega y quedan intactos saldo, historial y caja.
+CA-01 — Registrar un abono parcial en efectivo
+
+Dado que el cliente debe $10.000 y el turno del Cajero está habilitado,
+
+Cuando el Cajero confirma un abono de $4.000 en efectivo,
+
+Entonces la deuda baja a $6.000. La caja y los reportes muestran el cobro de $4.000 sin registrar una venta nueva.
+
+CA-02 — Reenviar un abono parcial ya confirmado
+
+Dado que el abono de $4.000 ya redujo la deuda de $10.000 a $6.000,
+
+Cuando el Cajero reenvía la confirmación,
+
+Entonces la deuda sigue en $6.000. La caja y los reportes mantienen un solo cobro de $4.000 y no se registra otra venta.
+
+CA-03 — Rechazar un abono inválido o de otro cliente
+
+Dado que el importe es negativo, supera el saldo permitido o corresponde a otro cliente,
+
+Cuando el Cajero intenta confirmar el abono,
+
+Entonces el sistema rechaza el abono y conserva el saldo de la deuda, su historial y el efectivo de caja.
 
 **Bloqueada por:** HU-FIA-02, HU-CAJ-01
 **Relacionada con:** —
@@ -2055,12 +3508,21 @@ Que el cliente tenga una cuenta confiable de su deuda, con cargos, abonos y segu
 
 **Criterios de aceptación**
 
-- CA-01 — **DADO** que la deuda vigente es $6.000 y se confirma un abono válido de $6.000,\
-  **CUANDO** se consulta la cuenta,\
-  **ENTONCES** figura saldada con saldo cero, comprobación del abono y cargos anteriores consultables.
-- CA-02 — **DADO** que ya se liquidó el saldo,\
-  **CUANDO** se reenvía el abono o se intenta pagar otra vez la misma deuda,\
-  **ENTONCES** no hay un nuevo cargo, saldo negativo ni cobro duplicado.
+CA-01 — Mostrar una deuda saldada con su historial
+
+Dado que el cliente debía $6.000 y se confirmó un abono válido de $6.000,
+
+Cuando la persona autorizada consulta la cuenta,
+
+Entonces la cuenta figura saldada y muestra saldo cero. El registro que respalda el abono y los cargos anteriores siguen disponibles para consulta.
+
+CA-02 — Evitar un cargo o cobro repetido sobre una deuda saldada
+
+Dado que la deuda ya quedó saldada,
+
+Cuando el Cajero reenvía el mismo abono o intenta cobrar otra vez esa deuda,
+
+Entonces el sistema no registra un cargo nuevo ni un cobro duplicado. El saldo permanece en cero.
 
 **Bloqueada por:** HU-FIA-03
 **Relacionada con:** HU-FIA-06
@@ -2072,15 +3534,29 @@ Que el cliente tenga una cuenta confiable de su deuda, con cargos, abonos y segu
 
 **Criterios de aceptación**
 
-- CA-01 — **DADO** que el importe supera el crédito disponible,\
-  **CUANDO** el Cajero intenta confirmar el fiado,\
-  **ENTONCES** se bloquea la venta a crédito y puede solicitar una excepción por cliente, operación, sucursal e importe.
-- CA-02 — **DADO** que el responsable otorga una excepción vigente que identifica cliente, compra e importe,\
-  **CUANDO** el Cajero confirma la operación,\
-  **ENTONCES** esa venta consume la aprobación una vez y ninguna otra compra puede usarla.
-- CA-03 — **DADO** que el responsable rechaza la excepción,\
-  **CUANDO** el Cajero intenta confirmar la venta a fiado,\
-  **ENTONCES** la venta sigue sin confirmarse a crédito y la deuda no cambia.
+CA-01 — Bloquear el fiado que supera el crédito disponible
+
+Dado que el importe de la compra supera el crédito disponible del cliente,
+
+Cuando el Cajero intenta confirmarla a fiado,
+
+Entonces el sistema bloquea la venta a crédito y permite solicitar una excepción indicando el cliente, la operación, la sucursal y el importe.
+
+CA-02 — Aplicar una aprobación extraordinaria a una sola compra
+
+Dado que la persona responsable concedió una excepción vigente para un cliente, una compra y un importe concretos,
+
+Cuando el Cajero confirma esa compra,
+
+Entonces la venta consume la aprobación una vez. La aprobación no se puede usar en otra compra.
+
+CA-03 — Bloquear un fiado cuya excepción fue rechazada
+
+Dado que la persona responsable rechazó la excepción,
+
+Cuando el Cajero intenta confirmar la compra a fiado,
+
+Entonces la venta no se confirma a crédito y la deuda del cliente no cambia.
 
 **Bloqueada por:** HU-FIA-01, HU-AUT-05
 **Relacionada con:** HU-FIA-02, HU-POS-07
@@ -2092,12 +3568,29 @@ Que el cliente tenga una cuenta confiable de su deuda, con cargos, abonos y segu
 
 **Criterios de aceptación**
 
-- CA-01 — **DADO** que hay cargos y abonos registrados en fechas distintas,\
-  **CUANDO** el responsable consulta deuda y antigüedad en un período permitido,\
-  **ENTONCES** el total reconcilia con los saldos de los clientes y la antigüedad usa las fechas registradas y la regla acordada.
-- CA-02 — **DADO** que existen clientes de ámbitos ajenos o el contacto no está permitido,\
-  **CUANDO** se filtra el reporte o se intenta contactar,\
-  **ENTONCES** los datos ajenos quedan fuera y cualquier comunicación queda sujeta a autorización.
+CA-01 — Consultar la deuda y su antigüedad
+
+Dado que hay cargos y abonos registrados en fechas distintas,
+
+Cuando la persona responsable consulta la deuda y su antigüedad para un período autorizado,
+
+Entonces el total coincide con la suma de los saldos de los clientes. La antigüedad se calcula con las fechas registradas y la regla acordada.
+
+CA-02 — Excluir clientes fuera del ámbito
+
+Dado que hay clientes de otros ámbitos en los datos del sistema,
+
+Cuando la persona responsable filtra el reporte,
+
+Entonces el reporte excluye la información de los clientes que no puede consultar.
+
+CA-03 — Impedir el contacto sin autorización
+
+Dado que la persona carece de autorización para contactar al cliente,
+
+Cuando intenta comunicarse con ese cliente,
+
+Entonces el sistema mantiene la restricción y no habilita la comunicación sin autorización.
 
 **Bloqueada por:** HU-FIA-02
 **Relacionada con:** HU-FIA-04, HU-REP-01
@@ -2122,12 +3615,21 @@ Que los responsables consulten resultados confiables por sucursal, marca u organ
 
 **Criterios de aceptación**
 
-- CA-01 — **DADO** que hay ventas, abonos y devoluciones fechados en una sucursal,\
-  **CUANDO** el responsable cambia el filtro de período,\
-  **ENTONCES** ventas netas, cobros y devoluciones se recalculan con la fecha del evento aplicable y un abono no suma una venta.
-- CA-02 — **DADO** que el período seleccionado carece de ventas,\
-  **CUANDO** se consulta el reporte,\
-  **ENTONCES** el total es $0 y se muestra el estado vacío para ese ámbito.
+CA-01 — Cambiar el período de un reporte de sucursal
+
+Dado que la sucursal tiene ventas, abonos y devoluciones con sus fechas registradas,
+
+Cuando la persona responsable cambia el período del reporte,
+
+Entonces el sistema recalcula las ventas netas, los cobros y las devoluciones con las fechas de los eventos correspondientes. Un abono suma un cobro, no una venta.
+
+CA-02 — Consultar un período sin ventas
+
+Dado que la sucursal no tiene ventas en el período seleccionado,
+
+Cuando la persona responsable abre el reporte,
+
+Entonces el total de ventas muestra $0 y la vista indica que no hay ventas para la sucursal y el período seleccionados.
 
 **Bloqueada por:** HU-POS-03
 **Relacionada con:** HU-CAJ-03, HU-CAJ-04, HU-CAJ-06, HU-FIA-06, HU-INV-14
@@ -2139,12 +3641,21 @@ Que los responsables consulten resultados confiables por sucursal, marca u organ
 
 **Criterios de aceptación**
 
-- CA-01 — **DADO** que el Administrador General tiene la marca A y existe otra marca B,\
-  **CUANDO** consulta el consolidado de A,\
-  **ENTONCES** el total coincide con el desglose de sucursales autorizadas y se indica cualquier exclusión por alcance sin exponer datos de B.
-- CA-02 — **DADO** que el Administrador de Sucursal carece de la facultad limitada de consolidación,\
-  **CUANDO** pide el reporte de marca,\
-  **ENTONCES** se deniega el agregado y permanece disponible su reporte de sucursal.
+CA-01 — Consultar el consolidado de una marca autorizada
+
+Dado que el Administrador General está asignado a la marca A y existe otra marca B,
+
+Cuando consulta el consolidado de la marca A,
+
+Entonces el total coincide con el desglose de las sucursales autorizadas. El reporte indica si quedaron sucursales fuera por los permisos y no muestra datos de la marca B.
+
+CA-02 — Denegar un consolidado sin permiso de marca
+
+Dado que el Administrador de Sucursal solo puede consultar su reporte de sucursal y carece del permiso limitado para el consolidado,
+
+Cuando solicita el reporte de marca,
+
+Entonces el sistema deniega el consolidado y mantiene disponible el reporte de su sucursal.
 
 **Bloqueada por:** HU-REP-01
 **Relacionada con:** HU-CAL-02, HU-ORG-06, HU-REP-05
@@ -2156,12 +3667,29 @@ Que los responsables consulten resultados confiables por sucursal, marca u organ
 
 **Criterios de aceptación**
 
-- CA-01 — **DADO** que el Propietario tiene acceso a una organización con varias marcas,\
-  **CUANDO** consulta el consolidado y abre una marca,\
-  **ENTONCES** los totales se desglosan por marca autorizada y se distinguen ventas, cobros, deuda, gastos y margen estimado.
-- CA-02 — **DADO** que un Administrador General solo tiene acceso a marca o el usuario pide otra organización,\
-  **CUANDO** solicita el consolidado de organización,\
-  **ENTONCES** se deniega el ámbito no autorizado sin exponer agregados ajenos.
+CA-01 — Consultar los totales de una organización
+
+Dado que el Propietario tiene acceso a una organización con varias marcas,
+
+Cuando abre el reporte consolidado de la organización,
+
+Entonces el reporte desglosa los totales por marca autorizada y distingue ventas, cobros, deuda, gastos y margen estimado.
+
+CA-02 — Abrir el detalle de una marca autorizada
+
+Dado que el Propietario está consultando el consolidado de su organización,
+
+Cuando abre una de sus marcas autorizadas,
+
+Entonces el detalle muestra las cifras de esa marca y distingue sus ventas, cobros, deuda, gastos y margen estimado.
+
+CA-03 — Impedir la consulta de un consolidado fuera del ámbito
+
+Dado que el Administrador General solo tiene acceso a su marca, o la organización solicitada está fuera del ámbito de la persona,
+
+Cuando la persona solicita el consolidado de esa organización,
+
+Entonces el sistema deniega el acceso y no muestra cifras consolidadas de ese ámbito.
 
 **Bloqueada por:** HU-REP-01
 **Relacionada con:** HU-ORG-06, HU-REP-02
@@ -2173,12 +3701,24 @@ Que los responsables consulten resultados confiables por sucursal, marca u organ
 
 **Criterios de aceptación**
 
-- CA-01 — **DADO** que el ámbito y período seleccionados tienen ventas, costos de productos vendidos, gastos operativos y retiros personales registrados,\
-  **CUANDO** el Propietario consulta el reporte,\
-  **ENTONCES** el sistema identifica los importes usados para calcular el margen según la fórmula acordada y presenta los gastos operativos y los retiros personales por separado. Los retiros quedan fuera del cálculo de margen y de los gastos operativos.
-- CA-02 — **DADO** que uno o más productos vendidos no tienen un costo disponible para el cálculo,\
-  **CUANDO** el Propietario consulta el reporte,\
-  **ENTONCES** el sistema identifica los productos o líneas sin costo y advierte qué parte del resultado queda afectada. El resultado se presenta como estimación y no como un valor completo.
+CA-01 — Mostrar los valores que componen el margen
+
+Dado que el ámbito y el período seleccionados tienen estos movimientos registrados:
+
+- Ventas y costos de los productos vendidos.
+- Gastos operativos y retiros personales.
+
+Cuando el Propietario consulta el reporte,
+
+Entonces el reporte identifica los valores que se usaron para calcular el margen con la fórmula acordada. Los gastos operativos y los retiros personales se muestran por separado. Los retiros no se incluyen en el margen ni en los gastos operativos.
+
+CA-02 — Advertir si faltan costos para calcular el margen
+
+Dado que uno o más productos vendidos no tienen un costo disponible para el cálculo,
+
+Cuando el Propietario consulta el reporte,
+
+Entonces el sistema identifica los productos o líneas sin costo y explica qué parte del resultado se ve afectada. El monto se muestra como una estimación incompleta.
 
 **Bloqueada por:** HU-REP-01
 **Relacionada con:** HU-CAJ-03, HU-INV-03, HU-REP-06
@@ -2190,15 +3730,29 @@ Que los responsables consulten resultados confiables por sucursal, marca u organ
 
 **Criterios de aceptación**
 
-- CA-01 — **DADO** que el Propietario filtra un reporte por sucursal y período y puede exportarlo,\
-  **CUANDO** descarga el archivo,\
-  **ENTONCES** contiene las filas y valores autorizados del filtro, con fechas y moneda coherentes.
-- CA-02 — **DADO** que la descarga solicita expresamente una organización ajena,\
-  **CUANDO** se intenta exportar,\
-  **ENTONCES** el servidor la deniega sin entregar un archivo con datos de ese ámbito.
-- CA-03 — **DADO** que el usuario puede exportar totales pero no datos personales del cliente,\
-  **CUANDO** descarga el reporte autorizado,\
-  **ENTONCES** el archivo conserva los totales permitidos y no contiene datos personales.
+CA-01 — Exportar los datos autorizados del reporte filtrado
+
+Dado que el Propietario filtró el reporte por sucursal y período y tiene permiso para exportarlo,
+
+Cuando descarga el archivo,
+
+Entonces el archivo contiene las filas autorizadas y los valores del filtro. Las fechas y la moneda coinciden con las del reporte.
+
+CA-02 — Bloquear la descarga de otra organización
+
+Dado que la descarga solicitada incluye expresamente una organización ajena,
+
+Cuando la persona intenta exportar,
+
+Entonces el sistema deniega la descarga y no entrega un archivo con datos de esa organización.
+
+CA-03 — Exportar totales sin datos personales
+
+Dado que la persona puede exportar los totales, pero carece de permiso para exportar datos personales de clientes,
+
+Cuando descarga el reporte autorizado,
+
+Entonces el archivo incluye los totales permitidos y omite los datos personales.
 
 **Bloqueada por:** HU-REP-01
 **Relacionada con:** HU-REP-02
@@ -2210,12 +3764,25 @@ Que los responsables consulten resultados confiables por sucursal, marca u organ
 
 **Criterios de aceptación**
 
-- CA-01 — **DADO** que en el período se registra una venta de $10.000 en efectivo, una de $5.000 a fiado y un abono de $2.000,\
-  **CUANDO** se consulta el reporte,\
-  **ENTONCES** ventas son $15.000, cobros $12.000 y deuda pendiente $3.000, con el abono contabilizado solo como cobro.
-- CA-02 — **DADO** que el abono ocurre en el período siguiente,\
-  **CUANDO** se consultan ambos períodos,\
-  **ENTONCES** las ventas permanecen en su fecha y el abono figura como cobro en su propio período.
+CA-01 — Distinguir ventas, cobros y deuda del período
+
+Dado que en el período se registraron tres operaciones:
+
+- Una venta en efectivo de $10.000.
+- Una venta a fiado de $5.000.
+- Un abono de $2.000.
+
+Cuando la persona autorizada consulta el reporte,
+
+Entonces el reporte muestra $15.000 en ventas, $12.000 en cobros y $3.000 de deuda pendiente. El abono cuenta solo como cobro.
+
+CA-02 — Mostrar un abono en el período en que se recibió
+
+Dado que las ventas ocurrieron en un período y el abono en el período siguiente,
+
+Cuando la persona autorizada compara los dos períodos,
+
+Entonces las ventas permanecen en las fechas en que se hicieron. El abono aparece como cobro en el período en que se recibió.
 
 **Bloqueada por:** HU-REP-01, HU-FIA-03
 **Relacionada con:** HU-REP-04
@@ -2237,12 +3804,29 @@ Que las tareas y recordatorios del negocio tengan responsable y fecha visibles e
 
 **Criterios de aceptación**
 
-- CA-01 — **DADO** que la persona tiene facultad de edición y una entrega corresponde a una orden existente,\
-  **CUANDO** crea un recordatorio,\
-  **ENTONCES** la actividad queda en su sucursal con fecha y referencia navegable a la orden sin marcarla recibida.
-- CA-02 — **DADO** que la actividad es general o pertenece a otro ámbito,\
-  **CUANDO** se intenta guardarla,\
-  **ENTONCES** una actividad autorizada puede quedar sin orden y la creación en ámbito ajeno se rechaza.
+CA-01 — Crear un recordatorio vinculado a una orden
+
+Dado que la persona tiene permiso de edición y la entrega corresponde a una orden existente,
+
+Cuando crea el recordatorio,
+
+Entonces el calendario muestra la actividad en su sucursal, con fecha y un enlace a la orden. La orden no queda marcada como recibida.
+
+CA-02 — Guardar una actividad general sin orden
+
+Dado que la persona tiene permiso para crear una actividad general en la sucursal,
+
+Cuando la guarda sin asociar una orden,
+
+Entonces el sistema permite registrar la actividad sin vincularla a una orden.
+
+CA-03 — Rechazar una actividad en un ámbito ajeno
+
+Dado que la actividad pertenece a una sucursal fuera de los permisos de la persona,
+
+Cuando intenta guardarla,
+
+Entonces el sistema rechaza la creación en esa sucursal.
 
 **Bloqueada por:** HU-ORG-03
 **Relacionada con:** HU-COM-03
@@ -2254,12 +3838,21 @@ Que las tareas y recordatorios del negocio tengan responsable y fecha visibles e
 
 **Criterios de aceptación**
 
-- CA-01 — **DADO** que el Administrador General tiene una marca con dos locales autorizados y otro fuera de alcance,\
-  **CUANDO** consulta la agenda consolidada con un filtro de fecha,\
-  **ENTONCES** se ven una sola vez las actividades correspondientes, con sucursal y responsable, sin datos del otro local.
-- CA-02 — **DADO** que carece de facultad de edición sobre determinado evento,\
-  **CUANDO** intenta modificarlo desde el consolidado,\
-  **ENTONCES** se deniega el cambio y el evento conserva su estado.
+CA-01 — Consultar el calendario de las sucursales autorizadas
+
+Dado que el Administrador General puede consultar dos locales de una marca y hay un tercero fuera de su alcance,
+
+Cuando abre la agenda consolidada y filtra por fecha,
+
+Entonces cada actividad autorizada aparece una sola vez, con su sucursal y responsable. La agenda excluye las actividades del tercer local.
+
+CA-02 — Bloquear la edición de un evento desde el consolidado
+
+Dado que el Administrador General puede ver un evento, pero no tiene permiso para editarlo,
+
+Cuando intenta modificarlo desde el calendario consolidado,
+
+Entonces el sistema deniega el cambio y el evento mantiene su estado anterior.
 
 **Bloqueada por:** HU-CAL-01
 **Relacionada con:** HU-REP-02
@@ -2271,12 +3864,29 @@ Que las tareas y recordatorios del negocio tengan responsable y fecha visibles e
 
 **Criterios de aceptación**
 
-- CA-01 — **DADO** que el Administrador tiene facultad sobre una actividad de su sucursal,\
-  **CUANDO** registra su finalización,\
-  **ENTONCES** se actualiza el estado y se preservan ámbito y responsable sin recepcionar mercadería.
-- CA-02 — **DADO** que el Cajero o Supervisor solo tiene permiso de consulta, o una actividad pertenece a un ámbito ajeno,\
-  **CUANDO** intenta marcarla como completada,\
-  **ENTONCES** se deniega la modificación y se conserva el estado original.
+CA-01 — Completar una actividad de la sucursal
+
+Dado que el Administrador tiene permiso para cambiar una actividad de su sucursal,
+
+Cuando marca la actividad como completada,
+
+Entonces la actividad queda completada con el mismo ámbito y responsable. El cambio no registra una recepción de mercancía.
+
+CA-02 — Impedir que un usuario de consulta complete una actividad
+
+Dado que el Cajero o el Supervisor solo puede consultar la actividad,
+
+Cuando intenta marcarla como completada,
+
+Entonces el sistema deniega el cambio y conserva el estado anterior.
+
+CA-03 — Bloquear cambios en actividades de otro ámbito
+
+Dado que la actividad pertenece a un ámbito ajeno a la persona,
+
+Cuando intenta marcarla como completada,
+
+Entonces el sistema deniega el cambio y conserva el estado anterior.
 
 **Bloqueada por:** HU-CAL-01
 **Relacionada con:** HU-USR-07
@@ -2302,12 +3912,29 @@ Que las excepciones comerciales se soliciten, decidan, escalen y consuman con tr
 
 **Criterios de aceptación**
 
-- CA-01 — **DADO** que una operación requiere autorización y tiene referencia, ámbito e importe o cantidad,\
-  **CUANDO** el solicitante envía la petición,\
-  **ENTONCES** queda pendiente, identifica operación, solicitante y alcance y permite al responsable autorizado abrir el detalle.
-- CA-02 — **DADO** que la solicitud queda pendiente o se refiere a otro tipo de operación,\
-  **CUANDO** se intenta usarla para ejecutar un cambio,\
-  **ENTONCES** se bloquea el efecto comercial y no se amplía la autorización a otra operación.
+CA-01 — Vincular una solicitud con la operación que la originó
+
+Dado que la operación requiere autorización y tiene referencia, ámbito e importe o cantidad,
+
+Cuando la persona solicitante envía la petición,
+
+Entonces la solicitud queda pendiente e identifica la operación, quién la pidió y qué ámbito cubre. La persona autorizada para resolverla puede abrir el detalle.
+
+CA-02 — Bloquear una operación mientras falta la decisión
+
+Dado que la solicitud de autorización sigue pendiente,
+
+Cuando la persona intenta ejecutar el cambio comercial,
+
+Entonces el sistema impide el cambio.
+
+CA-03 — Impedir que una solicitud se use para otro tipo de operación
+
+Dado que la solicitud corresponde a otro tipo de operación,
+
+Cuando la persona intenta usarla para ejecutar el cambio,
+
+Entonces el sistema bloquea el cambio y la solicitud no concede autorización para esa otra operación.
 
 **Bloqueada por:** HU-ACC-08
 **Relacionada con:** HU-AUT-07, HU-CAJ-05, HU-INV-06
@@ -2319,15 +3946,37 @@ Que las excepciones comerciales se soliciten, decidan, escalen y consuman con tr
 
 **Criterios de aceptación**
 
-- CA-01 — **DADO** que la persona puede resolver la solicitud conforme al tipo de operación y su ámbito,\
-  **CUANDO** registra la aprobación o el rechazo con motivo,\
-  **ENTONCES** el sistema conserva actor, ámbito, fecha y decisión vinculados a la solicitud.
-- CA-02 — **DADO** que la solicitud está fuera de su ámbito o la política impide autoaprobarla,\
-  **CUANDO** se intenta aprobar,\
-  **ENTONCES** la solicitud conserva su estado y no se genera una aprobación.
-- CA-03 — **DADO** que se registra una decisión de aprobación o rechazo,\
-  **CUANDO** se consulta la operación comercial antes de ejecutarla,\
-  **ENTONCES** la decisión por sí sola no cambia caja, deuda ni existencias.
+CA-01 — Registrar una aprobación autorizada
+
+Dado que la persona puede resolver ese tipo de solicitud en su ámbito,
+
+Cuando la aprueba e indica el motivo,
+
+Entonces la solicitud muestra la aprobación, quién la registró, en qué ámbito y cuándo.
+
+CA-02 — Registrar un rechazo autorizado
+
+Dado que la persona puede resolver ese tipo de solicitud en su ámbito,
+
+Cuando la rechaza e indica el motivo,
+
+Entonces la solicitud muestra el rechazo, quién lo registró, en qué ámbito y cuándo.
+
+CA-03 — Impedir una aprobación fuera del ámbito o de la política
+
+Dado que la solicitud está fuera del alcance de la persona o la política le impide aprobar su propia solicitud,
+
+Cuando intenta aprobarla,
+
+Entonces el sistema no genera la aprobación y la solicitud conserva su estado anterior.
+
+CA-04 — Consultar los saldos después de decidir y antes de ejecutar
+
+Dado que ya se registró una aprobación o un rechazo, pero la operación comercial aún no se ejecutó,
+
+Cuando la persona consulta la operación y sus saldos,
+
+Entonces la decisión por sí sola no cambia la caja, la deuda ni las existencias.
 
 **Bloqueada por:** HU-AUT-01
 **Relacionada con:** HU-AUT-07, HU-USR-09
@@ -2339,12 +3988,29 @@ Que las excepciones comerciales se soliciten, decidan, escalen y consuman con tr
 
 **Criterios de aceptación**
 
-- CA-01 — **DADO** que el responsable tiene varias sucursales autorizadas y hay solicitudes de otro ámbito,\
-  **CUANDO** filtra la bandeja por tipo, estado y sucursal,\
-  **ENTONCES** cada fila visible muestra origen, responsable y prioridad aplicable, y las solicitudes ajenas quedan fuera.
-- CA-02 — **DADO** que el usuario cambia de sucursal operativa o intenta actuar desde el consolidado,\
-  **CUANDO** abre o resuelve una solicitud,\
-  **ENTONCES** la consulta y la decisión aplican sus respectivos alcances y el cambio de contexto no concede facultades.
+CA-01 — Filtrar las solicitudes de las sucursales autorizadas
+
+Dado que la persona responsable puede consultar varias sucursales y hay solicitudes de otros ámbitos,
+
+Cuando filtra la bandeja por tipo, estado y sucursal,
+
+Entonces cada solicitud visible muestra de dónde viene, quién es responsable y su prioridad si corresponde. Las solicitudes ajenas quedan fuera del resultado.
+
+CA-02 — Consultar una solicitud después de cambiar de sucursal
+
+Dado que la persona cambió la sucursal en la que está trabajando o abrió la bandeja general,
+
+Cuando intenta abrir una solicitud,
+
+Entonces el sistema permite ver el detalle solo si la persona tiene permiso de consulta sobre la solicitud. Cambiar de sucursal no concede acceso adicional.
+
+CA-03 — Resolver desde la bandeja con los permisos asignados
+
+Dado que la persona está en la bandeja general o cambió de sucursal de trabajo,
+
+Cuando intenta tomar una decisión sobre una solicitud,
+
+Entonces el sistema exige autorización para resolver esa solicitud. El cambio de sucursal o de vista no concede esa facultad.
 
 **Bloqueada por:** HU-AUT-01
 **Relacionada con:** HU-AUT-02, HU-AUT-04, HU-ORG-06
@@ -2356,12 +4022,21 @@ Que las excepciones comerciales se soliciten, decidan, escalen y consuman con tr
 
 **Criterios de aceptación**
 
-- CA-01 — **DADO** que una solicitud supera la facultad del responsable actual,\
-  **CUANDO** este la escala conforme a la regla vigente,\
-  **ENTONCES** el siguiente responsable autorizado de la organización recibe el caso con historial, motivo y estado escalado, visible para el solicitante.
-- CA-02 — **DADO** que el destinatario no tiene autoridad o pertenece a otra organización,\
-  **CUANDO** se intenta escalar,\
-  **ENTONCES** se rechaza la selección y se conserva la asignación y decisión anteriores.
+CA-01 — Derivar una solicitud a quien puede resolverla
+
+Dado que la solicitud supera las facultades de la persona responsable,
+
+Cuando esa persona la deriva según la política vigente,
+
+Entonces el siguiente responsable autorizado de la misma organización recibe la solicitud con el historial y el motivo. La persona solicitante puede ver que el caso fue derivado.
+
+CA-02 — Rechazar una derivación fuera de los permisos
+
+Dado que la persona elegida carece de autoridad para resolver la solicitud o pertenece a otra organización,
+
+Cuando el responsable intenta derivársela,
+
+Entonces el sistema rechaza el destinatario y conserva la asignación y la decisión anteriores.
 
 **Bloqueada por:** HU-AUT-01
 **Relacionada con:** HU-AUT-02, HU-AUT-03, HU-COM-04, HU-DEV-02
@@ -2373,12 +4048,29 @@ Que las excepciones comerciales se soliciten, decidan, escalen y consuman con tr
 
 **Criterios de aceptación**
 
-- CA-01 — **DADO** que la aprobación vigente identifica un descuento o fiado de una venta con importe y condiciones concretos,\
-  **CUANDO** se confirma esa venta, incluso con dos solicitudes simultáneas,\
-  **ENTONCES** se registra una única operación autorizada y un único consumo con identidad de solicitante y aprobador.
-- CA-02 — **DADO** que se cambian carrito, cliente, importe o venta, o la autorización ya se consumió,\
-  **CUANDO** se intenta aplicar la decisión anterior,\
-  **ENTONCES** se rechaza su uso y se requiere evaluación conforme a la política.
+CA-01 — Usar una aprobación en su venta original
+
+Dado que hay una aprobación vigente que identifica el descuento o fiado, la venta, el importe y las condiciones,
+
+Cuando el Cajero confirma esa venta,
+
+Entonces el sistema registra una sola operación autorizada y un solo uso de la aprobación. Conserva quién la pidió y quién la aprobó.
+
+CA-02 — Evitar usar la misma aprobación dos veces a la vez
+
+Dado que una aprobación vigente cubre un descuento o fiado de una venta concreta,
+
+Cuando se envían dos confirmaciones simultáneas para esa venta,
+
+Entonces el sistema registra una sola operación autorizada y un solo uso de la aprobación. El registro identifica a quien solicitó la autorización y a quien la aprobó.
+
+CA-03 — Bloquear una aprobación que ya no corresponde
+
+Dado que cambiaron el carrito, el cliente, el importe o la venta, o la aprobación ya se utilizó,
+
+Cuando el Cajero intenta usar la decisión anterior,
+
+Entonces el sistema rechaza el uso de esa aprobación y exige una nueva evaluación según la política.
 
 **Bloqueada por:** HU-AUT-07
 **Relacionada con:** HU-FIA-05, HU-POS-06, HU-POS-07
@@ -2390,12 +4082,29 @@ Que las excepciones comerciales se soliciten, decidan, escalen y consuman con tr
 
 **Criterios de aceptación**
 
-- CA-01 — **DADO** que una incidencia de marca está asignada a un gestor con autoridad,\
-  **CUANDO** registra decisión y evidencia,\
-  **ENTONCES** el solicitante puede consultar estado, motivo, actor y efecto en su ámbito sin que se duplique el resultado al repetir la confirmación.
-- CA-02 — **DADO** que la incidencia excede la competencia del gestor,\
-  **CUANDO** la escala al responsable válido según la política,\
-  **ENTONCES** se conserva el motivo original y el historial, y escalar no ejecuta la operación restringida.
+CA-01 — Resolver una incidencia con evidencia
+
+Dado que una incidencia de marca está asignada a un gestor que puede resolverla,
+
+Cuando el gestor registra la decisión y su evidencia,
+
+Entonces la persona solicitante puede consultar el estado, el motivo, quién resolvió y el efecto de la decisión dentro de su ámbito.
+
+CA-02 — Confirmar otra vez una resolución ya registrada
+
+Dado que la decisión sobre la incidencia y sus efectos ya quedaron registrados,
+
+Cuando el gestor reenvía la confirmación,
+
+Entonces el sistema no duplica la decisión ni sus efectos.
+
+CA-03 — Derivar una incidencia que excede las facultades del gestor
+
+Dado que la incidencia está fuera de la competencia del gestor,
+
+Cuando el gestor la deriva al responsable autorizado por la política,
+
+Entonces el caso conserva el motivo original y el historial. La derivación no ejecuta la operación restringida.
 
 **Bloqueada por:** HU-AUT-04
 **Relacionada con:** HU-CAJ-08
@@ -2407,12 +4116,21 @@ Que las excepciones comerciales se soliciten, decidan, escalen y consuman con tr
 
 **Criterios de aceptación**
 
-- CA-01 — **DADO** que una aprobación venció o se revocó conforme a la política,\
-  **CUANDO** la persona intenta ejecutar la operación vinculada,\
-  **ENTONCES** se informa que carece de vigencia, sin consumo ni cambio comercial.
-- CA-02 — **DADO** que la aprobación pertenece a otra sucursal,\
-  **CUANDO** se intenta aplicarla desde el nuevo contexto,\
-  **ENTONCES** se deniega y se conserva la autorización en su ámbito original.
+CA-01 — Rechazar el uso de una aprobación vencida o revocada
+
+Dado que la aprobación venció o fue revocada conforme a la política,
+
+Cuando la persona intenta ejecutar la operación vinculada,
+
+Entonces el sistema informa que la aprobación ya no está vigente. No la consume ni realiza el cambio comercial.
+
+CA-02 — Bloquear el uso de una aprobación de otra sucursal
+
+Dado que la aprobación pertenece a una sucursal distinta de la que la persona tiene abierta,
+
+Cuando intenta aplicar esa aprobación,
+
+Entonces el sistema rechaza el uso y conserva la aprobación en su sucursal original.
 
 **Bloqueada por:** HU-AUT-02
 **Relacionada con:** HU-AUT-01, HU-AUT-05, HU-DEV-05, HU-INV-18
@@ -2433,12 +4151,29 @@ Que cada sucursal configure sus medios de pago y la modalidad de emisión tribut
 
 **Criterios de aceptación**
 
-- CA-01 — **DADO** que los medios habilitados de A y B son independientes,\
-  **CUANDO** el Propietario deshabilita uno en A,\
-  **ENTONCES** POS de A lo deja de ofrecer y los medios de B se mantienen.
-- CA-02 — **DADO** que un medio depende de un servicio externo y está indisponible,\
-  **CUANDO** el Cajero consulta sus opciones o intenta confirmar por ese medio,\
-  **ENTONCES** se indica su estado y seleccionar el medio no registra un cobro aprobado.
+CA-01 — Deshabilitar un medio de pago para un solo local
+
+Dado que las sucursales A y B tienen configuraciones de pago independientes,
+
+Cuando el Propietario deshabilita un medio de pago en la sucursal A,
+
+Entonces el Punto de Venta de la sucursal A deja de ofrecer ese medio. Los medios de la sucursal B se mantienen.
+
+CA-02 — Consultar un medio de pago no disponible
+
+Dado que el medio de pago depende de un servicio externo que no está disponible,
+
+Cuando el Cajero consulta los medios de pago,
+
+Entonces el sistema indica que ese medio no está disponible.
+
+CA-03 — Evitar que la selección de un medio no disponible confirme el cobro
+
+Dado que el servicio externo del medio de pago no está disponible,
+
+Cuando el Cajero intenta confirmar por ese medio,
+
+Entonces el sistema indica su estado y no registra un cobro aprobado por el solo hecho de seleccionar el medio.
 
 **Bloqueada por:** HU-ORG-03
 **Relacionada con:** HU-CFG-02, HU-ORG-09, HU-POS-04
@@ -2450,12 +4185,21 @@ Que cada sucursal configure sus medios de pago y la modalidad de emisión tribut
 
 **Criterios de aceptación**
 
-- CA-01 — **DADO** que la sucursal tiene un contribuyente vinculado,\
-  **CUANDO** el Propietario guarda los tipos de documento y la modalidad permitida,\
-  **ENTONCES** la configuración queda aplicada a ese vínculo y se puede consultar el estado del servicio separado del pago.
-- CA-02 — **DADO** que el emisor no confirma la conexión o la emisión,\
-  **CUANDO** se consulta el estado documental,\
-  **ENTONCES** se muestra el resultado verificable sin inventar folios ni alterar documentos históricos.
+CA-01 — Configurar los documentos de venta de una sucursal
+
+Dado que la sucursal tiene un contribuyente vinculado,
+
+Cuando el Propietario guarda los tipos de documento y la modalidad permitida,
+
+Entonces la configuración queda asociada a esa sucursal y a su contribuyente. La vista permite consultar el estado del servicio de emisión por separado del pago.
+
+CA-02 — Mostrar solo el estado confirmado por el emisor
+
+Dado que el emisor no confirmó la conexión o la emisión,
+
+Cuando la persona consulta el estado documental,
+
+Entonces el sistema muestra el estado que se puede verificar. No inventa un folio ni cambia documentos anteriores.
 
 **Bloqueada por:** HU-ORG-03
 **Relacionada con:** HU-CFG-01, HU-ORG-09
@@ -2481,12 +4225,21 @@ Que la plataforma se opere con cuentas, planes y soporte acotado, sin acceso com
 
 **Criterios de aceptación**
 
-- CA-01 — **DADO** que el Superadministrador identifica la cuenta SaaS y su organización vinculada,\
-  **CUANDO** cambia el plan o estado de esa cuenta,\
-  **ENTONCES** solo cambia la cuenta elegida y se auditan el valor anterior y nuevo, la persona y la fecha.
-- CA-02 — **DADO** que hay operaciones comerciales registradas,\
-  **CUANDO** se consulta su estado después de un cambio de plan,\
-  **ENTONCES** ventas, inventario y caja se conservan, y el cambio no acredita un cobro sin confirmación del servicio correspondiente.
+CA-01 — Cambiar el plan o estado de una cuenta de plataforma
+
+Dado que el Superadministrador identificó la cuenta y su organización vinculada,
+
+Cuando cambia el plan o el estado de esa cuenta,
+
+Entonces solo cambia la cuenta elegida. La bitácora muestra el valor anterior, el nuevo, quién efectuó el cambio y cuándo.
+
+CA-02 — Consultar las operaciones después de un cambio de plan
+
+Dado que la organización tiene operaciones comerciales registradas y su plan cambió,
+
+Cuando el Superadministrador consulta el estado de la cuenta,
+
+Entonces las ventas, las existencias y la caja mantienen sus registros. El cambio de plan no se considera un cobro sin confirmación del servicio correspondiente.
 
 **Bloqueada por:** —
 **Relacionada con:** —
@@ -2498,12 +4251,37 @@ Que la plataforma se opere con cuentas, planes y soporte acotado, sin acceso com
 
 **Criterios de aceptación**
 
-- CA-01 — **DADO** que hay una incidencia asociada a una organización,\
-  **CUANDO** soporte crea el ticket y registra una decisión de cierre,\
-  **ENTONCES** quedan identificador, persona, fechas, cambios de estado y motivo de resolución sin datos de otros clientes.
-- CA-02 — **DADO** que un ticket cerrado recibe nueva evidencia o solo se añade una nota a uno abierto,\
-  **CUANDO** se actualiza el ticket,\
-  **ENTONCES** la reapertura requiere una acción explícita y la nota por sí sola no cambia el estado.
+CA-01 — Crear un ticket para una organización
+
+Dado que hay una incidencia asociada a una organización,
+
+Cuando la persona de soporte crea el ticket,
+
+Entonces el sistema registra un identificador, quién lo creó, las fechas y el estado. El ticket no incluye datos de otros clientes.
+
+CA-02 — Registrar la decisión de cierre de un ticket
+
+Dado que hay un ticket abierto vinculado a una organización,
+
+Cuando la persona de soporte registra la decisión de cierre y su motivo,
+
+Entonces el historial registra quién resolvió el caso, cuándo, por qué y cómo cambió su estado, sin mostrar datos de otros clientes.
+
+CA-03 — Reabrir expresamente un ticket con evidencia nueva
+
+Dado que un ticket cerrado recibió nueva evidencia,
+
+Cuando la persona de soporte decide reabrirlo,
+
+Entonces el sistema solo cambia el estado a abierto cuando la persona confirma la reapertura.
+
+CA-04 — Añadir una nota sin cambiar el estado de un ticket
+
+Dado que hay un ticket abierto,
+
+Cuando la persona de soporte añade una nota,
+
+Entonces la nota queda en el ticket y su estado sigue abierto.
 
 **Bloqueada por:** —
 **Relacionada con:** HU-SUP-01, HU-SUP-06
@@ -2515,15 +4293,37 @@ Que la plataforma se opere con cuentas, planes y soporte acotado, sin acceso com
 
 **Criterios de aceptación**
 
-- CA-01 — **DADO** que la incidencia justifica acceso restringido,\
-  **CUANDO** el Superadministrador solicita una autorización excepcional,\
-  **ENTONCES** se guarda organización, motivo, recursos, acciones y período, y el acceso sigue denegado mientras esté pendiente.
-- CA-02 — **DADO** que el permiso está vigente y solo autoriza un recurso de A,\
-  **CUANDO** el agente consulta ese recurso y luego intenta abrir B u operar POS,\
-  **ENTONCES** la consulta autorizada se audita y se deniegan las acciones fuera del alcance.
-- CA-03 — **DADO** que el permiso expira o se revoca,\
-  **CUANDO** el agente intenta acceder de nuevo, incluso con la sesión abierta,\
-  **ENTONCES** se bloquea el acceso y se conserva la auditoría con actor, incidencia, objeto, acción, fecha y resultado.
+CA-01 — Solicitar acceso excepcional sin habilitarlo
+
+Dado que la incidencia justifica pedir acceso a información restringida,
+
+Cuando el Superadministrador envía la solicitud,
+
+Entonces la solicitud identifica la organización, el motivo, los recursos, las acciones y el período solicitado. El acceso sigue bloqueado mientras se decide.
+
+CA-02 — Registrar una consulta autorizada de un recurso
+
+Dado que el permiso está vigente y solo autoriza un recurso de la organización A,
+
+Cuando la persona de soporte consulta ese recurso,
+
+Entonces el sistema permite la consulta y la registra en la bitácora.
+
+CA-03 — Bloquear accesos fuera del permiso excepcional
+
+Dado que el permiso solo cubre un recurso de la organización A,
+
+Cuando la persona de soporte intenta abrir datos de la organización B o usar el Punto de Venta,
+
+Entonces el sistema deniega esas acciones.
+
+CA-04 — Bloquear el acceso después del vencimiento o la revocación
+
+Dado que el permiso excepcional venció o fue revocado,
+
+Cuando la persona de soporte intenta acceder de nuevo, incluso con una sesión abierta,
+
+Entonces el sistema bloquea el acceso y conserva la bitácora con la persona, la incidencia, el recurso, la acción, la fecha y el resultado.
 
 **Bloqueada por:** HU-SUP-02
 **Relacionada con:** HU-AUT-02, HU-SUP-08
@@ -2535,12 +4335,29 @@ Que la plataforma se opere con cuentas, planes y soporte acotado, sin acceso com
 
 **Criterios de aceptación**
 
-- CA-01 — **DADO** que hay métricas de disponibilidad y alertas técnicas,\
-  **CUANDO** el Superadministrador consulta el monitoreo,\
-  **ENTONCES** cada indicador identifica su fuente y actualización y cada alerta muestra estado y fecha de cambio.
-- CA-02 — **DADO** que no hay medición disponible o la persona intenta abrir saldos comerciales desde monitoreo,\
-  **CUANDO** consulta el resultado,\
-  **ENTONCES** se informa la falta de medición y se deniega el acceso a ventas, clientes o fiados fuera del permiso.
+CA-01 — Consultar indicadores y alertas de la plataforma
+
+Dado que hay mediciones de disponibilidad y alertas técnicas,
+
+Cuando el Superadministrador abre el monitoreo,
+
+Entonces cada indicador muestra de dónde viene el dato y cuándo se actualizó. Cada alerta muestra su estado y la fecha del último cambio.
+
+CA-02 — Avisar que falta una medición
+
+Dado que no hay un dato disponible para un indicador,
+
+Cuando el Superadministrador consulta ese indicador,
+
+Entonces el monitoreo informa que la medición no está disponible.
+
+CA-03 — Bloquear datos comerciales desde el monitoreo
+
+Dado que el permiso de monitoreo no cubre información comercial,
+
+Cuando el Superadministrador intenta abrir ventas, clientes, saldos o fiados,
+
+Entonces el sistema deniega el acceso a los datos fuera de su permiso.
 
 **Bloqueada por:** —
 **Relacionada con:** HU-SUP-01
@@ -2552,12 +4369,21 @@ Que la plataforma se opere con cuentas, planes y soporte acotado, sin acceso com
 
 **Criterios de aceptación**
 
-- CA-01 — **DADO** que un servicio global presenta una falla de conexión,\
-  **CUANDO** el Superadministrador registra la incidencia,\
-  **ENTONCES** la ficha identifica servicio, entorno, estado, actor y fecha, sin exponer secretos ni modificar pagos, impuestos o datos legales de comercios.
-- CA-02 — **DADO** que la conexión no está acreditada,\
-  **CUANDO** se consulta el estado del servicio,\
-  **ENTONCES** la plataforma muestra la indisponibilidad observada y no comunica una certificación o conexión inexistente.
+CA-01 — Registrar una falla de conexión de la plataforma
+
+Dado que un servicio general presenta una falla de conexión,
+
+Cuando el Superadministrador registra la incidencia,
+
+Entonces la ficha muestra el servicio, el entorno, el estado, quién registró la falla y cuándo. No expone información secreta ni cambia pagos, impuestos o datos legales de los comercios.
+
+CA-02 — Mostrar una conexión que no se pudo confirmar
+
+Dado que no hay evidencia de que el servicio esté conectado,
+
+Cuando el Superadministrador consulta el estado del servicio,
+
+Entonces la plataforma muestra la indisponibilidad observada y no afirma que exista una conexión o certificación sin respaldo.
 
 **Bloqueada por:** —
 **Relacionada con:** HU-SUP-02, HU-SUP-05
@@ -2569,12 +4395,21 @@ Que la plataforma se opere con cuentas, planes y soporte acotado, sin acceso com
 
 **Criterios de aceptación**
 
-- CA-01 — **DADO** que hay una cuenta global con registros de auditoría,\
-  **CUANDO** el Superadministrador autorizado modifica su estado o rol permitido,\
-  **ENTONCES** la gestión se registra en plataforma y se conserva la auditoría de la persona afectada.
-- CA-02 — **DADO** que se completa una gestión de cuenta global,\
-  **CUANDO** el operador intenta vender, editar stock o consultar transacciones de un cliente,\
-  **ENTONCES** se deniega el acceso comercial que no surja de una autorización independiente.
+CA-01 — Modificar una cuenta global y conservar su historial
+
+Dado que la cuenta global tiene registros de auditoría,
+
+Cuando el Superadministrador cambia el estado de la cuenta o le asigna un rol permitido,
+
+Entonces la plataforma registra el cambio y conserva la bitácora de la persona afectada.
+
+CA-02 — Impedir que una gestión de cuenta conceda acceso comercial
+
+Dado que el operador terminó una gestión de cuenta global y carece de un permiso comercial independiente,
+
+Cuando intenta vender, editar existencias o consultar transacciones de un cliente,
+
+Entonces el sistema deniega el acceso comercial.
 
 **Bloqueada por:** —
 **Relacionada con:** HU-SUP-01, HU-USR-11
@@ -2586,12 +4421,21 @@ Que la plataforma se opere con cuentas, planes y soporte acotado, sin acceso com
 
 **Criterios de aceptación**
 
-- CA-01 — **DADO** que hay un ticket sin autorización excepcional de acceso,\
-  **CUANDO** soporte revisa la incidencia y responde con metadatos técnicos permitidos,\
-  **ENTONCES** el diagnóstico queda ligado al ticket con persona y fecha sin abrir recursos comerciales.
-- CA-02 — **DADO** que soporte solicita ampliar el acceso o cambia el estado del ticket,\
-  **CUANDO** intenta abrir información restringida,\
-  **ENTONCES** la solicitud o el cambio de estado no concede acceso y se informa la restricción.
+CA-01 — Diagnosticar un ticket con información técnica permitida
+
+Dado que el ticket no tiene una autorización excepcional de acceso,
+
+Cuando la persona de soporte revisa la incidencia y responde usando los datos técnicos que sí puede consultar,
+
+Entonces el sistema vincula el diagnóstico al ticket con la persona y la fecha, sin abrir recursos comerciales.
+
+CA-02 — Mantener la restricción al solicitar acceso o cambiar el estado
+
+Dado que soporte solicitó ampliar el acceso o cambió el estado del ticket, pero no recibió permiso adicional,
+
+Cuando la persona intenta abrir información restringida,
+
+Entonces el sistema deniega el acceso e informa la restricción. Ni la solicitud ni el cambio de estado conceden permiso.
 
 **Bloqueada por:** HU-SUP-02
 **Relacionada con:** HU-SUP-03
@@ -2699,12 +4543,21 @@ Las reglas respaldadas se comprueban en los incrementos que contienen el comport
 
 **Escenarios de verificación**
 
-- VER-01 — **DADO** que la sesión corresponde al Superadministrador de plataforma,\
-  **CUANDO** intenta acceder a POS o confirmar una venta de un comercio, incluso desde un enlace directo,\
-  **ENTONCES** se deniega la operación y Administración de Plataforma sigue disponible.
-- VER-02 — **DADO** que existe un permiso excepcional de diagnóstico,\
-  **CUANDO** el Superadministrador intenta usarlo para vender o ajustar inventario,\
-  **ENTONCES** se rechaza la acción y los saldos comerciales se conservan.
+VER-01 — Bloquear el Punto de Venta para el Superadministrador
+
+Dado que la sesión corresponde al Superadministrador de plataforma,
+
+Cuando intenta acceder a POS o confirmar una venta de un comercio, incluso desde un enlace directo,
+
+Entonces se deniega la operación y Administración de Plataforma sigue disponible.
+
+VER-02 — Restringir el permiso excepcional de diagnóstico
+
+Dado que existe un permiso excepcional de diagnóstico,
+
+Cuando el Superadministrador intenta usarlo para vender o ajustar inventario,
+
+Entonces se rechaza la acción y los saldos comerciales se conservan.
 ## Verificación del incremento
 
 Las pruebas de integración comprueban que un mismo hecho queda consistente en todos los módulos. No son historias de usuario: se ejecutan sobre los Incrementos que habilitan las historias de los cortes correspondientes.
@@ -2713,69 +4566,117 @@ Las pruebas de integración comprueban que un mismo hecho queda consistente en t
 
 **Escenarios de verificación**
 
-- ESC-01 — **DADO** que el local tiene 8 unidades y se confirma una venta en efectivo de 1 unidad a $1.000,\
-  **CUANDO** se consultan venta, caja, inventario y reporte después de reenviar la confirmación,\
-  **ENTONCES** existe una venta por $1.000, un cobro en la caja, 7 unidades y una sola imputación de $1.000 en el reporte para esa sucursal y fecha.
-- ESC-02 — **DADO** que se rechaza la operación antes del cobro,\
-  **CUANDO** se consultan los mismos registros,\
-  **ENTONCES** no hay venta confirmada, cobro ni descuento de stock.
+ESC-01 — Comprobar una venta confirmada sin duplicados
+
+Dado que el local tiene 8 unidades y se confirma una venta en efectivo de 1 unidad a $1.000,
+
+Cuando se consultan venta, caja, inventario y reporte después de reenviar la confirmación,
+
+Entonces existe una venta por $1.000, un cobro en la caja, 7 unidades y una sola imputación de $1.000 en el reporte para esa sucursal y fecha.
+
+ESC-02 — Comprobar el rechazo antes del cobro
+
+Dado que se rechaza la operación antes del cobro,
+
+Cuando se consultan los mismos registros,
+
+Entonces no hay venta confirmada, cobro ni descuento de stock.
 
 #### PRUEBA-TRV-02 · Compra y recepción impactan stock y pendientes
 
 **Escenarios de verificación**
 
-- ESC-01 — **DADO** que la orden solicita 10 unidades y el stock inicial es conocido,\
-  **CUANDO** se reciben 6 y luego las 4 restantes,\
-  **ENTONCES** el stock aumenta primero 6 y después 4, y la orden pasa de parcial a completa conservando las dos recepciones con actor y fecha.
-- ESC-02 — **DADO** que todavía faltan unidades o se repite la primera confirmación,\
-  **CUANDO** se consulta la orden y el stock,\
-  **ENTONCES** se conserva el pendiente real y la recepción no vuelve a sumar unidades.
+ESC-01 — Conciliar dos recepciones de una orden
+
+Dado que la orden solicita 10 unidades y el stock inicial es conocido,
+
+Cuando se reciben 6 y luego las 4 restantes,
+
+Entonces el stock aumenta primero 6 y después 4, y la orden pasa de parcial a completa conservando las dos recepciones con actor y fecha.
+
+ESC-02 — Mantener los pendientes tras un reenvío
+
+Dado que todavía faltan unidades o se repite la primera confirmación,
+
+Cuando se consulta la orden y el stock,
+
+Entonces se conserva el pendiente real y la recepción no vuelve a sumar unidades.
 
 #### PRUEBA-TRV-03 · Transferencia conserva unidades entre ubicaciones
 
 **Escenarios de verificación**
 
-- ESC-01 — **DADO** que origen despacha 5 unidades y destino recibe 4,\
-  **CUANDO** se comparan movimientos y saldos de origen, destino y tránsito,\
-  **ENTONCES** origen registra una salida de 5, destino una entrada de 4 y 1 queda pendiente de resolución con la misma referencia.
-- ESC-02 — **DADO** que se reenvía la recepción de 4,\
-  **CUANDO** se consultan los tres saldos,\
-  **ENTONCES** se conservan los mismos movimientos y la unidad pendiente.
+ESC-01 — Conciliar las unidades de un traslado
+
+Dado que origen despacha 5 unidades y destino recibe 4,
+
+Cuando se comparan movimientos y saldos de origen, destino y tránsito,
+
+Entonces origen registra una salida de 5, destino una entrada de 4 y 1 queda pendiente de resolución con la misma referencia.
+
+ESC-02 — Revisar los saldos tras reenviar la recepción
+
+Dado que se reenvía la recepción de 4,
+
+Cuando se consultan los tres saldos,
+
+Entonces se conservan los mismos movimientos y la unidad pendiente.
 
 #### PRUEBA-TRV-04 · Fiado, abono y reportes distinguen ventas de cobros
 
 **Escenarios de verificación**
 
-- ESC-01 — **DADO** que se confirma una venta a fiado por $10.000 y luego un abono en efectivo por $4.000,\
-  **CUANDO** se consultan el libro del cliente, el turno y los reportes,\
-  **ENTONCES** la deuda queda en $6.000, el turno recibe $4.000, el reporte muestra $10.000 en ventas y $4.000 en cobros, sin registrar una segunda venta.
+ESC-01 — Distinguir la venta a fiado del abono
+
+Dado que se confirma una venta a fiado por $10.000 y luego un abono en efectivo por $4.000,
+
+Cuando se consultan el libro del cliente, el turno y los reportes,
+
+Entonces la deuda queda en $6.000, el turno recibe $4.000, el reporte muestra $10.000 en ventas y $4.000 en cobros, sin registrar una segunda venta.
 
 #### PRUEBA-TRV-05 · Devolución parcial conserva integridad de todos los módulos
 
 **Escenarios de verificación**
 
-- ESC-01 — **DADO** que una venta de dos unidades a $1.000 queda registrada y en un día posterior se devuelve una unidad apta,\
-  **CUANDO** se revisan venta, reintegro, existencias y reporte,\
-  **ENTONCES** la venta original y ambas unidades siguen en el historial, se reintegran $1.000 una vez, el stock vendible aumenta 1 y el ajuste se reporta en su fecha.
-- ESC-02 — **DADO** que la confirmación de devolución ya fue procesada,\
-  **CUANDO** se reenvía,\
-  **ENTONCES** no se agrega un segundo reintegro ni se devuelve otra unidad.
+ESC-01 — Cuadrar una devolución parcial
+
+Dado que una venta de dos unidades a $1.000 queda registrada y en un día posterior se devuelve una unidad apta,
+
+Cuando se revisan venta, reintegro, existencias y reporte,
+
+Entonces la venta original y ambas unidades siguen en el historial, se reintegran $1.000 una vez, el stock vendible aumenta 1 y el ajuste se reporta en su fecha.
+
+ESC-02 — Evitar repetir un reintegro
+
+Dado que la confirmación de devolución ya fue procesada,
+
+Cuando se reenvía,
+
+Entonces no se agrega un segundo reintegro ni se devuelve otra unidad.
 
 #### PRUEBA-TRV-06 · Separación de datos entre organizaciones
 
 **Escenarios de verificación**
 
-- ESC-01 — **DADO** que dos organizaciones tienen registros de venta, inventario y clientes y una persona solo está asignada a A,\
-  **CUANDO** intenta leer, editar o exportar datos de B usando sus identificadores,\
-  **ENTONCES** el servicio deniega el acceso sin devolver datos personales o saldos, y los registros de ambas organizaciones conservan su estado.
+ESC-01 — Proteger los datos de otra organización
+
+Dado que dos organizaciones tienen registros de venta, inventario y clientes y una persona solo está asignada a A,
+
+Cuando intenta leer, editar o exportar datos de B usando sus identificadores,
+
+Entonces el servicio deniega el acceso sin devolver datos personales o saldos, y los registros de ambas organizaciones conservan su estado.
 
 #### PRUEBA-TRV-07 · Consistencia de filtros y estados vacíos
 
 **Escenarios de verificación**
 
-- ESC-01 — **DADO** que el período de A tiene datos, otro período de A no tiene ventas y B tiene otros importes,\
-  **CUANDO** se alternan los filtros de período y sucursal autorizada,\
-  **ENTONCES** cada total y listado coincide con su filtro en fechas y CLP, el período vacío muestra $0 y conserva opciones para cambiar filtros.
+ESC-01 — Consultar períodos y sucursales con y sin datos
+
+Dado que el período de A tiene datos, otro período de A no tiene ventas y B tiene otros importes,
+
+Cuando se alternan los filtros de período y sucursal autorizada,
+
+Entonces cada total y listado coincide con su filtro en fechas y CLP, el período vacío muestra $0 y conserva opciones para cambiar filtros.
 
 
 ## Definition of Ready y Definition of Done
