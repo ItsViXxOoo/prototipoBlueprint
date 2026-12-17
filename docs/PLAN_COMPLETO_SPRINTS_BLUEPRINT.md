@@ -62,12 +62,12 @@ La numeración indica el orden de referencia. Antes de seleccionar un sprint, re
 
 | # | Historia | Prioridad | Criterios | Decisión abierta |
 |---:|---|---|---|---|
-| 1 | [HU-ACC-07](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-acc-07--registro-de-cuenta-del-propietario) · Registro de cuenta del propietario | Must | CA-01 a CA-03 | Sí |
-| 2 | [HU-ACC-08](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-acc-08--inicio-de-sesión-por-credenciales) · Inicio de sesión por credenciales | Must | CA-01 a CA-03 | — |
-| 3 | [HU-ORG-01](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-org-01--registro-inicial-de-almacén-único-y-configuración-mínima) · Registro inicial de almacén único y configuración mínima | Must | CA-01 a CA-02 | — |
-| 4 | [HU-ORG-02](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-org-02--crear-marca-comercial) · Crear marca comercial | Must | CA-01 a CA-03 | — |
-| 5 | [HU-ORG-04](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-org-04--registrar-y-editar-empresacontribuyente) · Registrar y editar Empresa/Contribuyente | Must | CA-01 a CA-03 | — |
-| 6 | [HU-ACC-04](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-acc-04--acceso-restringido-a-recursos-fuera-del-ámbito) · Acceso restringido a recursos fuera del ámbito | Must | CA-01 a CA-04 | Sí |
+| 1 | [HU-ACC-07](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-acc-07--registro-de-cuenta-del-propietario) · Registro de cuenta del propietario | Alta | CA-01 a CA-03 | Sí |
+| 2 | [HU-ACC-08](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-acc-08--inicio-de-sesión-por-credenciales) · Inicio de sesión por credenciales | Alta | CA-01 a CA-03 | — |
+| 3 | [HU-ORG-01](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-org-01--registro-inicial-de-almacén-único-y-configuración-mínima) · Registro inicial de almacén único y configuración mínima | Alta | CA-01 a CA-02 | — |
+| 4 | [HU-ORG-02](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-org-02--crear-marca-comercial) · Crear marca comercial | Alta | CA-01 a CA-03 | — |
+| 5 | [HU-ORG-04](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-org-04--registrar-y-editar-empresacontribuyente) · Registrar y editar Empresa/Contribuyente | Alta | CA-01 a CA-03 | — |
+| 6 | [HU-ACC-04](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-acc-04--acceso-restringido-a-recursos-fuera-del-ámbito) · Acceso restringido a recursos fuera del ámbito | Alta | CA-01 a CA-04 | Sí |
 
 **Dependencias.** `HU-ORG-01` requiere `HU-ACC-08` · `HU-ACC-04` requiere `HU-ACC-08`.
 
@@ -84,13 +84,13 @@ La numeración indica el orden de referencia. Antes de seleccionar un sprint, re
 
 | # | Historia | Prioridad | Criterios | Decisión abierta |
 |---:|---|---|---|---|
-| 1 | [HU-INV-02](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-inv-02--buscar-producto-por-código-de-barras-local) · Buscar producto por código de barras local | Must | CA-01 a CA-02 | — |
-| 2 | [HU-ORG-03](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-org-03--crear-sucursal-y-asociar-contribuyente) · Crear sucursal y asociar contribuyente | Must | CA-01 a CA-03 | — |
-| 3 | [HU-INV-01](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-inv-01--consultar-inventario-de-sucursal) · Consultar inventario de sucursal | Must | CA-01 a CA-03 | — |
-| 4 | [HU-INV-04](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-inv-04--incorporar-producto-existente-a-otra-sucursal) · Incorporar producto existente a otra sucursal | Must | CA-01 a CA-02 | — |
-| 5 | [HU-ORG-05](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-org-05--editar-y-consultar-marca-o-sucursal) · Editar y consultar marca o sucursal | Must | CA-01 a CA-03 | — |
-| 6 | [HU-ORG-14](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-org-14--configurar-bodegas-de-una-sucursal) · Configurar bodegas de una sucursal | Must | CA-01 a CA-02 | — |
-| 7 | [HU-INV-03](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-inv-03--registro-asistido-de-producto-nuevo) · Registro asistido de producto nuevo | Must | CA-01 a CA-03 | Sí |
+| 1 | [HU-INV-02](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-inv-02--buscar-producto-por-código-de-barras-local) · Buscar producto por código de barras local | Alta | CA-01 a CA-02 | — |
+| 2 | [HU-ORG-03](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-org-03--crear-sucursal-y-asociar-contribuyente) · Crear sucursal y asociar contribuyente | Alta | CA-01 a CA-03 | — |
+| 3 | [HU-INV-01](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-inv-01--consultar-inventario-de-sucursal) · Consultar inventario de sucursal | Alta | CA-01 a CA-03 | — |
+| 4 | [HU-INV-04](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-inv-04--incorporar-producto-existente-a-otra-sucursal) · Incorporar producto existente a otra sucursal | Alta | CA-01 a CA-02 | — |
+| 5 | [HU-ORG-05](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-org-05--editar-y-consultar-marca-o-sucursal) · Editar y consultar marca o sucursal | Alta | CA-01 a CA-03 | — |
+| 6 | [HU-ORG-14](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-org-14--configurar-bodegas-de-una-sucursal) · Configurar bodegas de una sucursal | Alta | CA-01 a CA-02 | — |
+| 7 | [HU-INV-03](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-inv-03--registro-asistido-de-producto-nuevo) · Registro asistido de producto nuevo | Alta | CA-01 a CA-03 | Sí |
 
 **Dependencias.** `HU-ORG-03` requiere `HU-ORG-02` (Sprint 01), `HU-ORG-04` (Sprint 01) · `HU-INV-01` requiere `HU-ORG-03` · `HU-INV-04` requiere `HU-ORG-03` · `HU-ORG-05` requiere `HU-ORG-03` · `HU-ORG-14` requiere `HU-ORG-03`.
 
@@ -106,15 +106,15 @@ La numeración indica el orden de referencia. Antes de seleccionar un sprint, re
 
 | # | Historia | Prioridad | Criterios | Decisión abierta |
 |---:|---|---|---|---|
-| 1 | [HU-USR-06](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-usr-06--proteger-las-asignaciones-frente-a-concesiones-indebidas) · Proteger las asignaciones frente a concesiones indebidas | Must | CA-01 a CA-03 | — |
-| 2 | [HU-ACC-01](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-acc-01--elegir-función-y-ámbito-al-iniciar-sesión) · Elegir función y ámbito al iniciar sesión | Must | CA-01 a CA-03 | — |
-| 3 | [HU-ACC-02](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-acc-02--ingreso-directo-al-módulo-principal-del-rol) · Ingreso directo al módulo principal del rol | Must | CA-01 a CA-02 | — |
-| 4 | [HU-ACC-06](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-acc-06--cuenta-sin-asignaciones-desactivada-o-suspendida) · Cuenta sin asignaciones, desactivada o suspendida | Must | CA-01 a CA-04 | — |
-| 5 | [HU-ORG-08](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-org-08--configurar-cajas-de-una-sucursal) · Configurar cajas de una sucursal | Must | CA-01 a CA-03 | Sí |
-| 6 | [HU-USR-01](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-usr-01--registrar-e-invitar-a-un-trabajador) · Registrar e invitar a un trabajador | Must | CA-01 a CA-04 | Sí |
-| 7 | [HU-USR-02](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-usr-02--asignar-administrador-general-por-persona-y-marca) · Asignar Administrador General por persona y marca | Must | CA-01 a CA-04 | — |
-| 8 | [HU-USR-04](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-usr-04--editar-una-asignación-individual) · Editar una asignación individual | Must | CA-01 a CA-02 | — |
-| 9 | [HU-USR-10](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-usr-10--revocar-una-asignación-concreta) · Revocar una asignación concreta | Must | CA-01 a CA-02 | — |
+| 1 | [HU-USR-06](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-usr-06--proteger-las-asignaciones-frente-a-concesiones-indebidas) · Proteger las asignaciones frente a concesiones indebidas | Alta | CA-01 a CA-03 | — |
+| 2 | [HU-ACC-01](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-acc-01--elegir-función-y-ámbito-al-iniciar-sesión) · Elegir función y ámbito al iniciar sesión | Alta | CA-01 a CA-03 | — |
+| 3 | [HU-ACC-02](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-acc-02--ingreso-directo-al-módulo-principal-del-rol) · Ingreso directo al módulo principal del rol | Alta | CA-01 a CA-02 | — |
+| 4 | [HU-ACC-06](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-acc-06--cuenta-sin-asignaciones-desactivada-o-suspendida) · Cuenta sin asignaciones, desactivada o suspendida | Alta | CA-01 a CA-04 | — |
+| 5 | [HU-ORG-08](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-org-08--configurar-cajas-de-una-sucursal) · Configurar cajas de una sucursal | Alta | CA-01 a CA-03 | Sí |
+| 6 | [HU-USR-01](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-usr-01--registrar-e-invitar-a-un-trabajador) · Registrar e invitar a un trabajador | Alta | CA-01 a CA-04 | Sí |
+| 7 | [HU-USR-02](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-usr-02--asignar-administrador-general-por-persona-y-marca) · Asignar Administrador General por persona y marca | Alta | CA-01 a CA-04 | — |
+| 8 | [HU-USR-04](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-usr-04--editar-una-asignación-individual) · Editar una asignación individual | Alta | CA-01 a CA-02 | — |
+| 9 | [HU-USR-10](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-usr-10--revocar-una-asignación-concreta) · Revocar una asignación concreta | Alta | CA-01 a CA-02 | — |
 
 **Dependencias.** `HU-ACC-01` requiere `HU-ACC-08` (Sprint 01) · `HU-ACC-02` requiere `HU-ACC-08` (Sprint 01) · `HU-ACC-06` requiere `HU-ACC-08` (Sprint 01) · `HU-ORG-08` requiere `HU-ORG-03` (Sprint 02) · `HU-USR-01` requiere `HU-ACC-08` (Sprint 01) · `HU-USR-02` requiere `HU-ORG-02` (Sprint 01).
 
@@ -131,11 +131,11 @@ La numeración indica el orden de referencia. Antes de seleccionar un sprint, re
 
 | # | Historia | Prioridad | Criterios | Decisión abierta |
 |---:|---|---|---|---|
-| 1 | [HU-ACC-03](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-acc-03--cambio-de-organización-marca-o-sucursal) · Cambio de organización, marca o sucursal | Must | CA-01 a CA-04 | — |
-| 2 | [HU-USR-03](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-usr-03--asignar-admin-de-sucursal-y-colaboradores-a-locales) · Asignar Admin. de Sucursal y colaboradores a locales | Must | CA-01 a CA-02 | — |
-| 3 | [HU-ORG-07](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-org-07--suspender-o-reactivar-organización-desde-plataforma) · Suspender o reactivar organización desde plataforma | Should | CA-01 a CA-03 | — |
-| 4 | [HU-USR-09](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-usr-09--consultar-historial-de-acciones-y-delegaciones) · Consultar historial de acciones y delegaciones | Should | CA-01 a CA-03 | — |
-| 5 | [HU-USR-11](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-usr-11--desactivar-una-persona-sin-borrar-su-historial) · Desactivar una persona sin borrar su historial | Should | CA-01 a CA-02 | — |
+| 1 | [HU-ACC-03](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-acc-03--cambio-de-organización-marca-o-sucursal) · Cambio de organización, marca o sucursal | Alta | CA-01 a CA-04 | — |
+| 2 | [HU-USR-03](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-usr-03--asignar-admin-de-sucursal-y-colaboradores-a-locales) · Asignar Admin. de Sucursal y colaboradores a locales | Alta | CA-01 a CA-02 | — |
+| 3 | [HU-ORG-07](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-org-07--suspender-o-reactivar-organización-desde-plataforma) · Suspender o reactivar organización desde plataforma | Media | CA-01 a CA-03 | — |
+| 4 | [HU-USR-09](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-usr-09--consultar-historial-de-acciones-y-delegaciones) · Consultar historial de acciones y delegaciones | Media | CA-01 a CA-03 | — |
+| 5 | [HU-USR-11](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-usr-11--desactivar-una-persona-sin-borrar-su-historial) · Desactivar una persona sin borrar su historial | Media | CA-01 a CA-02 | — |
 
 **Dependencias.** `HU-ACC-03` requiere `HU-ACC-08` (Sprint 01) · `HU-USR-03` requiere `HU-ORG-08` (Sprint 03), `HU-ORG-14` (Sprint 02).
 
@@ -147,11 +147,11 @@ La numeración indica el orden de referencia. Antes de seleccionar un sprint, re
 
 | # | Historia | Prioridad | Criterios | Decisión abierta |
 |---:|---|---|---|---|
-| 1 | [HU-ACC-05](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-acc-05--salida-segura-con-operaciones-pendientes) · Salida segura con operaciones pendientes | Should | CA-01 a CA-02 | Sí |
-| 2 | [HU-ACC-09](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-acc-09--recuperación-de-acceso) · Recuperación de acceso | Should | CA-01 a CA-04 | Sí |
-| 3 | [HU-ACC-11](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-acc-11--reanudar-una-sesión-vigente-con-permisos-actuales) · Reanudar una sesión vigente con permisos actuales | Should | CA-01 a CA-02 | Sí |
-| 4 | [HU-USR-05](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-usr-05--usuario-con-dos-funciones-operativas) · Usuario con dos funciones operativas | Should | CA-01 a CA-02 | — |
-| 5 | [HU-ACC-10](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-acc-10--cambio-de-rol-activo-de-una-misma-persona) · Cambio de rol activo de una misma persona | Should | CA-01 a CA-03 | Sí |
+| 1 | [HU-ACC-05](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-acc-05--salida-segura-con-operaciones-pendientes) · Salida segura con operaciones pendientes | Media | CA-01 a CA-02 | Sí |
+| 2 | [HU-ACC-09](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-acc-09--recuperación-de-acceso) · Recuperación de acceso | Media | CA-01 a CA-04 | Sí |
+| 3 | [HU-ACC-11](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-acc-11--reanudar-una-sesión-vigente-con-permisos-actuales) · Reanudar una sesión vigente con permisos actuales | Media | CA-01 a CA-02 | Sí |
+| 4 | [HU-USR-05](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-usr-05--usuario-con-dos-funciones-operativas) · Usuario con dos funciones operativas | Media | CA-01 a CA-02 | — |
+| 5 | [HU-ACC-10](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-acc-10--cambio-de-rol-activo-de-una-misma-persona) · Cambio de rol activo de una misma persona | Media | CA-01 a CA-03 | Sí |
 
 **Dependencias.** `HU-ACC-05` requiere `HU-ACC-08` (Sprint 01) · `HU-ACC-09` requiere `HU-ACC-08` (Sprint 01) · `HU-ACC-11` requiere `HU-ACC-08` (Sprint 01) · `HU-USR-05` requiere `HU-USR-03` (Sprint 04) · `HU-ACC-10` requiere `HU-ACC-08` (Sprint 01), `HU-USR-05`.
 
@@ -170,11 +170,11 @@ La numeración indica el orden de referencia. Antes de seleccionar un sprint, re
 
 | # | Historia | Prioridad | Criterios | Decisión abierta |
 |---:|---|---|---|---|
-| 1 | [HU-CAJ-01](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-caj-01--apertura-de-caja-con-fondo-inicial) · Apertura de caja con fondo inicial | Must | CA-01 a CA-02 | Sí |
-| 2 | [HU-CAJ-02](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-caj-02--registrar-ingreso-o-retiro-de-efectivo) · Registrar ingreso o retiro de efectivo | Must | CA-01 a CA-04 | — |
-| 3 | [HU-CAJ-03](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-caj-03--clasificar-gasto-operativo-y-retiro-personal) · Clasificar gasto operativo y retiro personal | Must | CA-01 a CA-02 | — |
-| 4 | [HU-CAJ-06](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-caj-06--consultar-historial-de-múltiples-turnos) · Consultar historial de múltiples turnos | Must | CA-01 a CA-04 | — |
-| 5 | [HU-CAJ-07](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-caj-07--supervisor-gestiona-múltiples-cajas-asignadas) · Supervisor gestiona múltiples cajas asignadas | Should | CA-01 a CA-02 | — |
+| 1 | [HU-CAJ-01](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-caj-01--apertura-de-caja-con-fondo-inicial) · Apertura de caja con fondo inicial | Alta | CA-01 a CA-02 | Sí |
+| 2 | [HU-CAJ-02](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-caj-02--registrar-ingreso-o-retiro-de-efectivo) · Registrar ingreso o retiro de efectivo | Alta | CA-01 a CA-04 | — |
+| 3 | [HU-CAJ-03](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-caj-03--clasificar-gasto-operativo-y-retiro-personal) · Clasificar gasto operativo y retiro personal | Alta | CA-01 a CA-02 | — |
+| 4 | [HU-CAJ-06](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-caj-06--consultar-historial-de-múltiples-turnos) · Consultar historial de múltiples turnos | Alta | CA-01 a CA-04 | — |
+| 5 | [HU-CAJ-07](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-caj-07--supervisor-gestiona-múltiples-cajas-asignadas) · Supervisor gestiona múltiples cajas asignadas | Media | CA-01 a CA-02 | — |
 
 **Dependencias.** `HU-CAJ-01` requiere `HU-ORG-08` (Sprint 03) · `HU-CAJ-02` requiere `HU-CAJ-01` · `HU-CAJ-03` requiere `HU-CAJ-01` · `HU-CAJ-06` requiere `HU-CAJ-01` · `HU-CAJ-07` requiere `HU-CAJ-01`.
 
@@ -190,11 +190,11 @@ La numeración indica el orden de referencia. Antes de seleccionar un sprint, re
 
 | # | Historia | Prioridad | Criterios | Decisión abierta |
 |---:|---|---|---|---|
-| 1 | [HU-POS-01](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-pos-01--iniciar-venta-en-caja-autorizada) · Iniciar venta en caja autorizada | Must | CA-01 a CA-03 | — |
-| 2 | [HU-POS-02](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-pos-02--añadir-productos-y-validar-stockprecio) · Añadir productos y validar stock/precio | Must | CA-01 a CA-06 | Sí |
-| 3 | [HU-POS-09](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-pos-09--cancelar-venta-pendiente-o-abandonar-carrito) · Cancelar venta pendiente o abandonar carrito | Must | CA-01 a CA-03 | Sí |
-| 4 | [HU-POS-08](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-pos-08--venta-con-producto-sin-stock) · Venta con producto sin stock | Should | CA-01 a CA-02 | Sí |
-| 5 | [HU-POS-13](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-pos-13--cajero-consulta-productos-y-precios-sin-iniciar-venta) · Cajero consulta productos y precios sin iniciar venta | Should | CA-01 a CA-02 | — |
+| 1 | [HU-POS-01](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-pos-01--iniciar-venta-en-caja-autorizada) · Iniciar venta en caja autorizada | Alta | CA-01 a CA-03 | — |
+| 2 | [HU-POS-02](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-pos-02--añadir-productos-y-validar-stockprecio) · Añadir productos y validar stock/precio | Alta | CA-01 a CA-06 | Sí |
+| 3 | [HU-POS-09](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-pos-09--cancelar-venta-pendiente-o-abandonar-carrito) · Cancelar venta pendiente o abandonar carrito | Alta | CA-01 a CA-03 | Sí |
+| 4 | [HU-POS-08](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-pos-08--venta-con-producto-sin-stock) · Venta con producto sin stock | Media | CA-01 a CA-02 | Sí |
+| 5 | [HU-POS-13](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-pos-13--cajero-consulta-productos-y-precios-sin-iniciar-venta) · Cajero consulta productos y precios sin iniciar venta | Media | CA-01 a CA-02 | — |
 
 **Dependencias.** `HU-POS-01` requiere `HU-CAJ-01` (Sprint 06) · `HU-POS-02` requiere `HU-POS-01`, `HU-INV-01` (Sprint 02) · `HU-POS-09` requiere `HU-POS-02` · `HU-POS-08` requiere `HU-POS-02` · `HU-POS-13` requiere `HU-INV-01` (Sprint 02).
 
@@ -212,12 +212,12 @@ La numeración indica el orden de referencia. Antes de seleccionar un sprint, re
 
 | # | Historia | Prioridad | Criterios | Decisión abierta |
 |---:|---|---|---|---|
-| 1 | [HU-POS-03](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-pos-03--venta-en-efectivo-y-cálculo-de-vuelto) · Venta en efectivo y cálculo de vuelto | Must | CA-01 a CA-03 | — |
-| 2 | [HU-POS-10](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-pos-10--estados-independientes-de-venta-cobro-y-documento) · Estados independientes de venta, cobro y documento | Must | CA-01 a CA-03 | — |
-| 3 | [HU-POS-11](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-pos-11--consulta-de-historial-y-detalle-de-venta) · Consulta de historial y detalle de venta | Must | CA-01 a CA-03 | — |
-| 4 | [HU-REP-01](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-rep-01--reportes-por-sucursal-y-rango-de-fechas) · Reportes por sucursal y rango de fechas | Must | CA-01 a CA-02 | — |
-| 5 | [HU-POS-12](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-pos-12--supervisor-registra-una-venta-en-una-caja-asignada) · Supervisor registra una venta en una caja asignada | Should | CA-01 a CA-03 | — |
-| 6 | [HU-POS-14](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-pos-14--cajero-consulta-ventas-propias-autorizadas) · Cajero consulta ventas propias autorizadas | Should | CA-01 a CA-03 | — |
+| 1 | [HU-POS-03](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-pos-03--venta-en-efectivo-y-cálculo-de-vuelto) · Venta en efectivo y cálculo de vuelto | Alta | CA-01 a CA-03 | — |
+| 2 | [HU-POS-10](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-pos-10--estados-independientes-de-venta-cobro-y-documento) · Estados independientes de venta, cobro y documento | Alta | CA-01 a CA-03 | — |
+| 3 | [HU-POS-11](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-pos-11--consulta-de-historial-y-detalle-de-venta) · Consulta de historial y detalle de venta | Alta | CA-01 a CA-03 | — |
+| 4 | [HU-REP-01](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-rep-01--reportes-por-sucursal-y-rango-de-fechas) · Reportes por sucursal y rango de fechas | Alta | CA-01 a CA-02 | — |
+| 5 | [HU-POS-12](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-pos-12--supervisor-registra-una-venta-en-una-caja-asignada) · Supervisor registra una venta en una caja asignada | Media | CA-01 a CA-03 | — |
+| 6 | [HU-POS-14](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-pos-14--cajero-consulta-ventas-propias-autorizadas) · Cajero consulta ventas propias autorizadas | Media | CA-01 a CA-03 | — |
 
 **Dependencias.** `HU-POS-03` requiere `HU-POS-02` (Sprint 07) · `HU-POS-10` requiere `HU-POS-03` · `HU-POS-11` requiere `HU-POS-03` · `HU-REP-01` requiere `HU-POS-03` · `HU-POS-12` requiere `HU-POS-03` · `HU-POS-14` requiere `HU-POS-11`.
 
@@ -229,11 +229,11 @@ La numeración indica el orden de referencia. Antes de seleccionar un sprint, re
 
 | # | Historia | Prioridad | Criterios | Decisión abierta |
 |---:|---|---|---|---|
-| 1 | [HU-CAJ-04](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-caj-04--cierre-de-turno-sin-descuadre) · Cierre de turno sin descuadre | Must | CA-01 a CA-03 | Sí |
-| 2 | [HU-CAJ-05](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-caj-05--cierre-con-diferencia-de-caja) · Cierre con diferencia de caja | Must | CA-01 a CA-03 | Sí |
-| 3 | [HU-CAJ-10](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-caj-10--cajero-realiza-arqueo-y-solicita-cierre-supervisor) · Cajero realiza arqueo y solicita cierre supervisor | Must | CA-01 a CA-02 | Sí |
-| 4 | [HU-CAJ-11](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-caj-11--resolver-una-solicitud-de-cierre-de-turno) · Resolver una solicitud de cierre de turno | Should | CA-01 a CA-03 | Sí |
-| 5 | [HU-USR-08](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-usr-08--consultar-y-coordinar-turnos-operativos-del-equipo) · Consultar y coordinar turnos operativos del equipo | Should | CA-01 a CA-03 | Sí |
+| 1 | [HU-CAJ-04](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-caj-04--cierre-de-turno-sin-descuadre) · Cierre de turno sin descuadre | Alta | CA-01 a CA-03 | Sí |
+| 2 | [HU-CAJ-05](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-caj-05--cierre-con-diferencia-de-caja) · Cierre con diferencia de caja | Alta | CA-01 a CA-03 | Sí |
+| 3 | [HU-CAJ-10](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-caj-10--cajero-realiza-arqueo-y-solicita-cierre-supervisor) · Cajero realiza arqueo y solicita cierre supervisor | Alta | CA-01 a CA-02 | Sí |
+| 4 | [HU-CAJ-11](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-caj-11--resolver-una-solicitud-de-cierre-de-turno) · Resolver una solicitud de cierre de turno | Media | CA-01 a CA-03 | Sí |
+| 5 | [HU-USR-08](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-usr-08--consultar-y-coordinar-turnos-operativos-del-equipo) · Consultar y coordinar turnos operativos del equipo | Media | CA-01 a CA-03 | Sí |
 
 **Dependencias.** `HU-CAJ-04` requiere `HU-CAJ-01` (Sprint 06) · `HU-CAJ-05` requiere `HU-CAJ-01` (Sprint 06) · `HU-CAJ-10` requiere `HU-CAJ-01` (Sprint 06) · `HU-CAJ-11` requiere `HU-CAJ-10` · `HU-USR-08` requiere `HU-USR-03` (Sprint 04).
 
@@ -253,13 +253,13 @@ La numeración indica el orden de referencia. Antes de seleccionar un sprint, re
 
 | # | Historia | Prioridad | Criterios | Decisión abierta |
 |---:|---|---|---|---|
-| 1 | [HU-INV-05](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-inv-05--conteo-físico-sin-diferencia) · Conteo físico sin diferencia | Must | CA-01 a CA-02 | — |
-| 2 | [HU-AUT-01](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-aut-01--solicitar-autorización-vinculada-a-operación) · Solicitar autorización vinculada a operación | Must | CA-01 a CA-03 | — |
-| 3 | [HU-AUT-02](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-aut-02--aprobar-o-rechazar-una-solicitud) · Aprobar o rechazar una solicitud | Must | CA-01 a CA-04 | — |
-| 4 | [HU-INV-06](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-inv-06--registrar-diferencia-y-solicitar-ajuste) · Registrar diferencia y solicitar ajuste | Must | CA-01 a CA-02 | — |
-| 5 | [HU-AUT-07](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-aut-07--impedir-uso-de-una-autorización-vencida) · Impedir uso de una autorización vencida | Should | CA-01 a CA-02 | Sí |
-| 6 | [HU-INV-18](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-inv-18--ejecutar-un-ajuste-de-inventario-aprobado) · Ejecutar un ajuste de inventario aprobado | Should | CA-01 a CA-03 | — |
-| 7 | [HU-INV-16](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-inv-16--conteo-y-ajuste-por-ubicación-autorizada) · Conteo y ajuste por ubicación autorizada | Should | CA-01 a CA-03 | — |
+| 1 | [HU-INV-05](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-inv-05--conteo-físico-sin-diferencia) · Conteo físico sin diferencia | Alta | CA-01 a CA-02 | — |
+| 2 | [HU-AUT-01](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-aut-01--solicitar-autorización-vinculada-a-operación) · Solicitar autorización vinculada a operación | Alta | CA-01 a CA-03 | — |
+| 3 | [HU-AUT-02](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-aut-02--aprobar-o-rechazar-una-solicitud) · Aprobar o rechazar una solicitud | Alta | CA-01 a CA-04 | — |
+| 4 | [HU-INV-06](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-inv-06--registrar-diferencia-y-solicitar-ajuste) · Registrar diferencia y solicitar ajuste | Alta | CA-01 a CA-02 | — |
+| 5 | [HU-AUT-07](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-aut-07--impedir-uso-de-una-autorización-vencida) · Impedir uso de una autorización vencida | Media | CA-01 a CA-02 | Sí |
+| 6 | [HU-INV-18](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-inv-18--ejecutar-un-ajuste-de-inventario-aprobado) · Ejecutar un ajuste de inventario aprobado | Media | CA-01 a CA-03 | — |
+| 7 | [HU-INV-16](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-inv-16--conteo-y-ajuste-por-ubicación-autorizada) · Conteo y ajuste por ubicación autorizada | Media | CA-01 a CA-03 | — |
 
 **Dependencias.** `HU-INV-05` requiere `HU-INV-01` (Sprint 02) · `HU-AUT-01` requiere `HU-ACC-08` (Sprint 01) · `HU-AUT-02` requiere `HU-AUT-01` · `HU-INV-06` requiere `HU-INV-01` (Sprint 02), `HU-AUT-01` · `HU-AUT-07` requiere `HU-AUT-02` · `HU-INV-18` requiere `HU-INV-06`, `HU-AUT-07` · `HU-INV-16` requiere `HU-INV-18`, `HU-ORG-14` (Sprint 02).
 
@@ -275,12 +275,12 @@ La numeración indica el orden de referencia. Antes de seleccionar un sprint, re
 
 | # | Historia | Prioridad | Criterios | Decisión abierta |
 |---:|---|---|---|---|
-| 1 | [HU-COM-01](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-com-01--crear-y-editar-proveedor) · Crear y editar proveedor | Must | CA-01 a CA-04 | Sí |
-| 2 | [HU-COM-03](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-com-03--crear-orden-de-compra-manual) · Crear orden de compra manual | Must | CA-01 a CA-03 | — |
-| 3 | [HU-COM-05](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-com-05--registrar-recepción-completa) · Registrar recepción completa | Must | CA-01 a CA-02 | Sí |
-| 4 | [HU-COM-06](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-com-06--registrar-recepción-parcial-y-diferencias) · Registrar recepción parcial y diferencias | Must | CA-01 a CA-03 | Sí |
-| 5 | [HU-COM-07](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-com-07--seguimiento-de-orden-y-entrega-atrasada) · Seguimiento de orden y entrega atrasada | Should | CA-01 a CA-02 | — |
-| 6 | [HU-COM-08](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-com-08--repetir-pedido-anterior-sin-duplicar-stock) · Repetir pedido anterior sin duplicar stock | Should | CA-01 a CA-02 | — |
+| 1 | [HU-COM-01](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-com-01--crear-y-editar-proveedor) · Crear y editar proveedor | Alta | CA-01 a CA-04 | Sí |
+| 2 | [HU-COM-03](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-com-03--crear-orden-de-compra-manual) · Crear orden de compra manual | Alta | CA-01 a CA-03 | — |
+| 3 | [HU-COM-05](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-com-05--registrar-recepción-completa) · Registrar recepción completa | Alta | CA-01 a CA-02 | Sí |
+| 4 | [HU-COM-06](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-com-06--registrar-recepción-parcial-y-diferencias) · Registrar recepción parcial y diferencias | Alta | CA-01 a CA-03 | Sí |
+| 5 | [HU-COM-07](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-com-07--seguimiento-de-orden-y-entrega-atrasada) · Seguimiento de orden y entrega atrasada | Media | CA-01 a CA-02 | — |
+| 6 | [HU-COM-08](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-com-08--repetir-pedido-anterior-sin-duplicar-stock) · Repetir pedido anterior sin duplicar stock | Media | CA-01 a CA-02 | — |
 
 **Dependencias.** `HU-COM-01` requiere `HU-ORG-03` (Sprint 02) · `HU-COM-03` requiere `HU-COM-01` · `HU-COM-05` requiere `HU-COM-03` · `HU-COM-06` requiere `HU-COM-03` · `HU-COM-07` requiere `HU-COM-03` · `HU-COM-08` requiere `HU-COM-03`.
 
@@ -298,12 +298,12 @@ La numeración indica el orden de referencia. Antes de seleccionar un sprint, re
 
 | # | Historia | Prioridad | Criterios | Decisión abierta |
 |---:|---|---|---|---|
-| 1 | [HU-INV-08](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-inv-08--registro-y-consulta-de-lote-y-vencimiento) · Registro y consulta de lote y vencimiento | Should | CA-01 a CA-03 | Sí |
-| 2 | [HU-COM-02](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-com-02--generar-propuesta-de-reposición-desde-mínimos) · Generar propuesta de reposición desde mínimos | Should | CA-01 a CA-03 | — |
-| 3 | [HU-COM-04](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-com-04--autorizar-rechazar-o-escalar-compra) · Autorizar, rechazar o escalar compra | Should | CA-01 a CA-04 | Sí |
-| 4 | [HU-INV-13](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-inv-13--devolución-de-mercadería-al-proveedor) · Devolución de mercadería al proveedor | Should | CA-01 a CA-03 | — |
-| 5 | [HU-INV-15](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-inv-15--recepción-con-discrepancias-ligada-a-orden-y-lote) · Recepción con discrepancias ligada a orden y lote | Should | CA-01 a CA-03 | Sí |
-| 6 | [HU-INV-17](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-inv-17--producto-ya-registrado-abrir-ficha-y-recepcionar-unidades) · Producto ya registrado: abrir ficha y recepcionar unidades | Should | CA-01 a CA-02 | — |
+| 1 | [HU-INV-08](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-inv-08--registro-y-consulta-de-lote-y-vencimiento) · Registro y consulta de lote y vencimiento | Media | CA-01 a CA-03 | Sí |
+| 2 | [HU-COM-02](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-com-02--generar-propuesta-de-reposición-desde-mínimos) · Generar propuesta de reposición desde mínimos | Media | CA-01 a CA-03 | — |
+| 3 | [HU-COM-04](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-com-04--autorizar-rechazar-o-escalar-compra) · Autorizar, rechazar o escalar compra | Media | CA-01 a CA-04 | Sí |
+| 4 | [HU-INV-13](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-inv-13--devolución-de-mercadería-al-proveedor) · Devolución de mercadería al proveedor | Media | CA-01 a CA-03 | — |
+| 5 | [HU-INV-15](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-inv-15--recepción-con-discrepancias-ligada-a-orden-y-lote) · Recepción con discrepancias ligada a orden y lote | Media | CA-01 a CA-03 | Sí |
+| 6 | [HU-INV-17](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-inv-17--producto-ya-registrado-abrir-ficha-y-recepcionar-unidades) · Producto ya registrado: abrir ficha y recepcionar unidades | Media | CA-01 a CA-02 | — |
 
 **Dependencias.** `HU-INV-08` requiere `HU-INV-01` (Sprint 02) · `HU-COM-02` requiere `HU-INV-01` (Sprint 02), `HU-COM-03` (Sprint 11) · `HU-COM-04` requiere `HU-COM-03` (Sprint 11), `HU-AUT-02` (Sprint 10) · `HU-INV-13` requiere `HU-INV-01` (Sprint 02) · `HU-INV-15` requiere `HU-COM-06` (Sprint 11), `HU-INV-08` · `HU-INV-17` requiere `HU-INV-02` (Sprint 02), `HU-COM-06` (Sprint 11).
 
@@ -321,12 +321,12 @@ La numeración indica el orden de referencia. Antes de seleccionar un sprint, re
 
 | # | Historia | Prioridad | Criterios | Decisión abierta |
 |---:|---|---|---|---|
-| 1 | [HU-INV-07](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-inv-07--registrar-merma-por-daño-o-pérdida) · Registrar merma por daño o pérdida | Must | CA-01 a CA-03 | Sí |
-| 2 | [HU-INV-10](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-inv-10--solicitar-transferencia-entre-sucursales) · Solicitar transferencia entre sucursales | Must | CA-01 a CA-03 | Sí |
-| 3 | [HU-INV-11](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-inv-11--despachar-transferencia-y-mantener-en-tránsito) · Despachar transferencia y mantener en tránsito | Must | CA-01 a CA-03 | — |
-| 4 | [HU-INV-12](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-inv-12--recibir-transferencia-parcial-y-conciliar-diferencias) · Recibir transferencia parcial y conciliar diferencias | Must | CA-01 a CA-04 | Sí |
-| 5 | [HU-INV-09](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-inv-09--alertas-de-stock-bajo-y-vencimiento) · Alertas de stock bajo y vencimiento | Should | CA-01 a CA-02 | — |
-| 6 | [HU-INV-14](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-inv-14--encargado-consulta-indicadores-logísticos-de-su-ámbito) · Encargado consulta indicadores logísticos de su ámbito | Should | CA-01 a CA-02 | Sí |
+| 1 | [HU-INV-07](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-inv-07--registrar-merma-por-daño-o-pérdida) · Registrar merma por daño o pérdida | Alta | CA-01 a CA-03 | Sí |
+| 2 | [HU-INV-10](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-inv-10--solicitar-transferencia-entre-sucursales) · Solicitar transferencia entre sucursales | Alta | CA-01 a CA-03 | Sí |
+| 3 | [HU-INV-11](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-inv-11--despachar-transferencia-y-mantener-en-tránsito) · Despachar transferencia y mantener en tránsito | Alta | CA-01 a CA-03 | — |
+| 4 | [HU-INV-12](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-inv-12--recibir-transferencia-parcial-y-conciliar-diferencias) · Recibir transferencia parcial y conciliar diferencias | Alta | CA-01 a CA-04 | Sí |
+| 5 | [HU-INV-09](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-inv-09--alertas-de-stock-bajo-y-vencimiento) · Alertas de stock bajo y vencimiento | Media | CA-01 a CA-02 | — |
+| 6 | [HU-INV-14](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-inv-14--encargado-consulta-indicadores-logísticos-de-su-ámbito) · Encargado consulta indicadores logísticos de su ámbito | Media | CA-01 a CA-02 | Sí |
 
 **Dependencias.** `HU-INV-07` requiere `HU-INV-01` (Sprint 02) · `HU-INV-10` requiere `HU-INV-01` (Sprint 02) · `HU-INV-11` requiere `HU-INV-10` · `HU-INV-12` requiere `HU-INV-11` · `HU-INV-09` requiere `HU-INV-08` (Sprint 12) · `HU-INV-14` requiere `HU-INV-01` (Sprint 02).
 
@@ -345,11 +345,11 @@ La numeración indica el orden de referencia. Antes de seleccionar un sprint, re
 
 | # | Historia | Prioridad | Criterios | Decisión abierta |
 |---:|---|---|---|---|
-| 1 | [HU-CFG-01](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-cfg-01--configurar-medios-de-pago-por-sucursal) · Configurar medios de pago por sucursal | Must | CA-01 a CA-03 | Sí |
-| 2 | [HU-POS-04](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-pos-04--pago-con-tarjeta-aprobado-o-rechazado) · Pago con tarjeta aprobado o rechazado | Must | CA-01 a CA-04 | Sí |
-| 3 | [HU-POS-05](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-pos-05--pago-mixto-o-transferencia) · Pago mixto o transferencia | Must | CA-01 a CA-02 | Sí |
-| 4 | [HU-CAJ-08](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-caj-08--supervisor-gestiona-incidencia-de-pago-rechazado-o-incierto) · Supervisor gestiona incidencia de pago rechazado o incierto | Should | CA-01 a CA-04 | Sí |
-| 5 | [HU-CAJ-09](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-caj-09--entrega-de-turno-con-incidencias-pendientes) · Entrega de turno con incidencias pendientes | Should | CA-01 a CA-02 | Sí |
+| 1 | [HU-CFG-01](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-cfg-01--configurar-medios-de-pago-por-sucursal) · Configurar medios de pago por sucursal | Alta | CA-01 a CA-03 | Sí |
+| 2 | [HU-POS-04](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-pos-04--pago-con-tarjeta-aprobado-o-rechazado) · Pago con tarjeta aprobado o rechazado | Alta | CA-01 a CA-04 | Sí |
+| 3 | [HU-POS-05](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-pos-05--pago-mixto-o-transferencia) · Pago mixto o transferencia | Alta | CA-01 a CA-02 | Sí |
+| 4 | [HU-CAJ-08](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-caj-08--supervisor-gestiona-incidencia-de-pago-rechazado-o-incierto) · Supervisor gestiona incidencia de pago rechazado o incierto | Media | CA-01 a CA-04 | Sí |
+| 5 | [HU-CAJ-09](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-caj-09--entrega-de-turno-con-incidencias-pendientes) · Entrega de turno con incidencias pendientes | Media | CA-01 a CA-02 | Sí |
 
 **Dependencias.** `HU-CFG-01` requiere `HU-ORG-03` (Sprint 02) · `HU-POS-04` requiere `HU-POS-02` (Sprint 07) · `HU-POS-05` requiere `HU-POS-03` (Sprint 08) · `HU-CAJ-08` requiere `HU-POS-04` · `HU-CAJ-09` requiere `HU-CAJ-08`.
 
@@ -369,13 +369,13 @@ La numeración indica el orden de referencia. Antes de seleccionar un sprint, re
 
 | # | Historia | Prioridad | Criterios | Decisión abierta |
 |---:|---|---|---|---|
-| 1 | [HU-FIA-01](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-fia-01--crear-y-consultar-ficha-de-cliente) · Crear y consultar ficha de cliente | Must | CA-01 a CA-04 | — |
-| 2 | [HU-FIA-02](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-fia-02--registrar-cargo-por-venta-a-fiado) · Registrar cargo por venta a fiado | Must | CA-01 a CA-02 | — |
-| 3 | [HU-FIA-03](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-fia-03--registrar-abono-parcial) · Registrar abono parcial | Must | CA-01 a CA-03 | Sí |
-| 4 | [HU-FIA-04](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-fia-04--liquidar-saldo-y-conservar-historial) · Liquidar saldo y conservar historial | Must | CA-01 a CA-02 | — |
-| 5 | [HU-FIA-06](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-fia-06--seguimiento-de-deuda-y-antigüedad) · Seguimiento de deuda y antigüedad | Should | CA-01 a CA-03 | Sí |
-| 6 | [HU-POS-07](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-pos-07--venta-a-fiado-con-autorización) · Venta a fiado con autorización | Should | CA-01 a CA-02 | — |
-| 7 | [HU-AUT-05](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-aut-05--autorizar-descuento-o-fiado-y-consumir-aprobación-una-sola-vez) · Autorizar descuento o fiado y consumir aprobación una sola vez | Must | CA-01 a CA-03 | — |
+| 1 | [HU-FIA-01](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-fia-01--crear-y-consultar-ficha-de-cliente) · Crear y consultar ficha de cliente | Alta | CA-01 a CA-04 | — |
+| 2 | [HU-FIA-02](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-fia-02--registrar-cargo-por-venta-a-fiado) · Registrar cargo por venta a fiado | Alta | CA-01 a CA-02 | — |
+| 3 | [HU-FIA-03](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-fia-03--registrar-abono-parcial) · Registrar abono parcial | Alta | CA-01 a CA-03 | Sí |
+| 4 | [HU-FIA-04](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-fia-04--liquidar-saldo-y-conservar-historial) · Liquidar saldo y conservar historial | Alta | CA-01 a CA-02 | — |
+| 5 | [HU-FIA-06](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-fia-06--seguimiento-de-deuda-y-antigüedad) · Seguimiento de deuda y antigüedad | Media | CA-01 a CA-03 | Sí |
+| 6 | [HU-POS-07](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-pos-07--venta-a-fiado-con-autorización) · Venta a fiado con autorización | Media | CA-01 a CA-02 | — |
+| 7 | [HU-AUT-05](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-aut-05--autorizar-descuento-o-fiado-y-consumir-aprobación-una-sola-vez) · Autorizar descuento o fiado y consumir aprobación una sola vez | Alta | CA-01 a CA-03 | — |
 
 **Dependencias.** `HU-FIA-01` requiere `HU-ORG-03` (Sprint 02) · `HU-FIA-02` requiere `HU-FIA-01` · `HU-FIA-03` requiere `HU-FIA-02`, `HU-CAJ-01` (Sprint 06) · `HU-FIA-04` requiere `HU-FIA-03` · `HU-FIA-06` requiere `HU-FIA-02` · `HU-POS-07` requiere `HU-POS-02` (Sprint 07), `HU-FIA-01` · `HU-AUT-05` requiere `HU-AUT-07` (Sprint 10).
 
@@ -392,11 +392,11 @@ La numeración indica el orden de referencia. Antes de seleccionar un sprint, re
 
 | # | Historia | Prioridad | Criterios | Decisión abierta |
 |---:|---|---|---|---|
-| 1 | [HU-AUT-03](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-aut-03--bandeja-consolidada-de-autorizaciones) · Bandeja consolidada de autorizaciones | Should | CA-01 a CA-03 | Sí |
-| 2 | [HU-AUT-04](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-aut-04--escalar-solicitud-al-responsable-siguiente-dentro-del-alcance) · Escalar solicitud al responsable siguiente dentro del alcance | Should | CA-01 a CA-02 | Sí |
-| 3 | [HU-AUT-06](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-aut-06--resolver-o-escalar-una-incidencia-operativa-con-cierre-verificable) · Resolver o escalar una incidencia operativa con cierre verificable | Should | CA-01 a CA-03 | Sí |
-| 4 | [HU-FIA-05](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-fia-05--límite-de-fiado-y-aprobación-extraordinaria) · Límite de fiado y aprobación extraordinaria | Should | CA-01 a CA-03 | Sí |
-| 5 | [HU-POS-06](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-pos-06--descuento-autorizado-vinculado-al-carrito) · Descuento autorizado vinculado al carrito | Should | CA-01 a CA-03 | Sí |
+| 1 | [HU-AUT-03](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-aut-03--bandeja-consolidada-de-autorizaciones) · Bandeja consolidada de autorizaciones | Media | CA-01 a CA-03 | Sí |
+| 2 | [HU-AUT-04](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-aut-04--escalar-solicitud-al-responsable-siguiente-dentro-del-alcance) · Escalar solicitud al responsable siguiente dentro del alcance | Media | CA-01 a CA-02 | Sí |
+| 3 | [HU-AUT-06](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-aut-06--resolver-o-escalar-una-incidencia-operativa-con-cierre-verificable) · Resolver o escalar una incidencia operativa con cierre verificable | Media | CA-01 a CA-03 | Sí |
+| 4 | [HU-FIA-05](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-fia-05--límite-de-fiado-y-aprobación-extraordinaria) · Límite de fiado y aprobación extraordinaria | Media | CA-01 a CA-03 | Sí |
+| 5 | [HU-POS-06](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-pos-06--descuento-autorizado-vinculado-al-carrito) · Descuento autorizado vinculado al carrito | Media | CA-01 a CA-03 | Sí |
 
 **Dependencias.** `HU-AUT-03` requiere `HU-AUT-01` (Sprint 10) · `HU-AUT-04` requiere `HU-AUT-01` (Sprint 10) · `HU-AUT-06` requiere `HU-AUT-04` · `HU-FIA-05` requiere `HU-FIA-01` (Sprint 15), `HU-AUT-05` (Sprint 15) · `HU-POS-06` requiere `HU-POS-02` (Sprint 07).
 
@@ -416,11 +416,11 @@ La numeración indica el orden de referencia. Antes de seleccionar un sprint, re
 
 | # | Historia | Prioridad | Criterios | Decisión abierta |
 |---:|---|---|---|---|
-| 1 | [HU-CFG-02](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-cfg-02--configurar-documentos-de-venta-por-sucursal) · Configurar documentos de venta por sucursal | Must | CA-01 a CA-02 | Sí |
-| 2 | [HU-DEV-01](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-dev-01--solicitud-de-devolución-de-venta-existente) · Solicitud de devolución de venta existente | Must | CA-01 a CA-02 | — |
-| 3 | [HU-DEV-02](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-dev-02--aprobar-rechazar-o-escalar-devolución) · Aprobar, rechazar o escalar devolución | Must | CA-01 a CA-04 | Sí |
-| 4 | [HU-DEV-06](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-dev-06--supervisor-verifica-venta-original-y-reintegro) · Supervisor verifica venta original y reintegro | Should | CA-01 a CA-03 | — |
-| 5 | [HU-POS-15](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-pos-15--documento-de-venta-pendiente-y-seguimiento) · Documento de venta pendiente y seguimiento | Should | CA-01 a CA-03 | Sí |
+| 1 | [HU-CFG-02](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-cfg-02--configurar-documentos-de-venta-por-sucursal) · Configurar documentos de venta por sucursal | Alta | CA-01 a CA-02 | Sí |
+| 2 | [HU-DEV-01](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-dev-01--solicitud-de-devolución-de-venta-existente) · Solicitud de devolución de venta existente | Alta | CA-01 a CA-02 | — |
+| 3 | [HU-DEV-02](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-dev-02--aprobar-rechazar-o-escalar-devolución) · Aprobar, rechazar o escalar devolución | Alta | CA-01 a CA-04 | Sí |
+| 4 | [HU-DEV-06](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-dev-06--supervisor-verifica-venta-original-y-reintegro) · Supervisor verifica venta original y reintegro | Media | CA-01 a CA-03 | — |
+| 5 | [HU-POS-15](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-pos-15--documento-de-venta-pendiente-y-seguimiento) · Documento de venta pendiente y seguimiento | Media | CA-01 a CA-03 | Sí |
 
 **Dependencias.** `HU-CFG-02` requiere `HU-ORG-03` (Sprint 02) · `HU-DEV-01` requiere `HU-POS-03` (Sprint 08) · `HU-DEV-02` requiere `HU-DEV-01`, `HU-AUT-02` (Sprint 10) · `HU-DEV-06` requiere `HU-DEV-01` · `HU-POS-15` requiere `HU-POS-10` (Sprint 08), `HU-CFG-02`.
 
@@ -438,10 +438,10 @@ La numeración indica el orden de referencia. Antes de seleccionar un sprint, re
 
 | # | Historia | Prioridad | Criterios | Decisión abierta |
 |---:|---|---|---|---|
-| 1 | [HU-DEV-03](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-dev-03--devolución-total) · Devolución total | Must | CA-01 a CA-02 | — |
-| 2 | [HU-DEV-04](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-dev-04--devolución-parcial) · Devolución parcial | Must | CA-01 a CA-03 | — |
-| 3 | [HU-DEV-05](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-dev-05--anulación-diferenciada-de-devolución) · Anulación diferenciada de devolución | Must | CA-01 a CA-05 | Sí |
-| 4 | [HU-DEV-07](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-dev-07--resolver-autorización-de-anulación) · Resolver autorización de anulación | Should | CA-01 a CA-03 | Sí |
+| 1 | [HU-DEV-03](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-dev-03--devolución-total) · Devolución total | Alta | CA-01 a CA-02 | — |
+| 2 | [HU-DEV-04](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-dev-04--devolución-parcial) · Devolución parcial | Alta | CA-01 a CA-03 | — |
+| 3 | [HU-DEV-05](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-dev-05--anulación-diferenciada-de-devolución) · Anulación diferenciada de devolución | Alta | CA-01 a CA-05 | Sí |
+| 4 | [HU-DEV-07](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-dev-07--resolver-autorización-de-anulación) · Resolver autorización de anulación | Media | CA-01 a CA-03 | Sí |
 
 **Dependencias.** `HU-DEV-03` requiere `HU-DEV-02` (Sprint 17) · `HU-DEV-04` requiere `HU-DEV-02` (Sprint 17) · `HU-DEV-05` requiere `HU-POS-10` (Sprint 08) · `HU-DEV-07` requiere `HU-POS-10` (Sprint 08), `HU-AUT-02` (Sprint 10).
 
@@ -458,13 +458,13 @@ La numeración indica el orden de referencia. Antes de seleccionar un sprint, re
 
 | # | Historia | Prioridad | Criterios | Decisión abierta |
 |---:|---|---|---|---|
-| 1 | [HU-REP-02](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-rep-02--resumen-consolidado-por-marca) · Resumen consolidado por marca | Must | CA-01 a CA-02 | Sí |
-| 2 | [HU-REP-03](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-rep-03--resumen-consolidado-por-organización) · Resumen consolidado por organización | Must | CA-01 a CA-03 | Sí |
-| 3 | [HU-ORG-06](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-org-06--cambiar-entre-vistas-consolidadas-y-operativas) · Cambiar entre vistas consolidadas y operativas | Should | CA-01 a CA-04 | — |
-| 4 | [HU-ORG-09](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-org-09--configurar-políticas-comerciales-por-marca-o-sucursal) · Configurar políticas comerciales por marca o sucursal | Should | CA-01 a CA-02 | Sí |
-| 5 | [HU-REP-04](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-rep-04--cálculo-de-margen-estimado-y-movimientos) · Cálculo de margen estimado y movimientos | Should | CA-01 a CA-02 | Sí |
-| 6 | [HU-REP-05](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-rep-05--exportación-de-reportes-autorizados) · Exportación de reportes autorizados | Should | CA-01 a CA-03 | — |
-| 7 | [HU-REP-06](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-rep-06--comparar-ventas-y-cobros-por-período-sin-doble-contabilización) · Comparar ventas y cobros por período sin doble contabilización | Should | CA-01 a CA-02 | — |
+| 1 | [HU-REP-02](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-rep-02--resumen-consolidado-por-marca) · Resumen consolidado por marca | Alta | CA-01 a CA-02 | Sí |
+| 2 | [HU-REP-03](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-rep-03--resumen-consolidado-por-organización) · Resumen consolidado por organización | Alta | CA-01 a CA-03 | Sí |
+| 3 | [HU-ORG-06](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-org-06--cambiar-entre-vistas-consolidadas-y-operativas) · Cambiar entre vistas consolidadas y operativas | Media | CA-01 a CA-04 | — |
+| 4 | [HU-ORG-09](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-org-09--configurar-políticas-comerciales-por-marca-o-sucursal) · Configurar políticas comerciales por marca o sucursal | Media | CA-01 a CA-02 | Sí |
+| 5 | [HU-REP-04](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-rep-04--cálculo-de-margen-estimado-y-movimientos) · Cálculo de margen estimado y movimientos | Media | CA-01 a CA-02 | Sí |
+| 6 | [HU-REP-05](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-rep-05--exportación-de-reportes-autorizados) · Exportación de reportes autorizados | Media | CA-01 a CA-03 | — |
+| 7 | [HU-REP-06](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-rep-06--comparar-ventas-y-cobros-por-período-sin-doble-contabilización) · Comparar ventas y cobros por período sin doble contabilización | Media | CA-01 a CA-02 | — |
 
 **Dependencias.** `HU-REP-02` requiere `HU-REP-01` (Sprint 08) · `HU-REP-03` requiere `HU-REP-01` (Sprint 08) · `HU-ORG-06` requiere `HU-ORG-03` (Sprint 02) · `HU-ORG-09` requiere `HU-ORG-03` (Sprint 02) · `HU-REP-04` requiere `HU-REP-01` (Sprint 08) · `HU-REP-05` requiere `HU-REP-01` (Sprint 08) · `HU-REP-06` requiere `HU-REP-01` (Sprint 08), `HU-FIA-03` (Sprint 15).
 
@@ -483,10 +483,10 @@ La numeración indica el orden de referencia. Antes de seleccionar un sprint, re
 
 | # | Historia | Prioridad | Criterios | Decisión abierta |
 |---:|---|---|---|---|
-| 1 | [HU-ORG-10](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-org-10--revisar-y-cambiar-responsable-de-sucursal) · Revisar y cambiar responsable de sucursal | Should | CA-01 a CA-02 | Sí |
-| 2 | [HU-ORG-11](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-org-11--administración-delegada-crear-sucursal-con-permiso-excepcional) · Administración delegada: crear sucursal con permiso excepcional | Could | CA-01 a CA-03 | Sí |
-| 3 | [HU-ORG-12](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-org-12--configuración-comercial-delegada-del-administrador-general) · Configuración comercial delegada del Administrador General | Could | CA-01 a CA-03 | Sí |
-| 4 | [HU-ORG-13](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-org-13--crear-una-marca-mediante-delegación-específica) · Crear una marca mediante delegación específica | Could | CA-01 a CA-02 | Sí |
+| 1 | [HU-ORG-10](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-org-10--revisar-y-cambiar-responsable-de-sucursal) · Revisar y cambiar responsable de sucursal | Media | CA-01 a CA-02 | Sí |
+| 2 | [HU-ORG-11](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-org-11--administración-delegada-crear-sucursal-con-permiso-excepcional) · Administración delegada: crear sucursal con permiso excepcional | Baja | CA-01 a CA-03 | Sí |
+| 3 | [HU-ORG-12](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-org-12--configuración-comercial-delegada-del-administrador-general) · Configuración comercial delegada del Administrador General | Baja | CA-01 a CA-03 | Sí |
+| 4 | [HU-ORG-13](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-org-13--crear-una-marca-mediante-delegación-específica) · Crear una marca mediante delegación específica | Baja | CA-01 a CA-02 | Sí |
 
 **Dependencias.** `HU-ORG-10` requiere `HU-USR-03` (Sprint 04) · `HU-ORG-11` requiere `HU-ORG-03` (Sprint 02), `HU-USR-02` (Sprint 03) · `HU-ORG-12` requiere `HU-ORG-09` (Sprint 19), `HU-USR-02` (Sprint 03) · `HU-ORG-13` requiere `HU-USR-02` (Sprint 03).
 
@@ -505,10 +505,10 @@ La numeración indica el orden de referencia. Antes de seleccionar un sprint, re
 
 | # | Historia | Prioridad | Criterios | Decisión abierta |
 |---:|---|---|---|---|
-| 1 | [HU-CAL-01](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-cal-01--crear-recordatorio-de-entrega-o-actividad) · Crear recordatorio de entrega o actividad | Should | CA-01 a CA-03 | — |
-| 2 | [HU-CAL-02](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-cal-02--vista-consolidada-de-actividades-de-marca) · Vista consolidada de actividades de marca | Could | CA-01 a CA-02 | — |
-| 3 | [HU-CAL-03](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-cal-03--consultar-y-marcar-actividad-de-calendario-de-sucursal) · Consultar y marcar actividad de calendario de sucursal | Should | CA-01 a CA-03 | — |
-| 4 | [HU-USR-07](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-usr-07--asignar-tareas-y-seguimiento-del-personal-de-sucursal) · Asignar tareas y seguimiento del personal de sucursal | Should | CA-01 a CA-04 | Sí |
+| 1 | [HU-CAL-01](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-cal-01--crear-recordatorio-de-entrega-o-actividad) · Crear recordatorio de entrega o actividad | Media | CA-01 a CA-03 | — |
+| 2 | [HU-CAL-02](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-cal-02--vista-consolidada-de-actividades-de-marca) · Vista consolidada de actividades de marca | Baja | CA-01 a CA-02 | — |
+| 3 | [HU-CAL-03](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-cal-03--consultar-y-marcar-actividad-de-calendario-de-sucursal) · Consultar y marcar actividad de calendario de sucursal | Media | CA-01 a CA-03 | — |
+| 4 | [HU-USR-07](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-usr-07--asignar-tareas-y-seguimiento-del-personal-de-sucursal) · Asignar tareas y seguimiento del personal de sucursal | Media | CA-01 a CA-04 | Sí |
 
 **Dependencias.** `HU-CAL-01` requiere `HU-ORG-03` (Sprint 02) · `HU-CAL-02` requiere `HU-CAL-01` · `HU-CAL-03` requiere `HU-CAL-01` · `HU-USR-07` requiere `HU-USR-03` (Sprint 04).
 
@@ -524,13 +524,13 @@ La numeración indica el orden de referencia. Antes de seleccionar un sprint, re
 
 | # | Historia | Prioridad | Criterios | Decisión abierta |
 |---:|---|---|---|---|
-| 1 | [HU-SUP-07](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-sup-07--gestión-administrativa-de-usuario-global-sin-acceso-comercial) · Gestión administrativa de usuario global sin acceso comercial | Must | CA-01 a CA-02 | — |
-| 2 | [HU-SUP-01](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-sup-01--superadministrador-administra-planes-y-cuentas-saas) · Superadministrador administra planes y cuentas SaaS | Must | CA-01 a CA-02 | — |
-| 3 | [HU-SUP-02](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-sup-02--registrar-y-seguir-incidencia-de-soporte) · Registrar y seguir incidencia de soporte | Must | CA-01 a CA-04 | — |
-| 4 | [HU-SUP-03](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-sup-03--acceso-excepcional-temporal-de-soporte) · Acceso excepcional temporal de soporte | Should | CA-01 a CA-04 | Sí |
-| 5 | [HU-SUP-05](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-sup-05--consultar-métricas-de-disponibilidad-y-alertas-técnicas) · Consultar métricas de disponibilidad y alertas técnicas | Should | CA-01 a CA-03 | — |
-| 6 | [HU-SUP-06](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-sup-06--gestionar-integración-global-o-incidencia-técnica) · Gestionar integración global o incidencia técnica | Should | CA-01 a CA-02 | — |
-| 7 | [HU-SUP-08](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-sup-08--atender-soporte-por-metadatos-cuando-no-hay-acceso-excepcional) · Atender soporte por metadatos cuando no hay acceso excepcional | Should | CA-01 a CA-02 | — |
+| 1 | [HU-SUP-07](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-sup-07--gestión-administrativa-de-usuario-global-sin-acceso-comercial) · Gestión administrativa de usuario global sin acceso comercial | Alta | CA-01 a CA-02 | — |
+| 2 | [HU-SUP-01](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-sup-01--superadministrador-administra-planes-y-cuentas-saas) · Superadministrador administra planes y cuentas SaaS | Alta | CA-01 a CA-02 | — |
+| 3 | [HU-SUP-02](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-sup-02--registrar-y-seguir-incidencia-de-soporte) · Registrar y seguir incidencia de soporte | Alta | CA-01 a CA-04 | — |
+| 4 | [HU-SUP-03](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-sup-03--acceso-excepcional-temporal-de-soporte) · Acceso excepcional temporal de soporte | Media | CA-01 a CA-04 | Sí |
+| 5 | [HU-SUP-05](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-sup-05--consultar-métricas-de-disponibilidad-y-alertas-técnicas) · Consultar métricas de disponibilidad y alertas técnicas | Media | CA-01 a CA-03 | — |
+| 6 | [HU-SUP-06](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-sup-06--gestionar-integración-global-o-incidencia-técnica) · Gestionar integración global o incidencia técnica | Media | CA-01 a CA-02 | — |
+| 7 | [HU-SUP-08](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md#hu-sup-08--atender-soporte-por-metadatos-cuando-no-hay-acceso-excepcional) · Atender soporte por metadatos cuando no hay acceso excepcional | Media | CA-01 a CA-02 | — |
 
 **Dependencias.** `HU-SUP-03` requiere `HU-SUP-02` · `HU-SUP-08` requiere `HU-SUP-02`.
 

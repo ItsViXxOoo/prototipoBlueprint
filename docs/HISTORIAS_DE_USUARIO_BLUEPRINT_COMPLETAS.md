@@ -1,6 +1,6 @@
 # Historias de usuario — Blueprint de Almacenes
 
-> **Product Backlog de producto · versión 3.2 · 17 de diciembre de 2026.**
+> **Product Backlog de producto · versión 3.3 · 17 de diciembre de 2026.**
 > 126 historias planificadas. El backlog describe el producto completo de Blueprint de Almacenes y propone su orden de entrega.
 
 ## Contenido
@@ -67,7 +67,7 @@
 - **Criterios de aceptación (CA):** numerados. Cada uno presenta la situación inicial, la acción y el resultado comprobable en tres párrafos que empiezan con «Dado», «Cuando» y «Entonces». Los casos de rechazo, límite y reintento usan el mismo formato.
 - **Bloqueada por:** historia cuya capacidad debe estar disponible para completar esta. La capacidad puede entregarse primero dentro del mismo Sprint si el equipo puede completar ambas. **Relacionada con:** comparte datos, un flujo o una condición de política. Un guion indica que no hay historias en ese campo.
 - **Decisión abierta:** la historia se planifica, pero no está lista para un Sprint mientras su política no se resuelva. Todas están agrupadas en [Decisiones de producto pendientes](#decisiones-de-producto-pendientes).
-- **Prioridad:** Must (sin ella el producto no se puede operar), Should (completa la experiencia), Could (mejora acotada).
+- **Prioridad:** Alta (sin ella el producto no se puede operar), Media (completa la experiencia), Baja (mejora acotada).
 - **Sin estimar todavía:** el dimensionamiento se realiza al seleccionar historias para un Sprint.
 - Los viajes de origen se identifican en la [trazabilidad de viajes](#trazabilidad-de-viajes); allí se puede seguir la referencia a diagramas y al informe.
 
@@ -93,7 +93,7 @@ El orden es una propuesta basada en valor operativo, riesgo y dependencias. Los 
 
 ## Catálogo de historias
 
-Cada épica presenta su objetivo y una tabla de sus historias; a continuación se detalla cada tarjeta. Las prioridades son Must, Should y Could; las historias están sin estimar todavía.
+Cada épica presenta su objetivo y una tabla de sus historias; a continuación se detalla cada tarjeta. Las prioridades son Alta, Media y Baja; las historias están sin estimar todavía.
 
 ### Acceso, identidad y contextos
 
@@ -101,20 +101,20 @@ Que cada persona entre con su identidad, elija una función y un ámbito autoriz
 
 | ID | Historia | Prioridad | Decisión abierta |
 |---|---|---|---|
-| HU-ACC-01 | Elegir función y ámbito al iniciar sesión | Must | No |
-| HU-ACC-02 | Ingreso directo al módulo principal del rol | Must | No |
-| HU-ACC-03 | Cambio de organización, marca o sucursal | Must | No |
-| HU-ACC-04 | Acceso restringido a recursos fuera del ámbito | Must | Sí |
-| HU-ACC-05 | Salida segura con operaciones pendientes | Should | Sí |
-| HU-ACC-06 | Cuenta sin asignaciones, desactivada o suspendida | Must | No |
-| HU-ACC-07 | Registro de cuenta del propietario | Must | Sí |
-| HU-ACC-08 | Inicio de sesión por credenciales | Must | No |
-| HU-ACC-09 | Recuperación de acceso | Should | Sí |
-| HU-ACC-10 | Cambio de rol activo de una misma persona | Should | Sí |
-| HU-ACC-11 | Reanudar una sesión vigente con permisos actuales | Should | Sí |
+| HU-ACC-01 | Elegir función y ámbito al iniciar sesión | Alta | No |
+| HU-ACC-02 | Ingreso directo al módulo principal del rol | Alta | No |
+| HU-ACC-03 | Cambio de organización, marca o sucursal | Alta | No |
+| HU-ACC-04 | Acceso restringido a recursos fuera del ámbito | Alta | Sí |
+| HU-ACC-05 | Salida segura con operaciones pendientes | Media | Sí |
+| HU-ACC-06 | Cuenta sin asignaciones, desactivada o suspendida | Alta | No |
+| HU-ACC-07 | Registro de cuenta del propietario | Alta | Sí |
+| HU-ACC-08 | Inicio de sesión por credenciales | Alta | No |
+| HU-ACC-09 | Recuperación de acceso | Media | Sí |
+| HU-ACC-10 | Cambio de rol activo de una misma persona | Media | Sí |
+| HU-ACC-11 | Reanudar una sesión vigente con permisos actuales | Media | Sí |
 
 #### HU-ACC-01 · Elegir función y ámbito al iniciar sesión
-**Épica:** Acceso, identidad y contextos · **Prioridad:** Must
+**Épica:** Acceso, identidad y contextos · **Prioridad:** Alta
 
 **Como** persona autenticada con varias funciones o ámbitos asignados, **quiero** elegir con cuál empezar, **para** trabajar desde el inicio en el negocio y la función correctos.
 
@@ -148,7 +148,7 @@ Entonces el sistema abre la pantalla de inicio de esa función sin pedirle que e
 **Relacionada con:** —
 
 #### HU-ACC-02 · Ingreso directo al módulo principal del rol
-**Épica:** Acceso, identidad y contextos · **Prioridad:** Must
+**Épica:** Acceso, identidad y contextos · **Prioridad:** Alta
 
 **Como** persona con una función asignada, **quiero** llegar directamente a mi espacio de trabajo, **para** comenzar mis tareas sin recorrer niveles organizacionales innecesarios.
 
@@ -182,7 +182,7 @@ Entonces el sistema indica que le falta una asignación y no carga datos comerci
 **Relacionada con:** HU-ACC-01, HU-ACC-03
 
 #### HU-ACC-03 · Cambio de organización, marca o sucursal
-**Épica:** Acceso, identidad y contextos · **Prioridad:** Must
+**Épica:** Acceso, identidad y contextos · **Prioridad:** Alta
 
 **Como** persona con varios establecimientos asignados, **quiero** cambiar entre establecimientos autorizados, **para** trabajar con los datos del negocio correcto.
 
@@ -230,7 +230,7 @@ Entonces el sistema rechaza el cambio y mantiene abierta la sucursal de origen.
 **Relacionada con:** HU-ACC-01, HU-ACC-02, HU-ACC-04, HU-ACC-05, HU-ACC-10, HU-ORG-06
 
 #### HU-ACC-04 · Acceso restringido a recursos fuera del ámbito
-**Épica:** Acceso, identidad y contextos · **Prioridad:** Must · **Decisión abierta:** sí
+**Épica:** Acceso, identidad y contextos · **Prioridad:** Alta · **Decisión abierta:** sí
 
 **Como** persona con una asignación vigente, **quiero** recibir una restricción clara cuando no tengo acceso, **para** proteger la información y regresar a una pantalla permitida.
 
@@ -272,7 +272,7 @@ Entonces la bitácora identifica a la persona, el recurso solicitado, la fecha y
 **Relacionada con:** HU-ACC-03, HU-USR-06
 
 #### HU-ACC-05 · Salida segura con operaciones pendientes
-**Épica:** Acceso, identidad y contextos · **Prioridad:** Should · **Decisión abierta:** sí
+**Épica:** Acceso, identidad y contextos · **Prioridad:** Media · **Decisión abierta:** sí
 
 **Como** persona que tiene una tarea abierta, **quiero** recibir una advertencia antes de abandonarla, **para** evitar perder cambios sin decidirlo.
 
@@ -298,7 +298,7 @@ Entonces la sesión deja de dar acceso. El sistema guarda o descarta la tarea se
 **Relacionada con:** HU-ACC-01, HU-ACC-03, HU-ACC-10, HU-POS-09
 
 #### HU-ACC-06 · Cuenta sin asignaciones, desactivada o suspendida
-**Épica:** Acceso, identidad y contextos · **Prioridad:** Must
+**Épica:** Acceso, identidad y contextos · **Prioridad:** Alta
 
 **Como** persona cuya cuenta o asignación no permite entrar, **quiero** conocer el motivo, **para** obtener una vía segura de recuperar el acceso.
 
@@ -340,7 +340,7 @@ Entonces el sistema solo habilita las asignaciones que siguen vigentes y conserv
 **Relacionada con:** HU-ACC-11, HU-USR-10, HU-USR-11
 
 #### HU-ACC-07 · Registro de cuenta del propietario
-**Épica:** Acceso, identidad y contextos · **Prioridad:** Must · **Decisión abierta:** sí
+**Épica:** Acceso, identidad y contextos · **Prioridad:** Alta · **Decisión abierta:** sí
 
 **Como** Propietario, **quiero** registrar y verificar mi cuenta, **para** identificarme y continuar a la configuración inicial del almacén.
 
@@ -374,7 +374,7 @@ Entonces el sistema mantiene la cuenta pendiente y deniega el acceso a la operac
 **Relacionada con:** HU-ACC-08, HU-ACC-09, HU-ORG-01, HU-USR-01
 
 #### HU-ACC-08 · Inicio de sesión por credenciales
-**Épica:** Acceso, identidad y contextos · **Prioridad:** Must
+**Épica:** Acceso, identidad y contextos · **Prioridad:** Alta
 
 **Como** persona con una cuenta en la plataforma, **quiero** iniciar sesión con mis credenciales, **para** identificarme y acceder a mis asignaciones vigentes.
 
@@ -408,7 +408,7 @@ Entonces cada persona obtiene solo sus propias asignaciones.
 **Relacionada con:** HU-ACC-07
 
 #### HU-ACC-09 · Recuperación de acceso
-**Épica:** Acceso, identidad y contextos · **Prioridad:** Should · **Decisión abierta:** sí
+**Épica:** Acceso, identidad y contextos · **Prioridad:** Media · **Decisión abierta:** sí
 
 **Como** persona que olvidó su contraseña, **quiero** recuperar el acceso a mi cuenta, **para** volver a usar la plataforma.
 
@@ -450,7 +450,7 @@ Entonces la respuesta no revela a terceros si la cuenta existe.
 **Relacionada con:** HU-ACC-07
 
 #### HU-ACC-10 · Cambio de rol activo de una misma persona
-**Épica:** Acceso, identidad y contextos · **Prioridad:** Should · **Decisión abierta:** sí
+**Épica:** Acceso, identidad y contextos · **Prioridad:** Media · **Decisión abierta:** sí
 
 **Como** persona con varias funciones y contextos asignados, **quiero** elegir con cuál trabajar, **para** usar un único conjunto de permisos vigente.
 
@@ -484,7 +484,7 @@ Entonces el sistema rechaza la selección y mantiene la función y el ámbito qu
 **Relacionada con:** HU-ACC-01, HU-ACC-03, HU-ACC-05, HU-ACC-11
 
 #### HU-ACC-11 · Reanudar una sesión vigente con permisos actuales
-**Épica:** Acceso, identidad y contextos · **Prioridad:** Should · **Decisión abierta:** sí
+**Épica:** Acceso, identidad y contextos · **Prioridad:** Media · **Decisión abierta:** sí
 
 **Como** persona con una sesión vigente, **quiero** reanudar mi trabajo con mis asignaciones actuales, **para** continuar desde un ámbito autorizado.
 
@@ -515,23 +515,23 @@ Que el Propietario y los administradores modelen el negocio en organización, ma
 
 | ID | Historia | Prioridad | Decisión abierta |
 |---|---|---|---|
-| HU-ORG-01 | Registro inicial de almacén único y configuración mínima | Must | No |
-| HU-ORG-02 | Crear marca comercial | Must | No |
-| HU-ORG-03 | Crear sucursal y asociar contribuyente | Must | No |
-| HU-ORG-04 | Registrar y editar Empresa/Contribuyente | Must | No |
-| HU-ORG-05 | Editar y consultar marca o sucursal | Must | No |
-| HU-ORG-06 | Cambiar entre vistas consolidadas y operativas | Should | No |
-| HU-ORG-07 | Suspender o reactivar organización desde plataforma | Should | No |
-| HU-ORG-08 | Configurar cajas de una sucursal | Must | Sí |
-| HU-ORG-09 | Configurar políticas comerciales por marca o sucursal | Should | Sí |
-| HU-ORG-10 | Revisar y cambiar responsable de sucursal | Should | Sí |
-| HU-ORG-11 | Administración delegada: crear sucursal con permiso excepcional | Could | Sí |
-| HU-ORG-12 | Configuración comercial delegada del Administrador General | Could | Sí |
-| HU-ORG-13 | Crear una marca mediante delegación específica | Could | Sí |
-| HU-ORG-14 | Configurar bodegas de una sucursal | Must | No |
+| HU-ORG-01 | Registro inicial de almacén único y configuración mínima | Alta | No |
+| HU-ORG-02 | Crear marca comercial | Alta | No |
+| HU-ORG-03 | Crear sucursal y asociar contribuyente | Alta | No |
+| HU-ORG-04 | Registrar y editar Empresa/Contribuyente | Alta | No |
+| HU-ORG-05 | Editar y consultar marca o sucursal | Alta | No |
+| HU-ORG-06 | Cambiar entre vistas consolidadas y operativas | Media | No |
+| HU-ORG-07 | Suspender o reactivar organización desde plataforma | Media | No |
+| HU-ORG-08 | Configurar cajas de una sucursal | Alta | Sí |
+| HU-ORG-09 | Configurar políticas comerciales por marca o sucursal | Media | Sí |
+| HU-ORG-10 | Revisar y cambiar responsable de sucursal | Media | Sí |
+| HU-ORG-11 | Administración delegada: crear sucursal con permiso excepcional | Baja | Sí |
+| HU-ORG-12 | Configuración comercial delegada del Administrador General | Baja | Sí |
+| HU-ORG-13 | Crear una marca mediante delegación específica | Baja | Sí |
+| HU-ORG-14 | Configurar bodegas de una sucursal | Alta | No |
 
 #### HU-ORG-01 · Registro inicial de almacén único y configuración mínima
-**Épica:** Organización, marcas y sucursales · **Prioridad:** Must
+**Épica:** Organización, marcas y sucursales · **Prioridad:** Alta
 
 **Como** Propietario, **quiero** configurar mi primer almacén en un flujo simple, **para** empezar a operar sin administrar jerarquías innecesarias.
 
@@ -557,7 +557,7 @@ Entonces el sistema indica qué dato debe corregir. No crea registros parciales 
 **Relacionada con:** HU-ACC-07, HU-ORG-02, HU-ORG-03, HU-ORG-04
 
 #### HU-ORG-02 · Crear marca comercial
-**Épica:** Organización, marcas y sucursales · **Prioridad:** Must
+**Épica:** Organización, marcas y sucursales · **Prioridad:** Alta
 
 **Como** Propietario, **quiero** crear una marca comercial dentro de mi organización, **para** administrar distintas marcas sin mezclar sus datos.
 
@@ -591,7 +591,7 @@ Entonces el sistema devuelve la referencia de la marca creada sin generar otra.
 **Relacionada con:** HU-ORG-01, HU-ORG-07
 
 #### HU-ORG-03 · Crear sucursal y asociar contribuyente
-**Épica:** Organización, marcas y sucursales · **Prioridad:** Must
+**Épica:** Organización, marcas y sucursales · **Prioridad:** Alta
 
 **Como** Propietario, **quiero** crear una sucursal y asociar su contribuyente, **para** operar un nuevo local con responsabilidad legal identificada.
 
@@ -625,7 +625,7 @@ Entonces la asignación de la persona sigue limitada a la sucursal original.
 **Relacionada con:** —
 
 #### HU-ORG-04 · Registrar y editar Empresa/Contribuyente
-**Épica:** Organización, marcas y sucursales · **Prioridad:** Must
+**Épica:** Organización, marcas y sucursales · **Prioridad:** Alta
 
 **Como** Propietario, **quiero** registrar y editar los datos de un contribuyente, **para** separar la identidad legal del nombre comercial.
 
@@ -659,7 +659,7 @@ Entonces el sistema rechaza el cambio y los documentos anteriores mantienen sus 
 **Relacionada con:** HU-ORG-01
 
 #### HU-ORG-05 · Editar y consultar marca o sucursal
-**Épica:** Organización, marcas y sucursales · **Prioridad:** Must
+**Épica:** Organización, marcas y sucursales · **Prioridad:** Alta
 
 **Como** Propietario o Administrador General, **quiero** actualizar los datos de las marcas o sucursales que puedo administrar, **para** mantener la información comercial de mi ámbito al día.
 
@@ -693,7 +693,7 @@ Entonces el sistema deniega la edición y conserva los datos registrados.
 **Relacionada con:** HU-ORG-09, HU-ORG-12
 
 #### HU-ORG-06 · Cambiar entre vistas consolidadas y operativas
-**Épica:** Organización, marcas y sucursales · **Prioridad:** Should
+**Épica:** Organización, marcas y sucursales · **Prioridad:** Media
 
 **Como** Propietario, **quiero** consultar indicadores de organización, marca o sucursal, **para** distinguir el consolidado de la operación de cada local.
 
@@ -735,7 +735,7 @@ Entonces el total excluye las ventas ajenas y la vista permite distinguir las ci
 **Relacionada con:** HU-ACC-03, HU-REP-02, HU-REP-03
 
 #### HU-ORG-07 · Suspender o reactivar organización desde plataforma
-**Épica:** Organización, marcas y sucursales · **Prioridad:** Should
+**Épica:** Organización, marcas y sucursales · **Prioridad:** Media
 
 **Como** superadministrador, **quiero** suspender o reactivar una organización vinculada a una cuenta, **para** administrar el servicio sin borrar sus movimientos.
 
@@ -769,7 +769,7 @@ Entonces el sistema pide identificar la organización y mantiene las cuentas en 
 **Relacionada con:** HU-ACC-06, HU-ORG-02, HU-SUP-01
 
 #### HU-ORG-08 · Configurar cajas de una sucursal
-**Épica:** Organización, marcas y sucursales · **Prioridad:** Must · **Decisión abierta:** sí
+**Épica:** Organización, marcas y sucursales · **Prioridad:** Alta · **Decisión abierta:** sí
 
 **Como** Propietario, **quiero** configurar las cajas de mi sucursal, **para** identificar dónde opera el personal y consultar por separado sus turnos y movimientos.
 
@@ -803,7 +803,7 @@ Entonces el sistema deniega el acceso a esa caja.
 **Relacionada con:** HU-CAJ-01, HU-ORG-14
 
 #### HU-ORG-09 · Configurar políticas comerciales por marca o sucursal
-**Épica:** Organización, marcas y sucursales · **Prioridad:** Should · **Decisión abierta:** sí
+**Épica:** Organización, marcas y sucursales · **Prioridad:** Media · **Decisión abierta:** sí
 
 **Como** Propietario, **quiero** definir políticas comerciales con un ámbito explícito de marca o sucursal, **para** que cada operación aplique la regla vigente de su establecimiento.
 
@@ -829,7 +829,7 @@ Entonces el sistema rechaza la acción que excede su permiso.
 **Relacionada con:** HU-ORG-05
 
 #### HU-ORG-10 · Revisar y cambiar responsable de sucursal
-**Épica:** Organización, marcas y sucursales · **Prioridad:** Should · **Decisión abierta:** sí
+**Épica:** Organización, marcas y sucursales · **Prioridad:** Media · **Decisión abierta:** sí
 
 **Como** Propietario, **quiero** cambiar el administrador responsable de un local, **para** mantener una responsabilidad operativa clara.
 
@@ -855,7 +855,7 @@ Entonces el sistema bloquea el acceso retirado y conserva sus otras asignaciones
 **Relacionada con:** HU-USR-04, HU-USR-09
 
 #### HU-ORG-11 · Administración delegada: crear sucursal con permiso excepcional
-**Épica:** Organización, marcas y sucursales · **Prioridad:** Could · **Decisión abierta:** sí
+**Épica:** Organización, marcas y sucursales · **Prioridad:** Baja · **Decisión abierta:** sí
 
 **Como** Administrador General, **quiero** solicitar crear una sucursal usando delegación autorizada, **para** ampliar la operación de la marca sin exceder mis facultades.
 
@@ -889,7 +889,7 @@ Entonces la bitácora muestra quién la concedió, quién la recibió, qué acci
 **Relacionada con:** HU-ORG-12, HU-ORG-13, HU-USR-06
 
 #### HU-ORG-12 · Configuración comercial delegada del Administrador General
-**Épica:** Organización, marcas y sucursales · **Prioridad:** Could · **Decisión abierta:** sí
+**Épica:** Organización, marcas y sucursales · **Prioridad:** Baja · **Decisión abierta:** sí
 
 **Como** Administrador General, **quiero** modificar parámetros comerciales delegados, **para** atender necesidades de la marca sin asumir permisos de propietario.
 
@@ -923,7 +923,7 @@ Entonces el sistema rechaza la edición y conserva los datos registrados.
 **Relacionada con:** HU-ORG-05, HU-ORG-11, HU-ORG-13, HU-USR-06
 
 #### HU-ORG-13 · Crear una marca mediante delegación específica
-**Épica:** Organización, marcas y sucursales · **Prioridad:** Could · **Decisión abierta:** sí
+**Épica:** Organización, marcas y sucursales · **Prioridad:** Baja · **Decisión abierta:** sí
 
 **Como** Administrador General, **quiero** crear una marca cuando el Propietario me delegue expresamente esa acción, **para** organizar negocios bajo la organización autorizada.
 
@@ -949,7 +949,7 @@ Entonces el sistema rechaza el alta sin crear registros ni ampliar permisos lega
 **Relacionada con:** HU-ORG-11, HU-ORG-12, HU-USR-06
 
 #### HU-ORG-14 · Configurar bodegas de una sucursal
-**Épica:** Organización, marcas y sucursales · **Prioridad:** Must
+**Épica:** Organización, marcas y sucursales · **Prioridad:** Alta
 
 **Como** Propietario, **quiero** configurar las bodegas de mi sucursal, **para** identificar las ubicaciones donde el personal controla existencias.
 
@@ -980,20 +980,20 @@ Que cada persona reciba solo las asignaciones y tareas que le corresponden, con 
 
 | ID | Historia | Prioridad | Decisión abierta |
 |---|---|---|---|
-| HU-USR-01 | Registrar e invitar a un trabajador | Must | Sí |
-| HU-USR-02 | Asignar Administrador General por persona y marca | Must | No |
-| HU-USR-03 | Asignar Admin. de Sucursal y colaboradores a locales | Must | No |
-| HU-USR-04 | Editar una asignación individual | Must | No |
-| HU-USR-05 | Usuario con dos funciones operativas | Should | No |
-| HU-USR-06 | Proteger las asignaciones frente a concesiones indebidas | Must | No |
-| HU-USR-07 | Asignar tareas y seguimiento del personal de sucursal | Should | Sí |
-| HU-USR-08 | Consultar y coordinar turnos operativos del equipo | Should | Sí |
-| HU-USR-09 | Consultar historial de acciones y delegaciones | Should | No |
-| HU-USR-10 | Revocar una asignación concreta | Must | No |
-| HU-USR-11 | Desactivar una persona sin borrar su historial | Should | No |
+| HU-USR-01 | Registrar e invitar a un trabajador | Alta | Sí |
+| HU-USR-02 | Asignar Administrador General por persona y marca | Alta | No |
+| HU-USR-03 | Asignar Admin. de Sucursal y colaboradores a locales | Alta | No |
+| HU-USR-04 | Editar una asignación individual | Alta | No |
+| HU-USR-05 | Usuario con dos funciones operativas | Media | No |
+| HU-USR-06 | Proteger las asignaciones frente a concesiones indebidas | Alta | No |
+| HU-USR-07 | Asignar tareas y seguimiento del personal de sucursal | Media | Sí |
+| HU-USR-08 | Consultar y coordinar turnos operativos del equipo | Media | Sí |
+| HU-USR-09 | Consultar historial de acciones y delegaciones | Media | No |
+| HU-USR-10 | Revocar una asignación concreta | Alta | No |
+| HU-USR-11 | Desactivar una persona sin borrar su historial | Media | No |
 
 #### HU-USR-01 · Registrar e invitar a un trabajador
-**Épica:** Equipo, roles y asignaciones · **Prioridad:** Must · **Decisión abierta:** sí
+**Épica:** Equipo, roles y asignaciones · **Prioridad:** Alta · **Decisión abierta:** sí
 
 **Como** gestor autorizado, **quiero** registrar e invitar a un trabajador con una asignación inicial, **para** incorporarlo al equipo con el acceso que necesita.
 
@@ -1035,7 +1035,7 @@ Entonces el sistema rechaza la concesión.
 **Relacionada con:** HU-ACC-07, HU-USR-02, HU-USR-03
 
 #### HU-USR-02 · Asignar Administrador General por persona y marca
-**Épica:** Equipo, roles y asignaciones · **Prioridad:** Must
+**Épica:** Equipo, roles y asignaciones · **Prioridad:** Alta
 
 **Como** Propietario, **quiero** asignar administradores generales a marcas concretas, **para** separar las responsabilidades entre gestores.
 
@@ -1077,7 +1077,7 @@ Entonces el sistema rechaza la solicitud y mantiene las asignaciones existentes.
 **Relacionada con:** HU-ORG-13, HU-USR-01, HU-USR-03, HU-USR-06
 
 #### HU-USR-03 · Asignar Admin. de Sucursal y colaboradores a locales
-**Épica:** Equipo, roles y asignaciones · **Prioridad:** Must
+**Épica:** Equipo, roles y asignaciones · **Prioridad:** Alta
 
 **Como** Propietario, **quiero** asignar trabajadores y responsables a sucursales específicas, **para** evitar que un cargo conceda acceso a locales ajenos.
 
@@ -1103,7 +1103,7 @@ Entonces el sistema rechaza el movimiento y conserva las existencias.
 **Relacionada con:** HU-CAJ-01, HU-USR-01, HU-USR-02, HU-USR-06
 
 #### HU-USR-04 · Editar una asignación individual
-**Épica:** Equipo, roles y asignaciones · **Prioridad:** Must
+**Épica:** Equipo, roles y asignaciones · **Prioridad:** Alta
 
 **Como** Propietario o gestor autorizado, **quiero** editar el rol o alcance de una asignación concreta, **para** corregir el acceso sin alterar otras funciones de la persona.
 
@@ -1129,7 +1129,7 @@ Entonces el sistema rechaza el cambio y todas las asignaciones conservan sus dat
 **Relacionada con:** HU-ORG-10, HU-USR-02, HU-USR-03, HU-USR-06, HU-USR-11
 
 #### HU-USR-05 · Usuario con dos funciones operativas
-**Épica:** Equipo, roles y asignaciones · **Prioridad:** Should
+**Épica:** Equipo, roles y asignaciones · **Prioridad:** Media
 
 **Como** Propietario, **quiero** asignar más de una función a una persona, **para** evitar duplicar identidades y mantener separados los permisos.
 
@@ -1155,7 +1155,7 @@ Entonces el sistema deniega la acción y sigue mostrando quién es, qué funció
 **Relacionada con:** —
 
 #### HU-USR-06 · Proteger las asignaciones frente a concesiones indebidas
-**Épica:** Equipo, roles y asignaciones · **Prioridad:** Must
+**Épica:** Equipo, roles y asignaciones · **Prioridad:** Alta
 
 **Como** responsable de administrar el equipo, **quiero** que los cambios de acceso respeten la autoridad de quien los solicita, **para** proteger los negocios de concesiones indebidas.
 
@@ -1189,7 +1189,7 @@ Entonces el sistema comprueba quién hizo la solicitud, qué acción pidió y so
 **Relacionada con:** HU-ACC-04, HU-USR-02, HU-USR-03, HU-USR-04, HU-USR-05
 
 #### HU-USR-07 · Asignar tareas y seguimiento del personal de sucursal
-**Épica:** Equipo, roles y asignaciones · **Prioridad:** Should · **Decisión abierta:** sí
+**Épica:** Equipo, roles y asignaciones · **Prioridad:** Media · **Decisión abierta:** sí
 
 **Como** Administrador de Sucursal, **quiero** asignar tareas al personal de mi sucursal, **para** coordinar responsabilidades y seguir su avance.
 
@@ -1231,7 +1231,7 @@ Entonces el sistema rechaza la asignación.
 **Relacionada con:** HU-CAL-03, HU-USR-08
 
 #### HU-USR-08 · Consultar y coordinar turnos operativos del equipo
-**Épica:** Equipo, roles y asignaciones · **Prioridad:** Should · **Decisión abierta:** sí
+**Épica:** Equipo, roles y asignaciones · **Prioridad:** Media · **Decisión abierta:** sí
 
 **Como** Administrador de Sucursal, **quiero** coordinar turnos de trabajadores y cajas, **para** saber quién está a cargo durante cada jornada.
 
@@ -1265,7 +1265,7 @@ Entonces el sistema deniega la asignación y deja la planificación sin cambios.
 **Relacionada con:** HU-CAJ-07, HU-USR-07
 
 #### HU-USR-09 · Consultar historial de acciones y delegaciones
-**Épica:** Equipo, roles y asignaciones · **Prioridad:** Should
+**Épica:** Equipo, roles y asignaciones · **Prioridad:** Media
 
 **Como** Propietario, **quiero** consultar los cambios de asignaciones y delegaciones, **para** identificar responsables y antecedentes de acceso.
 
@@ -1299,7 +1299,7 @@ Entonces la ficha no permite eliminar esos eventos.
 **Relacionada con:** HU-AUT-02, HU-ORG-10, HU-USR-04, HU-USR-10, HU-USR-11
 
 #### HU-USR-10 · Revocar una asignación concreta
-**Épica:** Equipo, roles y asignaciones · **Prioridad:** Must
+**Épica:** Equipo, roles y asignaciones · **Prioridad:** Alta
 
 **Como** Propietario o gestor autorizado, **quiero** revocar una asignación específica, **para** retirar ese acceso sin afectar las otras funciones de la persona.
 
@@ -1325,7 +1325,7 @@ Entonces el historial conserva una sola revocación y las demás asignaciones co
 **Relacionada con:** HU-ACC-06, HU-USR-02, HU-USR-03, HU-USR-04
 
 #### HU-USR-11 · Desactivar una persona sin borrar su historial
-**Épica:** Equipo, roles y asignaciones · **Prioridad:** Should
+**Épica:** Equipo, roles y asignaciones · **Prioridad:** Media
 
 **Como** Propietario o gestor con facultad expresa, **quiero** desactivar a una persona, **para** bloquear todas sus funciones conservando las operaciones históricas.
 
@@ -1356,27 +1356,27 @@ Que el stock sea confiable por sucursal, con trazabilidad de conteos, lotes, aju
 
 | ID | Historia | Prioridad | Decisión abierta |
 |---|---|---|---|
-| HU-INV-01 | Consultar inventario de sucursal | Must | No |
-| HU-INV-02 | Buscar producto por código de barras local | Must | No |
-| HU-INV-03 | Registro asistido de producto nuevo | Must | Sí |
-| HU-INV-04 | Incorporar producto existente a otra sucursal | Must | No |
-| HU-INV-05 | Conteo físico sin diferencia | Must | No |
-| HU-INV-06 | Registrar diferencia y solicitar ajuste | Must | No |
-| HU-INV-07 | Registrar merma por daño o pérdida | Must | Sí |
-| HU-INV-08 | Registro y consulta de lote y vencimiento | Should | Sí |
-| HU-INV-09 | Alertas de stock bajo y vencimiento | Should | No |
-| HU-INV-10 | Solicitar transferencia entre sucursales | Must | Sí |
-| HU-INV-11 | Despachar transferencia y mantener en tránsito | Must | No |
-| HU-INV-12 | Recibir transferencia parcial y conciliar diferencias | Must | Sí |
-| HU-INV-13 | Devolución de mercadería al proveedor | Should | No |
-| HU-INV-14 | Encargado consulta indicadores logísticos de su ámbito | Should | Sí |
-| HU-INV-15 | Recepción con discrepancias ligada a orden y lote | Should | Sí |
-| HU-INV-16 | Conteo y ajuste por ubicación autorizada | Should | No |
-| HU-INV-17 | Producto ya registrado: abrir ficha y recepcionar unidades | Should | No |
-| HU-INV-18 | Ejecutar un ajuste de inventario aprobado | Should | No |
+| HU-INV-01 | Consultar inventario de sucursal | Alta | No |
+| HU-INV-02 | Buscar producto por código de barras local | Alta | No |
+| HU-INV-03 | Registro asistido de producto nuevo | Alta | Sí |
+| HU-INV-04 | Incorporar producto existente a otra sucursal | Alta | No |
+| HU-INV-05 | Conteo físico sin diferencia | Alta | No |
+| HU-INV-06 | Registrar diferencia y solicitar ajuste | Alta | No |
+| HU-INV-07 | Registrar merma por daño o pérdida | Alta | Sí |
+| HU-INV-08 | Registro y consulta de lote y vencimiento | Media | Sí |
+| HU-INV-09 | Alertas de stock bajo y vencimiento | Media | No |
+| HU-INV-10 | Solicitar transferencia entre sucursales | Alta | Sí |
+| HU-INV-11 | Despachar transferencia y mantener en tránsito | Alta | No |
+| HU-INV-12 | Recibir transferencia parcial y conciliar diferencias | Alta | Sí |
+| HU-INV-13 | Devolución de mercadería al proveedor | Media | No |
+| HU-INV-14 | Encargado consulta indicadores logísticos de su ámbito | Media | Sí |
+| HU-INV-15 | Recepción con discrepancias ligada a orden y lote | Media | Sí |
+| HU-INV-16 | Conteo y ajuste por ubicación autorizada | Media | No |
+| HU-INV-17 | Producto ya registrado: abrir ficha y recepcionar unidades | Media | No |
+| HU-INV-18 | Ejecutar un ajuste de inventario aprobado | Media | No |
 
 #### HU-INV-01 · Consultar inventario de sucursal
-**Épica:** Catálogo, inventario y traslados · **Prioridad:** Must
+**Épica:** Catálogo, inventario y traslados · **Prioridad:** Alta
 
 **Como** Encargado de Inventario, **quiero** consultar las existencias de una sucursal, **para** conocer el stock realmente disponible en ese local.
 
@@ -1410,7 +1410,7 @@ Entonces el sistema rechaza el ajuste y conserva las cantidades y los movimiento
 **Relacionada con:** HU-POS-08
 
 #### HU-INV-02 · Buscar producto por código de barras local
-**Épica:** Catálogo, inventario y traslados · **Prioridad:** Must
+**Épica:** Catálogo, inventario y traslados · **Prioridad:** Alta
 
 **Como** Encargado de Inventario, **quiero** identificar un producto por código o nombre, **para** consultar su ficha y decidir si debo incorporarlo a mi sucursal.
 
@@ -1436,7 +1436,7 @@ Entonces el sistema indica que no encontró coincidencias y también permite bus
 **Relacionada con:** HU-INV-01
 
 #### HU-INV-03 · Registro asistido de producto nuevo
-**Épica:** Catálogo, inventario y traslados · **Prioridad:** Must · **Decisión abierta:** sí
+**Épica:** Catálogo, inventario y traslados · **Prioridad:** Alta · **Decisión abierta:** sí
 
 **Como** Encargado de Inventario autorizado, **quiero** registrar un producto nuevo con datos verificables, **para** incorporarlo al catálogo sin duplicarlo ni alterar precios fuera de mis facultades.
 
@@ -1470,7 +1470,7 @@ Entonces el sistema abre o señala la ficha existente sin duplicarla.
 **Relacionada con:** HU-INV-02
 
 #### HU-INV-04 · Incorporar producto existente a otra sucursal
-**Épica:** Catálogo, inventario y traslados · **Prioridad:** Must
+**Épica:** Catálogo, inventario y traslados · **Prioridad:** Alta
 
 **Como** Encargado de Inventario autorizado, **quiero** habilitar en mi sucursal una ficha existente del catálogo, **para** operar con el mismo producto y su stock local.
 
@@ -1496,7 +1496,7 @@ Entonces el sistema conserva una sola ficha vinculada y no registra un movimient
 **Relacionada con:** HU-INV-01, HU-INV-03, HU-INV-17
 
 #### HU-INV-05 · Conteo físico sin diferencia
-**Épica:** Catálogo, inventario y traslados · **Prioridad:** Must
+**Épica:** Catálogo, inventario y traslados · **Prioridad:** Alta
 
 **Como** Encargado de Inventario, **quiero** registrar un conteo físico que coincide con el sistema, **para** dejar evidencia de la revisión sin ajustar existencias.
 
@@ -1522,7 +1522,7 @@ Entonces no aparecen conteos ni ajustes atribuidos a esa bodega por la operació
 **Relacionada con:** HU-INV-06
 
 #### HU-INV-06 · Registrar diferencia y solicitar ajuste
-**Épica:** Catálogo, inventario y traslados · **Prioridad:** Must
+**Épica:** Catálogo, inventario y traslados · **Prioridad:** Alta
 
 **Como** Encargado de Inventario, **quiero** registrar una diferencia de conteo y solicitar su ajuste, **para** que un responsable la evalúe antes de cambiar existencias.
 
@@ -1548,7 +1548,7 @@ Entonces el sistema muestra el rechazo. El historial no registra una salida por 
 **Relacionada con:** HU-AUT-02, HU-INV-05, HU-INV-07, HU-INV-16
 
 #### HU-INV-07 · Registrar merma por daño o pérdida
-**Épica:** Catálogo, inventario y traslados · **Prioridad:** Must · **Decisión abierta:** sí
+**Épica:** Catálogo, inventario y traslados · **Prioridad:** Alta · **Decisión abierta:** sí
 
 **Como** Encargado de Inventario, **quiero** registrar mermas de productos, **para** explicar pérdidas sin contabilizarlas como ventas.
 
@@ -1582,7 +1582,7 @@ Entonces el sistema conserva un solo movimiento y no vuelve a descontar las unid
 **Relacionada con:** HU-AUT-01, HU-AUT-07, HU-INV-06, HU-INV-18
 
 #### HU-INV-08 · Registro y consulta de lote y vencimiento
-**Épica:** Catálogo, inventario y traslados · **Prioridad:** Should · **Decisión abierta:** sí
+**Épica:** Catálogo, inventario y traslados · **Prioridad:** Media · **Decisión abierta:** sí
 
 **Como** Encargado de Inventario, **quiero** registrar existencias por lote y vencimiento, **para** rastrear unidades y detectar productos vencidos.
 
@@ -1616,7 +1616,7 @@ Entonces el sistema identifica el lote afectado y solo descuenta de ese lote las
 **Relacionada con:** HU-INV-03
 
 #### HU-INV-09 · Alertas de stock bajo y vencimiento
-**Épica:** Catálogo, inventario y traslados · **Prioridad:** Should
+**Épica:** Catálogo, inventario y traslados · **Prioridad:** Media
 
 **Como** Encargado de Inventario, **quiero** recibir alertas de mínimos y vencimientos, **para** reponer y revisar productos a tiempo.
 
@@ -1642,7 +1642,7 @@ Entonces el sistema indica que cambió a la sucursal B y muestra la ficha de ese
 **Relacionada con:** —
 
 #### HU-INV-10 · Solicitar transferencia entre sucursales
-**Épica:** Catálogo, inventario y traslados · **Prioridad:** Must · **Decisión abierta:** sí
+**Épica:** Catálogo, inventario y traslados · **Prioridad:** Alta · **Decisión abierta:** sí
 
 **Como** Encargado de Inventario, **quiero** solicitar una transferencia entre sucursales, **para** reubicar existencias sin alterar saldos prematuramente.
 
@@ -1676,7 +1676,7 @@ Entonces el sistema informa la restricción de acceso y no genera un despacho ni
 **Relacionada con:** HU-INV-12
 
 #### HU-INV-11 · Despachar transferencia y mantener en tránsito
-**Épica:** Catálogo, inventario y traslados · **Prioridad:** Must
+**Épica:** Catálogo, inventario y traslados · **Prioridad:** Alta
 
 **Como** Encargado de Inventario, **quiero** confirmar el despacho de una transferencia, **para** identificar las unidades que están en tránsito.
 
@@ -1710,7 +1710,7 @@ Entonces el sistema rechaza el despacho y no aumenta las existencias del destino
 **Relacionada con:** —
 
 #### HU-INV-12 · Recibir transferencia parcial y conciliar diferencias
-**Épica:** Catálogo, inventario y traslados · **Prioridad:** Must · **Decisión abierta:** sí
+**Épica:** Catálogo, inventario y traslados · **Prioridad:** Alta · **Decisión abierta:** sí
 
 **Como** Encargado de Inventario del local de destino, **quiero** recibir parcialmente una transferencia, **para** registrar solo lo recibido y mantener pendientes las diferencias.
 
@@ -1752,7 +1752,7 @@ Entonces el historial del traslado muestra un despacho de 10 unidades y dos rece
 **Relacionada con:** HU-INV-10
 
 #### HU-INV-13 · Devolución de mercadería al proveedor
-**Épica:** Catálogo, inventario y traslados · **Prioridad:** Should
+**Épica:** Catálogo, inventario y traslados · **Prioridad:** Media
 
 **Como** Encargado de Inventario, **quiero** devolver mercadería a un proveedor, **para** ajustar existencias conservando el motivo y la referencia de compra.
 
@@ -1786,7 +1786,7 @@ Entonces el sistema no confirma ese crédito.
 **Relacionada con:** HU-COM-05, HU-COM-06
 
 #### HU-INV-14 · Encargado consulta indicadores logísticos de su ámbito
-**Épica:** Catálogo, inventario y traslados · **Prioridad:** Should · **Decisión abierta:** sí
+**Épica:** Catálogo, inventario y traslados · **Prioridad:** Media · **Decisión abierta:** sí
 
 **Como** Encargado de Inventario autorizado a consultar indicadores, **quiero** ver existencias, vencimientos y movimientos de mi ámbito, **para** identificar necesidades de reposición y diferencias.
 
@@ -1812,7 +1812,7 @@ Entonces el sistema deniega el acceso a esos datos y no muestra los costos, los 
 **Relacionada con:** HU-REP-01
 
 #### HU-INV-15 · Recepción con discrepancias ligada a orden y lote
-**Épica:** Catálogo, inventario y traslados · **Prioridad:** Should · **Decisión abierta:** sí
+**Épica:** Catálogo, inventario y traslados · **Prioridad:** Media · **Decisión abierta:** sí
 
 **Como** Encargado de Inventario, **quiero** registrar discrepancias y lotes durante una recepción, **para** aceptar existencias reales y dejar evidencia de diferencias.
 
@@ -1846,7 +1846,7 @@ Entonces las existencias y las cantidades recibidas de la orden mantienen los va
 **Relacionada con:** HU-COM-05
 
 #### HU-INV-16 · Conteo y ajuste por ubicación autorizada
-**Épica:** Catálogo, inventario y traslados · **Prioridad:** Should
+**Épica:** Catálogo, inventario y traslados · **Prioridad:** Media
 
 **Como** Encargado de Inventario, **quiero** contar y ajustar stock de ubicaciones asignadas, **para** mantener existencias precisas por bodega.
 
@@ -1880,7 +1880,7 @@ Entonces el sistema rechaza el cambio, conserva las existencias y no consume una
 **Relacionada con:** HU-INV-05, HU-INV-06
 
 #### HU-INV-17 · Producto ya registrado: abrir ficha y recepcionar unidades
-**Épica:** Catálogo, inventario y traslados · **Prioridad:** Should
+**Épica:** Catálogo, inventario y traslados · **Prioridad:** Media
 
 **Como** Encargado de Inventario / bodega, **quiero** abrir una ficha existente y registrar su recepción, **para** evitar productos duplicados al ingresar mercadería.
 
@@ -1906,7 +1906,7 @@ Entonces el local conserva las 8 unidades originales y las existencias de los de
 **Relacionada con:** HU-COM-05, HU-INV-03, HU-INV-04
 
 #### HU-INV-18 · Ejecutar un ajuste de inventario aprobado
-**Épica:** Catálogo, inventario y traslados · **Prioridad:** Should
+**Épica:** Catálogo, inventario y traslados · **Prioridad:** Media
 
 **Como** Encargado de Inventario autorizado, **quiero** aplicar una aprobación al conteo que la originó, **para** corregir existencias una sola vez.
 
@@ -1945,17 +1945,17 @@ Que el comercio reponga existencias con órdenes, autorizaciones y recepciones t
 
 | ID | Historia | Prioridad | Decisión abierta |
 |---|---|---|---|
-| HU-COM-01 | Crear y editar proveedor | Must | Sí |
-| HU-COM-02 | Generar propuesta de reposición desde mínimos | Should | No |
-| HU-COM-03 | Crear orden de compra manual | Must | No |
-| HU-COM-04 | Autorizar, rechazar o escalar compra | Should | Sí |
-| HU-COM-05 | Registrar recepción completa | Must | Sí |
-| HU-COM-06 | Registrar recepción parcial y diferencias | Must | Sí |
-| HU-COM-07 | Seguimiento de orden y entrega atrasada | Should | No |
-| HU-COM-08 | Repetir pedido anterior sin duplicar stock | Should | No |
+| HU-COM-01 | Crear y editar proveedor | Alta | Sí |
+| HU-COM-02 | Generar propuesta de reposición desde mínimos | Media | No |
+| HU-COM-03 | Crear orden de compra manual | Alta | No |
+| HU-COM-04 | Autorizar, rechazar o escalar compra | Media | Sí |
+| HU-COM-05 | Registrar recepción completa | Alta | Sí |
+| HU-COM-06 | Registrar recepción parcial y diferencias | Alta | Sí |
+| HU-COM-07 | Seguimiento de orden y entrega atrasada | Media | No |
+| HU-COM-08 | Repetir pedido anterior sin duplicar stock | Media | No |
 
 #### HU-COM-01 · Crear y editar proveedor
-**Épica:** Proveedores, compras y recepción · **Prioridad:** Must · **Decisión abierta:** sí
+**Épica:** Proveedores, compras y recepción · **Prioridad:** Alta · **Decisión abierta:** sí
 
 **Como** Administrador de Sucursal, **quiero** registrar y mantener proveedores, **para** organizar las compras conservando su historial.
 
@@ -1997,7 +1997,7 @@ Entonces el proveedor deja de aparecer como opción en nuevas órdenes del ámbi
 **Relacionada con:** HU-COM-03, HU-COM-08
 
 #### HU-COM-02 · Generar propuesta de reposición desde mínimos
-**Épica:** Proveedores, compras y recepción · **Prioridad:** Should
+**Épica:** Proveedores, compras y recepción · **Prioridad:** Media
 
 **Como** Encargado de Inventario, **quiero** obtener una propuesta de reposición por mínimos, **para** pedir solo las unidades que realmente faltan.
 
@@ -2031,7 +2031,7 @@ Entonces el sistema no crea una segunda orden.
 **Relacionada con:** HU-INV-09
 
 #### HU-COM-03 · Crear orden de compra manual
-**Épica:** Proveedores, compras y recepción · **Prioridad:** Must
+**Épica:** Proveedores, compras y recepción · **Prioridad:** Alta
 
 **Como** Encargado de Inventario autorizado, **quiero** crear una orden de compra manual, **para** formalizar las cantidades y costos esperados.
 
@@ -2065,7 +2065,7 @@ Entonces el sistema rechaza esa línea e indica qué debe corregir.
 **Relacionada con:** HU-CAL-01, HU-COM-02
 
 #### HU-COM-04 · Autorizar, rechazar o escalar compra
-**Épica:** Proveedores, compras y recepción · **Prioridad:** Should · **Decisión abierta:** sí
+**Épica:** Proveedores, compras y recepción · **Prioridad:** Media · **Decisión abierta:** sí
 
 **Como** Administrador de Sucursal, **quiero** decidir sobre compras dentro de mis facultades y escalar las restantes, **para** controlar el abastecimiento sin exceder mi alcance.
 
@@ -2107,7 +2107,7 @@ Entonces el sistema la asigna a quien tiene permiso para resolverla y conserva e
 **Relacionada con:** HU-AUT-04
 
 #### HU-COM-05 · Registrar recepción completa
-**Épica:** Proveedores, compras y recepción · **Prioridad:** Must · **Decisión abierta:** sí
+**Épica:** Proveedores, compras y recepción · **Prioridad:** Alta · **Decisión abierta:** sí
 
 **Como** Encargado de Inventario, **quiero** registrar la recepción de una compra, **para** incorporar a inventario solamente la mercadería recibida.
 
@@ -2133,7 +2133,7 @@ Entonces el saldo y la orden reflejan un solo movimiento de entrada.
 **Relacionada con:** HU-COM-04, HU-COM-06, HU-INV-17
 
 #### HU-COM-06 · Registrar recepción parcial y diferencias
-**Épica:** Proveedores, compras y recepción · **Prioridad:** Must · **Decisión abierta:** sí
+**Épica:** Proveedores, compras y recepción · **Prioridad:** Alta · **Decisión abierta:** sí
 
 **Como** Encargado de Inventario, **quiero** registrar recepciones parciales y diferencias, **para** mantener pendientes verificables para el proveedor.
 
@@ -2167,7 +2167,7 @@ Entonces las unidades pendientes y las existencias mantienen sus cantidades sin 
 **Relacionada con:** HU-COM-04, HU-COM-05, HU-INV-13, HU-INV-15, HU-INV-17
 
 #### HU-COM-07 · Seguimiento de orden y entrega atrasada
-**Épica:** Proveedores, compras y recepción · **Prioridad:** Should
+**Épica:** Proveedores, compras y recepción · **Prioridad:** Media
 
 **Como** Administrador de Sucursal, **quiero** consultar órdenes de compra atrasadas, **para** hacer seguimiento a las entregas pendientes.
 
@@ -2193,7 +2193,7 @@ Entonces el historial muestra la fecha nueva, la anterior, quién hizo el cambio
 **Relacionada con:** HU-COM-08
 
 #### HU-COM-08 · Repetir pedido anterior sin duplicar stock
-**Épica:** Proveedores, compras y recepción · **Prioridad:** Should
+**Épica:** Proveedores, compras y recepción · **Prioridad:** Media
 
 **Como** Administrador de Sucursal, **quiero** repetir una orden anterior como nueva propuesta, **para** agilizar un pedido sin alterar su historial.
 
@@ -2224,24 +2224,24 @@ Que el Cajero y el Supervisor registren ventas correctas, cobren por cualquier m
 
 | ID | Historia | Prioridad | Decisión abierta |
 |---|---|---|---|
-| HU-POS-01 | Iniciar venta en caja autorizada | Must | No |
-| HU-POS-02 | Añadir productos y validar stock/precio | Must | Sí |
-| HU-POS-03 | Venta en efectivo y cálculo de vuelto | Must | No |
-| HU-POS-04 | Pago con tarjeta aprobado o rechazado | Must | Sí |
-| HU-POS-05 | Pago mixto o transferencia | Must | Sí |
-| HU-POS-06 | Descuento autorizado vinculado al carrito | Should | Sí |
-| HU-POS-07 | Venta a fiado con autorización | Should | No |
-| HU-POS-08 | Venta con producto sin stock | Should | Sí |
-| HU-POS-09 | Cancelar venta pendiente o abandonar carrito | Must | Sí |
-| HU-POS-10 | Estados independientes de venta, cobro y documento | Must | No |
-| HU-POS-11 | Consulta de historial y detalle de venta | Must | No |
-| HU-POS-12 | Supervisor registra una venta en una caja asignada | Should | No |
-| HU-POS-13 | Cajero consulta productos y precios sin iniciar venta | Should | No |
-| HU-POS-14 | Cajero consulta ventas propias autorizadas | Should | No |
-| HU-POS-15 | Documento de venta pendiente y seguimiento | Should | Sí |
+| HU-POS-01 | Iniciar venta en caja autorizada | Alta | No |
+| HU-POS-02 | Añadir productos y validar stock/precio | Alta | Sí |
+| HU-POS-03 | Venta en efectivo y cálculo de vuelto | Alta | No |
+| HU-POS-04 | Pago con tarjeta aprobado o rechazado | Alta | Sí |
+| HU-POS-05 | Pago mixto o transferencia | Alta | Sí |
+| HU-POS-06 | Descuento autorizado vinculado al carrito | Media | Sí |
+| HU-POS-07 | Venta a fiado con autorización | Media | No |
+| HU-POS-08 | Venta con producto sin stock | Media | Sí |
+| HU-POS-09 | Cancelar venta pendiente o abandonar carrito | Alta | Sí |
+| HU-POS-10 | Estados independientes de venta, cobro y documento | Alta | No |
+| HU-POS-11 | Consulta de historial y detalle de venta | Alta | No |
+| HU-POS-12 | Supervisor registra una venta en una caja asignada | Media | No |
+| HU-POS-13 | Cajero consulta productos y precios sin iniciar venta | Media | No |
+| HU-POS-14 | Cajero consulta ventas propias autorizadas | Media | No |
+| HU-POS-15 | Documento de venta pendiente y seguimiento | Media | Sí |
 
 #### HU-POS-01 · Iniciar venta en caja autorizada
-**Épica:** Punto de venta y cobros · **Prioridad:** Must
+**Épica:** Punto de venta y cobros · **Prioridad:** Alta
 
 **Como** Cajero, **quiero** abrir el punto de venta de mi caja autorizada, **para** atender clientes desde el turno correcto.
 
@@ -2275,7 +2275,7 @@ Entonces el sistema informa que carece de acceso a esa caja y no registra la ope
 **Relacionada con:** HU-CAJ-04
 
 #### HU-POS-02 · Añadir productos y validar stock/precio
-**Épica:** Punto de venta y cobros · **Prioridad:** Must · **Decisión abierta:** sí
+**Épica:** Punto de venta y cobros · **Prioridad:** Alta · **Decisión abierta:** sí
 
 **Como** Cajero, **quiero** buscar productos y modificar cantidades en el carrito, **para** preparar una venta con precio y stock correctos.
 
@@ -2333,7 +2333,7 @@ Entonces el sistema muestra el importe que debe revisar y no cobra el importe de
 **Relacionada con:** HU-POS-13
 
 #### HU-POS-03 · Venta en efectivo y cálculo de vuelto
-**Épica:** Punto de venta y cobros · **Prioridad:** Must
+**Épica:** Punto de venta y cobros · **Prioridad:** Alta
 
 **Como** Cajero, **quiero** cobrar una venta en efectivo y calcular vuelto, **para** registrar venta, efectivo y descuento de stock una sola vez.
 
@@ -2367,7 +2367,7 @@ Entonces el sistema devuelve la referencia original sin duplicar el cobro ni el 
 **Relacionada con:** HU-CAJ-02, HU-POS-04
 
 #### HU-POS-04 · Pago con tarjeta aprobado o rechazado
-**Épica:** Punto de venta y cobros · **Prioridad:** Must · **Decisión abierta:** sí
+**Épica:** Punto de venta y cobros · **Prioridad:** Alta · **Decisión abierta:** sí
 
 **Como** Cajero, **quiero** registrar el resultado de un pago con tarjeta, **para** evitar declarar cobrada una transacción rechazada.
 
@@ -2409,7 +2409,7 @@ Entonces el cobro aparece pendiente hasta que se compruebe su resultado.
 **Relacionada con:** HU-CAJ-08, HU-CFG-01, HU-POS-03
 
 #### HU-POS-05 · Pago mixto o transferencia
-**Épica:** Punto de venta y cobros · **Prioridad:** Must · **Decisión abierta:** sí
+**Épica:** Punto de venta y cobros · **Prioridad:** Alta · **Decisión abierta:** sí
 
 **Como** Cajero, **quiero** combinar medios de pago en una venta, **para** cuadrar cada cobro sin confundirlo con efectivo.
 
@@ -2435,7 +2435,7 @@ Entonces el sistema conserva el importe y el estado registrados para cada medio 
 **Relacionada con:** HU-POS-04, HU-POS-10
 
 #### HU-POS-06 · Descuento autorizado vinculado al carrito
-**Épica:** Punto de venta y cobros · **Prioridad:** Should · **Decisión abierta:** sí
+**Épica:** Punto de venta y cobros · **Prioridad:** Media · **Decisión abierta:** sí
 
 **Como** Cajero, **quiero** solicitar y aplicar un descuento autorizado, **para** ofrecer excepciones sin exceder los límites de mi caja.
 
@@ -2469,7 +2469,7 @@ Entonces el sistema bloquea el descuento y exige una nueva validación.
 **Relacionada con:** HU-AUT-05, HU-POS-07
 
 #### HU-POS-07 · Venta a fiado con autorización
-**Épica:** Punto de venta y cobros · **Prioridad:** Should
+**Épica:** Punto de venta y cobros · **Prioridad:** Media
 
 **Como** Cajero, **quiero** vender a fiado a un cliente autorizado, **para** registrar deuda sin confundirla con dinero cobrado.
 
@@ -2495,7 +2495,7 @@ Entonces el sistema no registra la venta a crédito y la deuda no cambia.
 **Relacionada con:** HU-AUT-05, HU-FIA-02, HU-FIA-05, HU-POS-06
 
 #### HU-POS-08 · Venta con producto sin stock
-**Épica:** Punto de venta y cobros · **Prioridad:** Should · **Decisión abierta:** sí
+**Épica:** Punto de venta y cobros · **Prioridad:** Media · **Decisión abierta:** sí
 
 **Como** Cajero, **quiero** corregir un carrito con stock insuficiente, **para** evitar ventas de unidades inexistentes.
 
@@ -2521,7 +2521,7 @@ Entonces solo una venta puede descontar la unidad. El otro Cajero recibe un avis
 **Relacionada con:** HU-INV-01, HU-POS-09
 
 #### HU-POS-09 · Cancelar venta pendiente o abandonar carrito
-**Épica:** Punto de venta y cobros · **Prioridad:** Must · **Decisión abierta:** sí
+**Épica:** Punto de venta y cobros · **Prioridad:** Alta · **Decisión abierta:** sí
 
 **Como** Cajero, **quiero** cancelar una venta aún no confirmada, **para** dejar sin efecto su preparación sin registrar movimientos comerciales.
 
@@ -2555,7 +2555,7 @@ Entonces el sistema tramita el pago según su estado antes de presentar la opera
 **Relacionada con:** HU-ACC-05, HU-POS-08
 
 #### HU-POS-10 · Estados independientes de venta, cobro y documento
-**Épica:** Punto de venta y cobros · **Prioridad:** Must
+**Épica:** Punto de venta y cobros · **Prioridad:** Alta
 
 **Como** Cajero, **quiero** distinguir el estado de la venta, del pago y del documento, **para** saber qué acción corresponde ante una incidencia sin duplicar cobros.
 
@@ -2589,7 +2589,7 @@ Entonces el sistema identifica al contribuyente de la sucursal y no muestra el d
 **Relacionada con:** HU-POS-05
 
 #### HU-POS-11 · Consulta de historial y detalle de venta
-**Épica:** Punto de venta y cobros · **Prioridad:** Must
+**Épica:** Punto de venta y cobros · **Prioridad:** Alta
 
 **Como** Cajero, **quiero** consultar el historial de ventas autorizado, **para** revisar operaciones y sus ajustes anteriores.
 
@@ -2623,7 +2623,7 @@ Entonces la consulta no cambia sus datos ni su estado.
 **Relacionada con:** HU-DEV-01, HU-DEV-06
 
 #### HU-POS-12 · Supervisor registra una venta en una caja asignada
-**Épica:** Punto de venta y cobros · **Prioridad:** Should
+**Épica:** Punto de venta y cobros · **Prioridad:** Media
 
 **Como** Supervisor de Caja, **quiero** registrar una venta con mi propia identidad en una caja de mi ámbito, **para** atender una operación sin perder la trazabilidad.
 
@@ -2657,7 +2657,7 @@ Entonces el sistema indica que falta autorización y no registra una venta ni un
 **Relacionada con:** HU-CAJ-07, HU-CAJ-08
 
 #### HU-POS-13 · Cajero consulta productos y precios sin iniciar venta
-**Épica:** Punto de venta y cobros · **Prioridad:** Should
+**Épica:** Punto de venta y cobros · **Prioridad:** Media
 
 **Como** Cajero, **quiero** consultar productos y precios sin confirmar una venta, **para** informar al cliente sin mover inventario.
 
@@ -2683,7 +2683,7 @@ Entonces el sistema informa que no encontró coincidencias y no crea un producto
 **Relacionada con:** HU-POS-02, HU-POS-14
 
 #### HU-POS-14 · Cajero consulta ventas propias autorizadas
-**Épica:** Punto de venta y cobros · **Prioridad:** Should
+**Épica:** Punto de venta y cobros · **Prioridad:** Media
 
 **Como** Cajero, **quiero** ver mis propias ventas autorizadas, **para** dar seguimiento a mis operaciones sin acceder a otras personas.
 
@@ -2717,7 +2717,7 @@ Entonces el sistema deniega la modificación y conserva el estado de la operaci�
 **Relacionada con:** HU-POS-13
 
 #### HU-POS-15 · Documento de venta pendiente y seguimiento
-**Épica:** Punto de venta y cobros · **Prioridad:** Should · **Decisión abierta:** sí
+**Épica:** Punto de venta y cobros · **Prioridad:** Media · **Decisión abierta:** sí
 
 **Como** Cajero, **quiero** consultar y dar seguimiento a documentos de venta pendientes, **para** informar su estado y resolver incidencias sin repetir el cobro.
 
@@ -2756,16 +2756,16 @@ Que una venta pueda corregirse con autorización, reintegro y efecto exacto sobr
 
 | ID | Historia | Prioridad | Decisión abierta |
 |---|---|---|---|
-| HU-DEV-01 | Solicitud de devolución de venta existente | Must | No |
-| HU-DEV-02 | Aprobar, rechazar o escalar devolución | Must | Sí |
-| HU-DEV-03 | Devolución total | Must | No |
-| HU-DEV-04 | Devolución parcial | Must | No |
-| HU-DEV-05 | Anulación diferenciada de devolución | Must | Sí |
-| HU-DEV-06 | Supervisor verifica venta original y reintegro | Should | No |
-| HU-DEV-07 | Resolver autorización de anulación | Should | Sí |
+| HU-DEV-01 | Solicitud de devolución de venta existente | Alta | No |
+| HU-DEV-02 | Aprobar, rechazar o escalar devolución | Alta | Sí |
+| HU-DEV-03 | Devolución total | Alta | No |
+| HU-DEV-04 | Devolución parcial | Alta | No |
+| HU-DEV-05 | Anulación diferenciada de devolución | Alta | Sí |
+| HU-DEV-06 | Supervisor verifica venta original y reintegro | Media | No |
+| HU-DEV-07 | Resolver autorización de anulación | Media | Sí |
 
 #### HU-DEV-01 · Solicitud de devolución de venta existente
-**Épica:** Devoluciones y anulaciones · **Prioridad:** Must
+**Épica:** Devoluciones y anulaciones · **Prioridad:** Alta
 
 **Como** Cajero, **quiero** solicitar devolución sobre una venta existente, **para** iniciar un reintegro verificable.
 
@@ -2791,7 +2791,7 @@ Entonces el sistema indica qué debe corregir y no registra un reintegro.
 **Relacionada con:** HU-POS-11
 
 #### HU-DEV-02 · Aprobar, rechazar o escalar devolución
-**Épica:** Devoluciones y anulaciones · **Prioridad:** Must · **Decisión abierta:** sí
+**Épica:** Devoluciones y anulaciones · **Prioridad:** Alta · **Decisión abierta:** sí
 
 **Como** Supervisor de Caja, **quiero** revisar solicitudes de devolución y decidir las que están dentro de mis facultades, **para** controlar los reintegros y escalar las excepciones.
 
@@ -2833,7 +2833,7 @@ Entonces el sistema rechaza la aprobación y la solicitud conserva su estado ant
 **Relacionada con:** HU-AUT-04, HU-DEV-06
 
 #### HU-DEV-03 · Devolución total
-**Épica:** Devoluciones y anulaciones · **Prioridad:** Must
+**Épica:** Devoluciones y anulaciones · **Prioridad:** Alta
 
 **Como** Cajero autorizado, **quiero** registrar una devolución total aprobada, **para** reintegrar lo pagado y tratar correctamente las unidades devueltas.
 
@@ -2859,7 +2859,7 @@ Entonces puede ver el vínculo con el documento original. La emisión figura con
 **Relacionada con:** HU-DEV-05
 
 #### HU-DEV-04 · Devolución parcial
-**Épica:** Devoluciones y anulaciones · **Prioridad:** Must
+**Épica:** Devoluciones y anulaciones · **Prioridad:** Alta
 
 **Como** Cajero, **quiero** registrar una devolución parcial, **para** reembolsar solo las unidades aceptadas.
 
@@ -2893,7 +2893,7 @@ Entonces el sistema no vuelve a registrar el reintegro ni la reposición.
 **Relacionada con:** —
 
 #### HU-DEV-05 · Anulación diferenciada de devolución
-**Épica:** Devoluciones y anulaciones · **Prioridad:** Must · **Decisión abierta:** sí
+**Épica:** Devoluciones y anulaciones · **Prioridad:** Alta · **Decisión abierta:** sí
 
 **Como** Supervisor de Caja, **quiero** anular una venta conforme a su estado y política, **para** diferenciar anulación de devolución.
 
@@ -2943,7 +2943,7 @@ Entonces el sistema explica qué condición lo impide, conserva la venta y no la
 **Relacionada con:** HU-DEV-03, HU-DEV-07
 
 #### HU-DEV-06 · Supervisor verifica venta original y reintegro
-**Épica:** Devoluciones y anulaciones · **Prioridad:** Should
+**Épica:** Devoluciones y anulaciones · **Prioridad:** Media
 
 **Como** Supervisor de Caja, **quiero** verificar la venta original y el reintegro, **para** evitar que una devolución exceda lo cobrado.
 
@@ -2977,7 +2977,7 @@ Entonces el sistema rechaza la repetición y mantiene fuera del inventario vendi
 **Relacionada con:** HU-DEV-02, HU-DEV-03, HU-DEV-04, HU-POS-11
 
 #### HU-DEV-07 · Resolver autorización de anulación
-**Épica:** Devoluciones y anulaciones · **Prioridad:** Should · **Decisión abierta:** sí
+**Épica:** Devoluciones y anulaciones · **Prioridad:** Media · **Decisión abierta:** sí
 
 **Como** Supervisor de Caja, **quiero** revisar la venta y el motivo de una anulación solicitada, **para** aprobarla o rechazarla dentro de mis facultades sin confundirla con una devolución.
 
@@ -3016,20 +3016,20 @@ Que la caja de cada sucursal cuadre, conserve sus turnos y resuelva diferencias 
 
 | ID | Historia | Prioridad | Decisión abierta |
 |---|---|---|---|
-| HU-CAJ-01 | Apertura de caja con fondo inicial | Must | Sí |
-| HU-CAJ-02 | Registrar ingreso o retiro de efectivo | Must | No |
-| HU-CAJ-03 | Clasificar gasto operativo y retiro personal | Must | No |
-| HU-CAJ-04 | Cierre de turno sin descuadre | Must | Sí |
-| HU-CAJ-05 | Cierre con diferencia de caja | Must | Sí |
-| HU-CAJ-06 | Consultar historial de múltiples turnos | Must | No |
-| HU-CAJ-07 | Supervisor gestiona múltiples cajas asignadas | Should | No |
-| HU-CAJ-08 | Supervisor gestiona incidencia de pago rechazado o incierto | Should | Sí |
-| HU-CAJ-09 | Entrega de turno con incidencias pendientes | Should | Sí |
-| HU-CAJ-10 | Cajero realiza arqueo y solicita cierre supervisor | Must | Sí |
-| HU-CAJ-11 | Resolver una solicitud de cierre de turno | Should | Sí |
+| HU-CAJ-01 | Apertura de caja con fondo inicial | Alta | Sí |
+| HU-CAJ-02 | Registrar ingreso o retiro de efectivo | Alta | No |
+| HU-CAJ-03 | Clasificar gasto operativo y retiro personal | Alta | No |
+| HU-CAJ-04 | Cierre de turno sin descuadre | Alta | Sí |
+| HU-CAJ-05 | Cierre con diferencia de caja | Alta | Sí |
+| HU-CAJ-06 | Consultar historial de múltiples turnos | Alta | No |
+| HU-CAJ-07 | Supervisor gestiona múltiples cajas asignadas | Media | No |
+| HU-CAJ-08 | Supervisor gestiona incidencia de pago rechazado o incierto | Media | Sí |
+| HU-CAJ-09 | Entrega de turno con incidencias pendientes | Media | Sí |
+| HU-CAJ-10 | Cajero realiza arqueo y solicita cierre supervisor | Alta | Sí |
+| HU-CAJ-11 | Resolver una solicitud de cierre de turno | Media | Sí |
 
 #### HU-CAJ-01 · Apertura de caja con fondo inicial
-**Épica:** Caja y turnos · **Prioridad:** Must · **Decisión abierta:** sí
+**Épica:** Caja y turnos · **Prioridad:** Alta · **Decisión abierta:** sí
 
 **Como** Cajero autorizado, **quiero** abrir mi caja con un fondo inicial, **para** comenzar un turno con saldo identificable.
 
@@ -3055,7 +3055,7 @@ Entonces solo una crea un turno. La otra recibe el aviso de que la caja ya está
 **Relacionada con:** —
 
 #### HU-CAJ-02 · Registrar ingreso o retiro de efectivo
-**Épica:** Caja y turnos · **Prioridad:** Must
+**Épica:** Caja y turnos · **Prioridad:** Alta
 
 **Como** Cajero, **quiero** registrar ingresos y retiros de efectivo, **para** mantener correcto el saldo esperado del turno.
 
@@ -3097,7 +3097,7 @@ Entonces el sistema lo rechaza sin cambiar los saldos.
 **Relacionada con:** HU-CAJ-03, HU-POS-03
 
 #### HU-CAJ-03 · Clasificar gasto operativo y retiro personal
-**Épica:** Caja y turnos · **Prioridad:** Must
+**Épica:** Caja y turnos · **Prioridad:** Alta
 
 **Como** Propietario, **quiero** separar gastos operativos de retiros del propietario, **para** presentar resultados financieros sin clasificaciones erróneas.
 
@@ -3123,7 +3123,7 @@ Entonces el sistema permite consultar el vínculo sin generar otra venta ni dupl
 **Relacionada con:** HU-CAJ-02, HU-REP-01
 
 #### HU-CAJ-04 · Cierre de turno sin descuadre
-**Épica:** Caja y turnos · **Prioridad:** Must · **Decisión abierta:** sí
+**Épica:** Caja y turnos · **Prioridad:** Alta · **Decisión abierta:** sí
 
 **Como** Cajero, **quiero** cerrar un turno sin descuadre, **para** dejar constancia de los importes contados y esperados.
 
@@ -3157,7 +3157,7 @@ Entonces el sistema rechaza el cierre y mantiene el turno abierto.
 **Relacionada con:** HU-CAJ-05, HU-CAJ-10, HU-CAJ-11, HU-POS-01, HU-POS-03
 
 #### HU-CAJ-05 · Cierre con diferencia de caja
-**Épica:** Caja y turnos · **Prioridad:** Must · **Decisión abierta:** sí
+**Épica:** Caja y turnos · **Prioridad:** Alta · **Decisión abierta:** sí
 
 **Como** Cajero, **quiero** registrar y gestionar un descuadre, **para** explicar diferencias sin alterar el historial.
 
@@ -3191,7 +3191,7 @@ Entonces el historial del turno anterior conserva el cálculo original y la evid
 **Relacionada con:** HU-AUT-01, HU-CAJ-04, HU-CAJ-10, HU-CAJ-11
 
 #### HU-CAJ-06 · Consultar historial de múltiples turnos
-**Épica:** Caja y turnos · **Prioridad:** Must
+**Épica:** Caja y turnos · **Prioridad:** Alta
 
 **Como** Supervisor de Caja, **quiero** consultar el historial de turnos, **para** revisar movimientos de jornadas anteriores.
 
@@ -3233,7 +3233,7 @@ Entonces el sistema no muestra los movimientos de esa caja.
 **Relacionada con:** HU-CAJ-04, HU-CAJ-05, HU-REP-01
 
 #### HU-CAJ-07 · Supervisor gestiona múltiples cajas asignadas
-**Épica:** Caja y turnos · **Prioridad:** Should
+**Épica:** Caja y turnos · **Prioridad:** Media
 
 **Como** Supervisor de Caja, **quiero** supervisar varias cajas asignadas, **para** resolver incidencias sin mezclar turnos.
 
@@ -3259,7 +3259,7 @@ Entonces el registro muestra quién ejecutó la acción, en qué caja y en qué 
 **Relacionada con:** HU-CAJ-09, HU-USR-08
 
 #### HU-CAJ-08 · Supervisor gestiona incidencia de pago rechazado o incierto
-**Épica:** Caja y turnos · **Prioridad:** Should · **Decisión abierta:** sí
+**Épica:** Caja y turnos · **Prioridad:** Media · **Decisión abierta:** sí
 
 **Como** Supervisor de Caja, **quiero** gestionar un cobro rechazado o incierto, **para** evitar duplicar ingresos durante la conciliación.
 
@@ -3301,7 +3301,7 @@ Entonces el sistema conserva el registro previo sin duplicar el cobro.
 **Relacionada con:** HU-AUT-06, HU-POS-12
 
 #### HU-CAJ-09 · Entrega de turno con incidencias pendientes
-**Épica:** Caja y turnos · **Prioridad:** Should · **Decisión abierta:** sí
+**Épica:** Caja y turnos · **Prioridad:** Media · **Decisión abierta:** sí
 
 **Como** Supervisor de Caja, **quiero** entregar el turno con incidencias registradas, **para** permitir continuidad y seguimiento del siguiente responsable.
 
@@ -3327,7 +3327,7 @@ Entonces las incidencias continúan abiertas y el turno no figura cerrado solo p
 **Relacionada con:** HU-CAJ-04, HU-CAJ-07, HU-CAJ-10, HU-CAJ-11
 
 #### HU-CAJ-10 · Cajero realiza arqueo y solicita cierre supervisor
-**Épica:** Caja y turnos · **Prioridad:** Must · **Decisión abierta:** sí
+**Épica:** Caja y turnos · **Prioridad:** Alta · **Decisión abierta:** sí
 
 **Como** Cajero, **quiero** realizar el arqueo y solicitar cierre al supervisor, **para** cerrar la jornada con control de diferencias.
 
@@ -3353,7 +3353,7 @@ Entonces puede ver el faltante sin cambiar el conteo ni atribuirlo a su propio n
 **Relacionada con:** HU-AUT-01, HU-CAJ-04, HU-CAJ-05, HU-CAJ-09, HU-CAJ-11
 
 #### HU-CAJ-11 · Resolver una solicitud de cierre de turno
-**Épica:** Caja y turnos · **Prioridad:** Should · **Decisión abierta:** sí
+**Épica:** Caja y turnos · **Prioridad:** Media · **Decisión abierta:** sí
 
 **Como** Supervisor de Caja, **quiero** aprobar o rechazar el arqueo presentado por un Cajero, **para** cerrar el turno solo con una decisión atribuible.
 
@@ -3392,15 +3392,15 @@ Que el cliente tenga una cuenta confiable de su deuda, con cargos, abonos y segu
 
 | ID | Historia | Prioridad | Decisión abierta |
 |---|---|---|---|
-| HU-FIA-01 | Crear y consultar ficha de cliente | Must | No |
-| HU-FIA-02 | Registrar cargo por venta a fiado | Must | No |
-| HU-FIA-03 | Registrar abono parcial | Must | Sí |
-| HU-FIA-04 | Liquidar saldo y conservar historial | Must | No |
-| HU-FIA-05 | Límite de fiado y aprobación extraordinaria | Should | Sí |
-| HU-FIA-06 | Seguimiento de deuda y antigüedad | Should | Sí |
+| HU-FIA-01 | Crear y consultar ficha de cliente | Alta | No |
+| HU-FIA-02 | Registrar cargo por venta a fiado | Alta | No |
+| HU-FIA-03 | Registrar abono parcial | Alta | Sí |
+| HU-FIA-04 | Liquidar saldo y conservar historial | Alta | No |
+| HU-FIA-05 | Límite de fiado y aprobación extraordinaria | Media | Sí |
+| HU-FIA-06 | Seguimiento de deuda y antigüedad | Media | Sí |
 
 #### HU-FIA-01 · Crear y consultar ficha de cliente
-**Épica:** Clientes y fiados · **Prioridad:** Must
+**Épica:** Clientes y fiados · **Prioridad:** Alta
 
 **Como** Cajero, **quiero** crear y consultar fichas de clientes, **para** asociar cada deuda a una persona correcta.
 
@@ -3442,7 +3442,7 @@ Entonces el sistema deniega el envío y no expone datos de otros negocios.
 **Relacionada con:** —
 
 #### HU-FIA-02 · Registrar cargo por venta a fiado
-**Épica:** Clientes y fiados · **Prioridad:** Must
+**Épica:** Clientes y fiados · **Prioridad:** Alta
 
 **Como** Cajero, **quiero** que una venta a fiado genere un cargo en la cuenta del cliente, **para** conocer la deuda pendiente sin registrarla como efectivo cobrado.
 
@@ -3468,7 +3468,7 @@ Entonces la venta no figura como completada. No se registra una deuda sin su ven
 **Relacionada con:** HU-FIA-05, HU-POS-07
 
 #### HU-FIA-03 · Registrar abono parcial
-**Épica:** Clientes y fiados · **Prioridad:** Must · **Decisión abierta:** sí
+**Épica:** Clientes y fiados · **Prioridad:** Alta · **Decisión abierta:** sí
 
 **Como** Cajero, **quiero** registrar abonos parciales a una deuda, **para** reducir el saldo y registrar el cobro una sola vez.
 
@@ -3502,7 +3502,7 @@ Entonces el sistema rechaza el abono y conserva el saldo de la deuda, su histori
 **Relacionada con:** —
 
 #### HU-FIA-04 · Liquidar saldo y conservar historial
-**Épica:** Clientes y fiados · **Prioridad:** Must
+**Épica:** Clientes y fiados · **Prioridad:** Alta
 
 **Como** Cajero, **quiero** liquidar una deuda y consultar su historial, **para** mostrar saldo cero conservando los movimientos.
 
@@ -3528,7 +3528,7 @@ Entonces el sistema no registra un cargo nuevo ni un cobro duplicado. El saldo p
 **Relacionada con:** HU-FIA-06
 
 #### HU-FIA-05 · Límite de fiado y aprobación extraordinaria
-**Épica:** Clientes y fiados · **Prioridad:** Should · **Decisión abierta:** sí
+**Épica:** Clientes y fiados · **Prioridad:** Media · **Decisión abierta:** sí
 
 **Como** Cajero, **quiero** solicitar autorización para exceder un límite de fiado, **para** ofrecer una excepción controlada al cliente.
 
@@ -3562,7 +3562,7 @@ Entonces la venta no se confirma a crédito y la deuda del cliente no cambia.
 **Relacionada con:** HU-FIA-02, HU-POS-07
 
 #### HU-FIA-06 · Seguimiento de deuda y antigüedad
-**Épica:** Clientes y fiados · **Prioridad:** Should · **Decisión abierta:** sí
+**Épica:** Clientes y fiados · **Prioridad:** Media · **Decisión abierta:** sí
 
 **Como** Administrador de Sucursal, **quiero** consultar la antigüedad de las deudas, **para** priorizar el seguimiento de clientes pendientes.
 
@@ -3601,15 +3601,15 @@ Que los responsables consulten resultados confiables por sucursal, marca u organ
 
 | ID | Historia | Prioridad | Decisión abierta |
 |---|---|---|---|
-| HU-REP-01 | Reportes por sucursal y rango de fechas | Must | No |
-| HU-REP-02 | Resumen consolidado por marca | Must | Sí |
-| HU-REP-03 | Resumen consolidado por organización | Must | Sí |
-| HU-REP-04 | Cálculo de margen estimado y movimientos | Should | Sí |
-| HU-REP-05 | Exportación de reportes autorizados | Should | No |
-| HU-REP-06 | Comparar ventas y cobros por período sin doble contabilización | Should | No |
+| HU-REP-01 | Reportes por sucursal y rango de fechas | Alta | No |
+| HU-REP-02 | Resumen consolidado por marca | Alta | Sí |
+| HU-REP-03 | Resumen consolidado por organización | Alta | Sí |
+| HU-REP-04 | Cálculo de margen estimado y movimientos | Media | Sí |
+| HU-REP-05 | Exportación de reportes autorizados | Media | No |
+| HU-REP-06 | Comparar ventas y cobros por período sin doble contabilización | Media | No |
 
 #### HU-REP-01 · Reportes por sucursal y rango de fechas
-**Épica:** Reportes y estadísticas · **Prioridad:** Must
+**Épica:** Reportes y estadísticas · **Prioridad:** Alta
 
 **Como** Administrador de Sucursal, **quiero** filtrar reportes por sucursal y período, **para** analizar ventas y cobros del intervalo correcto.
 
@@ -3635,7 +3635,7 @@ Entonces el total de ventas muestra $0 y la vista indica que no hay ventas para 
 **Relacionada con:** HU-CAJ-03, HU-CAJ-04, HU-CAJ-06, HU-FIA-06, HU-INV-14
 
 #### HU-REP-02 · Resumen consolidado por marca
-**Épica:** Reportes y estadísticas · **Prioridad:** Must · **Decisión abierta:** sí
+**Épica:** Reportes y estadísticas · **Prioridad:** Alta · **Decisión abierta:** sí
 
 **Como** responsable autorizado de una marca, **quiero** consultar los resultados consolidados de sus sucursales autorizadas, **para** comparar el desempeño de los locales de mi ámbito.
 
@@ -3661,7 +3661,7 @@ Entonces el sistema deniega el consolidado y mantiene disponible el reporte de s
 **Relacionada con:** HU-CAL-02, HU-ORG-06, HU-REP-05
 
 #### HU-REP-03 · Resumen consolidado por organización
-**Épica:** Reportes y estadísticas · **Prioridad:** Must · **Decisión abierta:** sí
+**Épica:** Reportes y estadísticas · **Prioridad:** Alta · **Decisión abierta:** sí
 
 **Como** Propietario, **quiero** consultar los resultados de mi organización y de sus marcas, **para** entender el desempeño conjunto de mis negocios.
 
@@ -3695,7 +3695,7 @@ Entonces el sistema deniega el acceso y no muestra cifras consolidadas de ese á
 **Relacionada con:** HU-ORG-06, HU-REP-02
 
 #### HU-REP-04 · Cálculo de margen estimado y movimientos
-**Épica:** Reportes y estadísticas · **Prioridad:** Should · **Decisión abierta:** sí
+**Épica:** Reportes y estadísticas · **Prioridad:** Media · **Decisión abierta:** sí
 
 **Como** Propietario, **quiero** consultar márgenes estimados y movimientos, **para** distinguir ventas, costos y retiros.
 
@@ -3724,7 +3724,7 @@ Entonces el sistema identifica los productos o líneas sin costo y explica qué 
 **Relacionada con:** HU-CAJ-03, HU-INV-03, HU-REP-06
 
 #### HU-REP-05 · Exportación de reportes autorizados
-**Épica:** Reportes y estadísticas · **Prioridad:** Should
+**Épica:** Reportes y estadísticas · **Prioridad:** Media
 
 **Como** Propietario, **quiero** exportar reportes de mi ámbito, **para** compartir información sin exponer otros negocios.
 
@@ -3758,7 +3758,7 @@ Entonces el archivo incluye los totales permitidos y omite los datos personales.
 **Relacionada con:** HU-REP-02
 
 #### HU-REP-06 · Comparar ventas y cobros por período sin doble contabilización
-**Épica:** Reportes y estadísticas · **Prioridad:** Should
+**Épica:** Reportes y estadísticas · **Prioridad:** Media
 
 **Como** Propietario, **quiero** comparar ventas y cobros por período, **para** evitar duplicar abonos y devoluciones en los indicadores.
 
@@ -3793,12 +3793,12 @@ Que las tareas y recordatorios del negocio tengan responsable y fecha visibles e
 
 | ID | Historia | Prioridad | Decisión abierta |
 |---|---|---|---|
-| HU-CAL-01 | Crear recordatorio de entrega o actividad | Should | No |
-| HU-CAL-02 | Vista consolidada de actividades de marca | Could | No |
-| HU-CAL-03 | Consultar y marcar actividad de calendario de sucursal | Should | No |
+| HU-CAL-01 | Crear recordatorio de entrega o actividad | Media | No |
+| HU-CAL-02 | Vista consolidada de actividades de marca | Baja | No |
+| HU-CAL-03 | Consultar y marcar actividad de calendario de sucursal | Media | No |
 
 #### HU-CAL-01 · Crear recordatorio de entrega o actividad
-**Épica:** Calendario y actividades · **Prioridad:** Should
+**Épica:** Calendario y actividades · **Prioridad:** Media
 
 **Como** Administrador de Sucursal, **quiero** crear recordatorios y actividades de la sucursal, **para** organizar entregas y tareas próximas.
 
@@ -3832,7 +3832,7 @@ Entonces el sistema rechaza la creación en esa sucursal.
 **Relacionada con:** HU-COM-03
 
 #### HU-CAL-02 · Vista consolidada de actividades de marca
-**Épica:** Calendario y actividades · **Prioridad:** Could
+**Épica:** Calendario y actividades · **Prioridad:** Baja
 
 **Como** Administrador General, **quiero** ver un calendario consolidado de la marca, **para** coordinar actividades de varias sucursales.
 
@@ -3858,7 +3858,7 @@ Entonces el sistema deniega el cambio y el evento mantiene su estado anterior.
 **Relacionada con:** HU-REP-02
 
 #### HU-CAL-03 · Consultar y marcar actividad de calendario de sucursal
-**Épica:** Calendario y actividades · **Prioridad:** Should
+**Épica:** Calendario y actividades · **Prioridad:** Media
 
 **Como** Administrador de Sucursal, **quiero** consultar y marcar el estado de mis actividades, **para** seguir compromisos sin cambiar los de otras sucursales.
 
@@ -3897,16 +3897,16 @@ Que las excepciones comerciales se soliciten, decidan, escalen y consuman con tr
 
 | ID | Historia | Prioridad | Decisión abierta |
 |---|---|---|---|
-| HU-AUT-01 | Solicitar autorización vinculada a operación | Must | No |
-| HU-AUT-02 | Aprobar o rechazar una solicitud | Must | No |
-| HU-AUT-03 | Bandeja consolidada de autorizaciones | Should | Sí |
-| HU-AUT-04 | Escalar solicitud al responsable siguiente dentro del alcance | Should | Sí |
-| HU-AUT-05 | Autorizar descuento o fiado y consumir aprobación una sola vez | Must | No |
-| HU-AUT-06 | Resolver o escalar una incidencia operativa con cierre verificable | Should | Sí |
-| HU-AUT-07 | Impedir uso de una autorización vencida | Should | Sí |
+| HU-AUT-01 | Solicitar autorización vinculada a operación | Alta | No |
+| HU-AUT-02 | Aprobar o rechazar una solicitud | Alta | No |
+| HU-AUT-03 | Bandeja consolidada de autorizaciones | Media | Sí |
+| HU-AUT-04 | Escalar solicitud al responsable siguiente dentro del alcance | Media | Sí |
+| HU-AUT-05 | Autorizar descuento o fiado y consumir aprobación una sola vez | Alta | No |
+| HU-AUT-06 | Resolver o escalar una incidencia operativa con cierre verificable | Media | Sí |
+| HU-AUT-07 | Impedir uso de una autorización vencida | Media | Sí |
 
 #### HU-AUT-01 · Solicitar autorización vinculada a operación
-**Épica:** Autorizaciones · **Prioridad:** Must
+**Épica:** Autorizaciones · **Prioridad:** Alta
 
 **Como** trabajador que necesita ejecutar una operación restringida, **quiero** enviar una solicitud vinculada a esa operación, **para** que el responsable pueda decidir sobre el caso concreto.
 
@@ -3940,7 +3940,7 @@ Entonces el sistema bloquea el cambio y la solicitud no concede autorización pa
 **Relacionada con:** HU-AUT-07, HU-CAJ-05, HU-INV-06
 
 #### HU-AUT-02 · Aprobar o rechazar una solicitud
-**Épica:** Autorizaciones · **Prioridad:** Must
+**Épica:** Autorizaciones · **Prioridad:** Alta
 
 **Como** responsable autorizado de una operación, **quiero** aprobar o rechazar solicitudes dentro de mi alcance, **para** que cada excepción tenga una decisión atribuible y vinculada a su operación.
 
@@ -3982,7 +3982,7 @@ Entonces la decisión por sí sola no cambia la caja, la deuda ni las existencia
 **Relacionada con:** HU-AUT-07, HU-USR-09
 
 #### HU-AUT-03 · Bandeja consolidada de autorizaciones
-**Épica:** Autorizaciones · **Prioridad:** Should · **Decisión abierta:** sí
+**Épica:** Autorizaciones · **Prioridad:** Media · **Decisión abierta:** sí
 
 **Como** Propietario, **quiero** consultar una bandeja consolidada de solicitudes, **para** atender pendientes de todos mis ámbitos autorizados.
 
@@ -4016,7 +4016,7 @@ Entonces el sistema exige autorización para resolver esa solicitud. El cambio d
 **Relacionada con:** HU-AUT-02, HU-AUT-04, HU-ORG-06
 
 #### HU-AUT-04 · Escalar solicitud al responsable siguiente dentro del alcance
-**Épica:** Autorizaciones · **Prioridad:** Should · **Decisión abierta:** sí
+**Épica:** Autorizaciones · **Prioridad:** Media · **Decisión abierta:** sí
 
 **Como** responsable de una solicitud que supera mis facultades, **quiero** derivarla a quien puede resolverla, **para** que el solicitante reciba una decisión sin perder el historial.
 
@@ -4042,7 +4042,7 @@ Entonces el sistema rechaza el destinatario y conserva la asignación y la decis
 **Relacionada con:** HU-AUT-02, HU-AUT-03, HU-COM-04, HU-DEV-02
 
 #### HU-AUT-05 · Autorizar descuento o fiado y consumir aprobación una sola vez
-**Épica:** Autorizaciones · **Prioridad:** Must
+**Épica:** Autorizaciones · **Prioridad:** Alta
 
 **Como** Cajero, **quiero** consumir una autorización para un descuento o fiado específico, **para** evitar reutilizar permisos entre operaciones.
 
@@ -4076,7 +4076,7 @@ Entonces el sistema rechaza el uso de esa aprobación y exige una nueva evaluaci
 **Relacionada con:** HU-FIA-05, HU-POS-06, HU-POS-07
 
 #### HU-AUT-06 · Resolver o escalar una incidencia operativa con cierre verificable
-**Épica:** Autorizaciones · **Prioridad:** Should · **Decisión abierta:** sí
+**Épica:** Autorizaciones · **Prioridad:** Media · **Decisión abierta:** sí
 
 **Como** Administrador General, **quiero** resolver incidencias con evidencia de cierre, **para** asegurar seguimiento de cada excepción.
 
@@ -4110,7 +4110,7 @@ Entonces el caso conserva el motivo original y el historial. La derivación no e
 **Relacionada con:** HU-CAJ-08
 
 #### HU-AUT-07 · Impedir uso de una autorización vencida
-**Épica:** Autorizaciones · **Prioridad:** Should · **Decisión abierta:** sí
+**Épica:** Autorizaciones · **Prioridad:** Media · **Decisión abierta:** sí
 
 **Como** responsable de una operación, **quiero** comprobar la vigencia de su autorización al ejecutarla, **para** evitar aplicar decisiones caducadas.
 
@@ -4141,11 +4141,11 @@ Que cada sucursal configure sus medios de pago y la modalidad de emisión tribut
 
 | ID | Historia | Prioridad | Decisión abierta |
 |---|---|---|---|
-| HU-CFG-01 | Configurar medios de pago por sucursal | Must | Sí |
-| HU-CFG-02 | Configurar documentos de venta por sucursal | Must | Sí |
+| HU-CFG-01 | Configurar medios de pago por sucursal | Alta | Sí |
+| HU-CFG-02 | Configurar documentos de venta por sucursal | Alta | Sí |
 
 #### HU-CFG-01 · Configurar medios de pago por sucursal
-**Épica:** Configuración e integraciones · **Prioridad:** Must · **Decisión abierta:** sí
+**Épica:** Configuración e integraciones · **Prioridad:** Alta · **Decisión abierta:** sí
 
 **Como** Propietario, **quiero** definir los medios de pago permitidos por sucursal, **para** que cada venta use opciones habilitadas para ese establecimiento.
 
@@ -4179,7 +4179,7 @@ Entonces el sistema indica su estado y no registra un cobro aprobado por el solo
 **Relacionada con:** HU-CFG-02, HU-ORG-09, HU-POS-04
 
 #### HU-CFG-02 · Configurar documentos de venta por sucursal
-**Épica:** Configuración e integraciones · **Prioridad:** Must · **Decisión abierta:** sí
+**Épica:** Configuración e integraciones · **Prioridad:** Alta · **Decisión abierta:** sí
 
 **Como** Propietario, **quiero** configurar el tratamiento de documentos de venta para cada sucursal y contribuyente, **para** identificar el documento esperado y conocer su estado.
 
@@ -4210,16 +4210,16 @@ Que la plataforma se opere con cuentas, planes y soporte acotado, sin acceso com
 
 | ID | Historia | Prioridad | Decisión abierta |
 |---|---|---|---|
-| HU-SUP-01 | Superadministrador administra planes y cuentas SaaS | Must | No |
-| HU-SUP-02 | Registrar y seguir incidencia de soporte | Must | No |
-| HU-SUP-03 | Acceso excepcional temporal de soporte | Should | Sí |
-| HU-SUP-05 | Consultar métricas de disponibilidad y alertas técnicas | Should | No |
-| HU-SUP-06 | Gestionar integración global o incidencia técnica | Should | No |
-| HU-SUP-07 | Gestión administrativa de usuario global sin acceso comercial | Must | No |
-| HU-SUP-08 | Atender soporte por metadatos cuando no hay acceso excepcional | Should | No |
+| HU-SUP-01 | Superadministrador administra planes y cuentas SaaS | Alta | No |
+| HU-SUP-02 | Registrar y seguir incidencia de soporte | Alta | No |
+| HU-SUP-03 | Acceso excepcional temporal de soporte | Media | Sí |
+| HU-SUP-05 | Consultar métricas de disponibilidad y alertas técnicas | Media | No |
+| HU-SUP-06 | Gestionar integración global o incidencia técnica | Media | No |
+| HU-SUP-07 | Gestión administrativa de usuario global sin acceso comercial | Alta | No |
+| HU-SUP-08 | Atender soporte por metadatos cuando no hay acceso excepcional | Media | No |
 
 #### HU-SUP-01 · Superadministrador administra planes y cuentas SaaS
-**Épica:** Administración técnica y soporte · **Prioridad:** Must
+**Épica:** Administración técnica y soporte · **Prioridad:** Alta
 
 **Como** Superadministrador, **quiero** administrar cuentas y planes de las organizaciones clientes, **para** mantener el servicio contratado sin intervenir en sus operaciones comerciales.
 
@@ -4245,7 +4245,7 @@ Entonces las ventas, las existencias y la caja mantienen sus registros. El cambi
 **Relacionada con:** —
 
 #### HU-SUP-02 · Registrar y seguir incidencia de soporte
-**Épica:** Administración técnica y soporte · **Prioridad:** Must
+**Épica:** Administración técnica y soporte · **Prioridad:** Alta
 
 **Como** superadministrador, **quiero** crear y seguir tickets de soporte, **para** atender incidencias de manera trazable.
 
@@ -4287,7 +4287,7 @@ Entonces la nota queda en el ticket y su estado sigue abierto.
 **Relacionada con:** HU-SUP-01, HU-SUP-06
 
 #### HU-SUP-03 · Acceso excepcional temporal de soporte
-**Épica:** Administración técnica y soporte · **Prioridad:** Should · **Decisión abierta:** sí
+**Épica:** Administración técnica y soporte · **Prioridad:** Media · **Decisión abierta:** sí
 
 **Como** superadministrador, **quiero** solicitar acceso excepcional temporal de soporte, **para** resolver problemas con consentimiento y límites.
 
@@ -4329,7 +4329,7 @@ Entonces el sistema bloquea el acceso y conserva la bitácora con la persona, la
 **Relacionada con:** HU-AUT-02, HU-SUP-08
 
 #### HU-SUP-05 · Consultar métricas de disponibilidad y alertas técnicas
-**Épica:** Administración técnica y soporte · **Prioridad:** Should
+**Épica:** Administración técnica y soporte · **Prioridad:** Media
 
 **Como** Superadministrador, **quiero** consultar indicadores técnicos y alertas del servicio, **para** detectar incidentes y priorizar su atención.
 
@@ -4363,7 +4363,7 @@ Entonces el sistema deniega el acceso a los datos fuera de su permiso.
 **Relacionada con:** HU-SUP-01
 
 #### HU-SUP-06 · Gestionar integración global o incidencia técnica
-**Épica:** Administración técnica y soporte · **Prioridad:** Should
+**Épica:** Administración técnica y soporte · **Prioridad:** Media
 
 **Como** superadministrador, **quiero** gestionar incidencias e integraciones globales, **para** mantener servicios comunes sin asumir funciones comerciales.
 
@@ -4389,7 +4389,7 @@ Entonces la plataforma muestra la indisponibilidad observada y no afirma que exi
 **Relacionada con:** HU-SUP-02, HU-SUP-05
 
 #### HU-SUP-07 · Gestión administrativa de usuario global sin acceso comercial
-**Épica:** Administración técnica y soporte · **Prioridad:** Must
+**Épica:** Administración técnica y soporte · **Prioridad:** Alta
 
 **Como** superadministrador, **quiero** administrar cuentas globales sin asumir roles comerciales, **para** gestionar usuarios del servicio con separación de funciones.
 
@@ -4415,7 +4415,7 @@ Entonces el sistema deniega el acceso comercial.
 **Relacionada con:** HU-SUP-01, HU-USR-11
 
 #### HU-SUP-08 · Atender soporte por metadatos cuando no hay acceso excepcional
-**Épica:** Administración técnica y soporte · **Prioridad:** Should
+**Épica:** Administración técnica y soporte · **Prioridad:** Media
 
 **Como** superadministrador, **quiero** consultar metadatos de soporte sin acceso excepcional, **para** diagnosticar incidencias respetando datos comerciales.
 
@@ -4463,62 +4463,62 @@ Estas decisiones son insumos de planificación. Hay que resolver las políticas 
 
 | Historia | Prioridad | Decisión pendiente |
 |---|---|---|
-| HU-ACC-04 | Must | Eventos de denegación que se auditarán y datos que se conservarán. |
-| HU-ACC-05 | Should | Guardado, recuperación o descarte de borradores y salida con pagos en curso. |
-| HU-ACC-07 | Must | Identificador, verificación y requisitos de alta de la cuenta. |
-| HU-ACC-09 | Should | Medio de recuperación, vigencia de la solicitud y efecto sobre sesiones anteriores. |
-| HU-ACC-10 | Should | Tratamiento de borradores, ventas y pagos en curso al cambiar la función. |
-| HU-ACC-11 | Should | Vigencia y revocación de sesiones. |
-| HU-ORG-08 | Must | Baja definitiva de cajas y conservación de su historial. |
-| HU-ORG-09 | Should | Precedencia entre parámetros de organización, marca y sucursal cuando se superponen. |
-| HU-ORG-10 | Should | Cantidad de responsables simultáneos y tratamiento de la asignación anterior. |
-| HU-ORG-11 | Could | Autoridad, vigencia y alcance para delegar la creación de sucursales. |
-| HU-ORG-12 | Could | Parámetros editables y responsables de otorgar o revocar la facultad. |
-| HU-ORG-13 | Could | Autoridad, vigencia y alcance para delegar la creación de marcas. |
-| HU-USR-01 | Must | Canal, verificación y reenvío de la invitación. |
-| HU-USR-07 | Should | Facultades para asignar y completar tareas operativas. |
-| HU-USR-08 | Should | Regla de traspaso y conflictos de planificación. |
-| HU-INV-03 | Must | Fuente externa, cobertura de catálogo y tratamiento de resultados incompletos. |
-| HU-INV-07 | Must | Cuándo una merma exige autorización y cómo tratar cantidades insuficientes. |
-| HU-INV-08 | Should | Selección de lote para salidas y umbrales de vencimiento. |
-| HU-INV-10 | Must | Reserva de unidades y alcance permitido de origen y destino. |
-| HU-INV-12 | Must | Quién puede resolver faltantes, pérdidas y daños en tránsito y qué movimiento genera. |
-| HU-INV-14 | Should | Facultad limitada sobre reportes de sucursal y datos que quedan visibles para Inventario. |
-| HU-INV-15 | Should | Registro y tratamiento de productos o cantidades discrepantes por línea y lote. |
-| HU-COM-01 | Must | Campos obligatorios, ámbito de la ficha, identificador o combinación para detectar coincidencias y tratamiento de una coincidencia. |
-| HU-COM-04 | Should | Límites y responsables para aprobar o escalar una compra. |
-| HU-COM-05 | Must | Tratamiento de la documentación de recepción y criterios de conformidad. |
-| HU-COM-06 | Must | Resolución de unidades rechazadas, faltantes o pendientes de reposición. |
-| HU-POS-02 | Must | Fuente y momento de fijación del precio, tratamiento de cambios entre carrito y cobro y reglas de redondeo aplicables. Las excepciones de stock se resuelven en HU-POS-08. |
-| HU-POS-04 | Must | Confirmaciones del proveedor y tratamiento de intentos con resultado incierto. |
-| HU-POS-05 | Must | Verificación de transferencias y tratamiento de componentes ya recibidos al cancelar. |
-| HU-POS-06 | Should | Límites de descuento y reenvío tras un cambio del carrito. |
-| HU-POS-08 | Should | Si se admiten excepciones de stock y bajo qué condiciones. |
-| HU-POS-09 | Must | Cancelación y conciliación de una venta con un intento de cobro iniciado. |
-| HU-POS-15 | Should | Modalidad de emisión, reintentos y estados documentales. |
-| HU-DEV-02 | Must | Autoridad, límites y escalamiento de devoluciones. |
-| HU-DEV-05 | Must | Matriz de elegibilidad por estado de venta, pago y documento: ventana, autoridad y cuándo exige HU-DEV-07. Para cada caso, definir si procede reversa o reintegro, qué movimientos de stock corresponden y cómo se tramita la corrección tributaria. |
-| HU-DEV-07 | Should | Autoridad, vigencia y condiciones para autorizar anulaciones. |
-| HU-CAJ-01 | Must | Condiciones de apertura supervisada y turno habilitado. |
-| HU-CAJ-04 | Must | Casos en que un cierre sin diferencia exige aprobación del Supervisor. |
-| HU-CAJ-05 | Must | Quién resuelve el descuadre y en qué condiciones procede cerrar con observaciones. |
-| HU-CAJ-08 | Should | Evidencia de rechazo o aprobación y responsable de la conciliación. |
-| HU-CAJ-09 | Should | Cuándo se permite entregar un turno con incidencias y qué pendientes conserva. |
-| HU-CAJ-10 | Must | Cuándo exige autorización el cierre y cómo se gestionan descuadres. |
-| HU-CAJ-11 | Should | Autoridad y condiciones para resolver el cierre supervisado, incluida la vigencia del arqueo si el turno cambia antes de resolver. |
-| HU-FIA-03 | Must | Ámbito, medios habilitados y validación del abono. |
-| HU-FIA-05 | Should | Límites por cliente y alcance de aprobaciones extraordinarias. |
-| HU-FIA-06 | Should | Criterio de antigüedad y condiciones de contacto con clientes. |
-| HU-REP-02 | Must | Facultad limitada de consolidación de marca para Administración de Sucursal. |
-| HU-REP-03 | Must | Facultad limitada de consolidación de organización para Administración General. |
-| HU-REP-04 | Should | Fórmula de margen, costo de referencia y fecha de valoración, período de imputación de correcciones y tratamiento del resultado si faltan costos. |
-| HU-AUT-03 | Should | Visibilidad y rol decisor por tipo de solicitud. |
-| HU-AUT-04 | Should | Orden y responsables de escalamiento por tipo y alcance. |
-| HU-AUT-06 | Should | Evidencia de cierre y autoridad para resolver o escalar. |
-| HU-AUT-07 | Should | Inicio, duración y revocación de la autorización. |
-| HU-CFG-01 | Must | Medios y proveedores habilitados, y tratamiento de su indisponibilidad. |
-| HU-CFG-02 | Must | Modalidad de emisión, habilitación por contribuyente y gestión de correcciones. |
-| HU-SUP-03 | Should | Aprobador, vigencia máxima, recursos y facultades de soporte, y revocación. |
+| HU-ACC-04 | Alta | Eventos de denegación que se auditarán y datos que se conservarán. |
+| HU-ACC-05 | Media | Guardado, recuperación o descarte de borradores y salida con pagos en curso. |
+| HU-ACC-07 | Alta | Identificador, verificación y requisitos de alta de la cuenta. |
+| HU-ACC-09 | Media | Medio de recuperación, vigencia de la solicitud y efecto sobre sesiones anteriores. |
+| HU-ACC-10 | Media | Tratamiento de borradores, ventas y pagos en curso al cambiar la función. |
+| HU-ACC-11 | Media | Vigencia y revocación de sesiones. |
+| HU-ORG-08 | Alta | Baja definitiva de cajas y conservación de su historial. |
+| HU-ORG-09 | Media | Precedencia entre parámetros de organización, marca y sucursal cuando se superponen. |
+| HU-ORG-10 | Media | Cantidad de responsables simultáneos y tratamiento de la asignación anterior. |
+| HU-ORG-11 | Baja | Autoridad, vigencia y alcance para delegar la creación de sucursales. |
+| HU-ORG-12 | Baja | Parámetros editables y responsables de otorgar o revocar la facultad. |
+| HU-ORG-13 | Baja | Autoridad, vigencia y alcance para delegar la creación de marcas. |
+| HU-USR-01 | Alta | Canal, verificación y reenvío de la invitación. |
+| HU-USR-07 | Media | Facultades para asignar y completar tareas operativas. |
+| HU-USR-08 | Media | Regla de traspaso y conflictos de planificación. |
+| HU-INV-03 | Alta | Fuente externa, cobertura de catálogo y tratamiento de resultados incompletos. |
+| HU-INV-07 | Alta | Cuándo una merma exige autorización y cómo tratar cantidades insuficientes. |
+| HU-INV-08 | Media | Selección de lote para salidas y umbrales de vencimiento. |
+| HU-INV-10 | Alta | Reserva de unidades y alcance permitido de origen y destino. |
+| HU-INV-12 | Alta | Quién puede resolver faltantes, pérdidas y daños en tránsito y qué movimiento genera. |
+| HU-INV-14 | Media | Facultad limitada sobre reportes de sucursal y datos que quedan visibles para Inventario. |
+| HU-INV-15 | Media | Registro y tratamiento de productos o cantidades discrepantes por línea y lote. |
+| HU-COM-01 | Alta | Campos obligatorios, ámbito de la ficha, identificador o combinación para detectar coincidencias y tratamiento de una coincidencia. |
+| HU-COM-04 | Media | Límites y responsables para aprobar o escalar una compra. |
+| HU-COM-05 | Alta | Tratamiento de la documentación de recepción y criterios de conformidad. |
+| HU-COM-06 | Alta | Resolución de unidades rechazadas, faltantes o pendientes de reposición. |
+| HU-POS-02 | Alta | Fuente y momento de fijación del precio, tratamiento de cambios entre carrito y cobro y reglas de redondeo aplicables. Las excepciones de stock se resuelven en HU-POS-08. |
+| HU-POS-04 | Alta | Confirmaciones del proveedor y tratamiento de intentos con resultado incierto. |
+| HU-POS-05 | Alta | Verificación de transferencias y tratamiento de componentes ya recibidos al cancelar. |
+| HU-POS-06 | Media | Límites de descuento y reenvío tras un cambio del carrito. |
+| HU-POS-08 | Media | Si se admiten excepciones de stock y bajo qué condiciones. |
+| HU-POS-09 | Alta | Cancelación y conciliación de una venta con un intento de cobro iniciado. |
+| HU-POS-15 | Media | Modalidad de emisión, reintentos y estados documentales. |
+| HU-DEV-02 | Alta | Autoridad, límites y escalamiento de devoluciones. |
+| HU-DEV-05 | Alta | Matriz de elegibilidad por estado de venta, pago y documento: ventana, autoridad y cuándo exige HU-DEV-07. Para cada caso, definir si procede reversa o reintegro, qué movimientos de stock corresponden y cómo se tramita la corrección tributaria. |
+| HU-DEV-07 | Media | Autoridad, vigencia y condiciones para autorizar anulaciones. |
+| HU-CAJ-01 | Alta | Condiciones de apertura supervisada y turno habilitado. |
+| HU-CAJ-04 | Alta | Casos en que un cierre sin diferencia exige aprobación del Supervisor. |
+| HU-CAJ-05 | Alta | Quién resuelve el descuadre y en qué condiciones procede cerrar con observaciones. |
+| HU-CAJ-08 | Media | Evidencia de rechazo o aprobación y responsable de la conciliación. |
+| HU-CAJ-09 | Media | Cuándo se permite entregar un turno con incidencias y qué pendientes conserva. |
+| HU-CAJ-10 | Alta | Cuándo exige autorización el cierre y cómo se gestionan descuadres. |
+| HU-CAJ-11 | Media | Autoridad y condiciones para resolver el cierre supervisado, incluida la vigencia del arqueo si el turno cambia antes de resolver. |
+| HU-FIA-03 | Alta | Ámbito, medios habilitados y validación del abono. |
+| HU-FIA-05 | Media | Límites por cliente y alcance de aprobaciones extraordinarias. |
+| HU-FIA-06 | Media | Criterio de antigüedad y condiciones de contacto con clientes. |
+| HU-REP-02 | Alta | Facultad limitada de consolidación de marca para Administración de Sucursal. |
+| HU-REP-03 | Alta | Facultad limitada de consolidación de organización para Administración General. |
+| HU-REP-04 | Media | Fórmula de margen, costo de referencia y fecha de valoración, período de imputación de correcciones y tratamiento del resultado si faltan costos. |
+| HU-AUT-03 | Media | Visibilidad y rol decisor por tipo de solicitud. |
+| HU-AUT-04 | Media | Orden y responsables de escalamiento por tipo y alcance. |
+| HU-AUT-06 | Media | Evidencia de cierre y autoridad para resolver o escalar. |
+| HU-AUT-07 | Media | Inicio, duración y revocación de la autorización. |
+| HU-CFG-01 | Alta | Medios y proveedores habilitados, y tratamiento de su indisponibilidad. |
+| HU-CFG-02 | Alta | Modalidad de emisión, habilitación por contribuyente y gestión de correcciones. |
+| HU-SUP-03 | Media | Aprobador, vigencia máxima, recursos y facultades de soporte, y revocación. |
 
 ## Requisitos no funcionales y reglas transversales
 
@@ -4900,6 +4900,7 @@ Cada historia conserva el viaje del documento de referencia que le dio origen. L
 
 ## Changelog
 
+- **v3.3 — 17 de diciembre de 2026.** Se renombran las prioridades Must/Should/Could a Alta/Media/Baja sin cambiar la asignación de ninguna historia ni el alcance del backlog.
 - **v3.2 — 17 de diciembre de 2026.** Revisión de dependencias de las 125 historias, alcance de producción, criterios ambiguos y requisitos transversales. Se separan cajas y bodegas a partir de HU-ORG-08 y se conserva el viaje de origen en ambas. El backlog queda en 126 historias.
 - **v3.1 — 17 de diciembre de 2026.** Reestructuración Scrum: Product Goal, personas, glosario, decisiones agrupadas, requisitos no funcionales, Definition of Ready y Done, cortes verticales y planificación sin estimación. Se retiraron las referencias a nodos y páginas de diagramas; cada historia declara bloqueos y relaciones mediante IDs; la trazabilidad con viajes quedó al final. Sin cambios de alcance ni de criterios de negocio.
 - **v3.0 — 17 de diciembre de 2026.** 125 historias de producto en formato «Como, quiero, para», criterios «Dado, cuando, entonces», regla transversal y pruebas de integración.
