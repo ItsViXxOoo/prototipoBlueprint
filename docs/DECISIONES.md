@@ -64,7 +64,7 @@ Patrones UX utilizados: navegación agrupada por tarea; contexto de sucursal per
 
 ## Actualización vigente · 15 de diciembre de 2026
 
-La referencia actual es el PDF «Reporte almacenes - Vicente Lopez (9).pdf» adjunto (descrito por el usuario como versión 8) y los ocho diagramas actualizados: https://n9.cl/blv0yx. El sufijo de descarga no se interpreta como versión interna. Las notas anteriores registran la implementación previa; donde difieran, prevalece esta sección.
+La referencia actual es el PDF «Reporte almacenes - Vicente Lopez (9).pdf» adjunto (descrito por el usuario como versión 8) y los ocho diagramas entonces enlazados en https://n9.cl/blv0yx. Desde el 17 de diciembre, la fuente oficial de trazabilidad es `docs/diagramas/DiagramasActualizados.drawio`, páginas `00`–`07`; el enlace anterior queda como antecedente y no como fuente para nuevas relaciones. El sufijo de descarga del PDF no se interpreta como versión interna. Las notas anteriores registran la implementación previa; donde difieran, prevalece esta sección.
 
 - Estructura: Organización → Marca Comercial → Sucursal. Empresa/Contribuyente se vincula a sucursales como entidad legal, sin nivel obligatorio de navegación.
 - Semilla local: Comercial Barrio Vivo; marcas Almacén Don Pedro y La Despensa; sucursales Providencia, Ñuñoa, La Reina y Las Condes; dos contribuyentes ficticios. Los datos operativos se indexan por sucursal.
