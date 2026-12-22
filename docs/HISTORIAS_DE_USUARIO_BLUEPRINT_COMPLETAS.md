@@ -2269,7 +2269,7 @@ Entonces el sistema no crea una segunda orden.
 #### HU-COM-03 · Crear orden de compra manual
 **Épica:** Proveedores, compras y recepción · **Prioridad:** Alta
 
-**Como** Inventory Operator autorizado, **quiero** crear una orden de compra manual, **para** formalizar las cantidades y costos esperados.
+**Como** Purchasing Operator autorizado, **quiero** crear una orden de compra manual, **para** formalizar las cantidades y costos esperados.
 
 **Criterios de aceptación**
 
@@ -4454,10 +4454,10 @@ Que la blueprint se opere con cuentas, planes y soporte acotado, sin acceso come
 | HU-SUP-07 | Gestión administrativa de usuario global sin acceso comercial | Alta | No |
 | HU-SUP-08 | Atender soporte por metadatos cuando no hay acceso excepcional | Media | No |
 
-#### HU-SUP-01 · Blueprint Admin administra planes y cuentas blueprint
+#### HU-SUP-01 · Administración autorizada de planes y cuentas del Blueprint
 **Épica:** Administración técnica y soporte · **Prioridad:** Alta
 
-**Como** Blueprint Admin, **quiero** administrar cuentas y planes de las organizaciones clientes, **para** mantener el servicio contratado sin intervenir en sus operaciones comerciales.
+**Como** Blueprint Owner o Blueprint Admin con delegación expresa, **quiero** administrar cuentas y planes de las organizaciones clientes, **para** mantener el servicio contratado sin intervenir en sus operaciones comerciales.
 
 **Criterios de aceptación**
 
@@ -4525,7 +4525,7 @@ Entonces la nota queda en el ticket y su estado sigue abierto.
 #### HU-SUP-03 · Acceso excepcional temporal de soporte
 **Épica:** Administración técnica y soporte · **Prioridad:** Media · **Decisión abierta:** sí
 
-**Como** Blueprint Admin, **quiero** solicitar acceso excepcional temporal de soporte, **para** resolver problemas con consentimiento y límites.
+**Como** Blueprint Support Agent, **quiero** solicitar acceso excepcional temporal de soporte, **para** resolver problemas con consentimiento y límites.
 
 **Criterios de aceptación**
 
