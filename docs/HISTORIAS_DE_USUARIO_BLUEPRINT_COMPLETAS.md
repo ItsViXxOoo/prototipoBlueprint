@@ -94,7 +94,7 @@ Los roles transversales se agrupan por alcance; se conservan todos los perfiles 
 - **Decisión abierta:** la historia se planifica, pero no está lista para un Sprint mientras su política no se resuelva. Todas están agrupadas en [Decisiones de producto pendientes](#decisiones-de-producto-pendientes).
 - **Prioridad:** Alta (sin ella el producto no se puede operar), Media (completa la experiencia), Baja (mejora acotada).
 - **Sin estimar todavía:** el dimensionamiento se realiza al seleccionar historias para un Sprint.
-- Los viajes de origen se identifican en la [trazabilidad de viajes](#trazabilidad-de-viajes); allí se puede seguir la referencia a diagramas y al informe.
+- La relación entre historias y diagramas macro se consulta en la sección de trazabilidad.
 
 ## Orden del backlog
 
