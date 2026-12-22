@@ -33,7 +33,7 @@
 - **Permisos:** acción autorizada = rol + permiso + alcance + perfil operativo (cuando aplique). Ningún usuario adquiere automáticamente todos los permisos del nivel.
 - **Perfiles:** Sales Operator, Inventory Operator, Purchasing Operator y Customer Service Operator son especializaciones de Branch Operator; Cash Supervisor es especialización de Branch Supervisor, sujetas a validación del equipo.
 - **Brand Owner:** se conserva como rol del nivel Marca; no equivale a Organization Owner ni hereda automáticamente poderes fuera de la marca.
-- **Fuente de contraste:** último reporte PDF disponible en esta sesión (versión 11) y reglas de negocio PDF aportadas previamente, además de 14 diagramas ajustados del 22-12-2026. Cambios posteriores del reporte que aún no estén compartidos deberán reconciliarse antes de cerrar el diseño.
+- **Fuente de contraste:** último reporte PDF disponible en esta sesión (versión 11), reglas de negocio PDF aportadas previamente y el archivo de 14 diagramas ajustados del 22-12-2026. El usuario informó correcciones posteriores en el reporte y las reglas; no fueron verificadas en una versión PDF posterior. Deben reconciliarse antes de cerrar el diseño.
 
 ### Interpretación de criterios de aceptación durante el prototipo
 
@@ -4966,7 +4966,7 @@ Se reemplaza la trazabilidad mediante viajes de usuario como entregable independ
 | HU-SUP | 01, 02 — Blueprint |
 | HU-BLP, HU-BRD, HU-BRH, HU-OPS | 01–13 — nuevas historias transversales y perfiles |
 
-**Archivo:** `diagramas/DiagramasAjustados.drawio` (14 páginas, versión aportada el 22-12-2026). Si aún no se subió a esta ruta del repositorio, el enlace al archivo de ocho páginas anterior se considera histórico.
+**Estado de diagramas:** `DiagramasAjustados.drawio` (14 páginas, aportado por el usuario el 22-12-2026) está disponible en la conversación, pero no se ha sincronizado aún con GitHub. El enlace anterior apunta al archivo histórico `diagramas/DiagramasActualizados.drawio` (8 páginas), que NO sustituye a la versión ajustada.
 
 ## Changelog
 
@@ -4985,7 +4985,7 @@ Se reemplaza la trazabilidad mediante viajes de usuario como entregable independ
 
 - Reporte de Almacenes (última versión PDF accesible en el contexto: v11; posteriores cambios informados por el usuario).
 - Reglas de negocio del blueprint (PDF accesible; RN-USR-09 es una propuesta incorporada en conversación).
-- [Diagramas ajustados](diagramas/DiagramasAjustados.drawio) (14 páginas recibidas el 22-12-2026).
+- [Diagramas ajustados](diagramas/DiagramasActualizados.drawio) (14 páginas recibidas el 22-12-2026).
 - [Plan de sprints de prototipado](PLAN_COMPLETO_SPRINTS_BLUEPRINT.md).
 - [Scrum Guide 2020](https://scrumguides.org/scrum-guide.html).
 
