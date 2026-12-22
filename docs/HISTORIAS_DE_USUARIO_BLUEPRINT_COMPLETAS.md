@@ -1,9 +1,11 @@
 # Historias de usuario — Blueprint de Almacenes
 
-> **Product Backlog de producto · versión 3.3 · 17 de diciembre de 2026.**
-> 126 historias planificadas. El backlog describe el producto completo de Blueprint de Almacenes y propone su orden de entrega.
+> **Product Backlog de producto · versión 4.0 · 22 de diciembre de 2026.**
+> 134 historias documentadas: 126 originales revisadas y 8 nuevas para la jerarquía y perfiles operativos. Esta versión distingue el prototipo interactivo en Figma de la implementación funcional futura.
 
 ## Contenido
+
+- [Estado del proyecto y distinción de alcance](#estado-del-proyecto-y-distinción-de-alcance)
 
 - [Product Goal y alcance](#product-goal-y-alcance)
 - [Personas y roles](#personas-y-roles)
@@ -16,37 +18,60 @@
 - [Verificación del incremento](#verificación-del-incremento)
 - [Definition of Ready y Definition of Done](#definition-of-ready-y-definition-of-done)
 - [Planificación](#planificación)
-- [Trazabilidad de viajes](#trazabilidad-de-viajes)
+- [Trazabilidad con diagramas macro](#trazabilidad-con-diagramas-macro)
 - [Changelog](#changelog)
 - [Fuentes](#fuentes)
 
+## Estado del proyecto y distinción de alcance
+
+**Etapa vigente (22-12-2026):** diseño de un prototipo visual/interactivo en Figma, utilizando referencias de componentes shadcn/ui, **sin backend, base de datos, autenticación real, SII real, pagos reales ni integraciones productivas**. Los criterios originales que describen persistencia, transacciones, seguridad de servidor o integración representan **comportamientos esperados de una futura implementación**, no requisitos de funcionamiento del prototipo visual.
+
+- **En Figma:** simular estados, datos representativos, jerarquías, decisiones, autorizaciones, errores y recorridos, incluidas pantallas de acceso, administración, POS, inventario, compras, caja y fiados.
+- **En implementación futura:** desarrollar, integrar y verificar técnicamente los criterios originales con su persistencia, seguridad, controles y conciliación; no afirmar que ya están implementados.
+- **Estructura del alcance:** Blueprint → Organización → Marca → Sucursal. No se agrega un nivel independiente de «Plataforma».
+- **Entidad legal:** Empresa / Razón Social es un dato vinculado para operación tributaria, no un quinto nivel.
+- **Permisos:** acción autorizada = rol + permiso + alcance + perfil operativo (cuando aplique). Ningún usuario adquiere automáticamente todos los permisos del nivel.
+- **Perfiles:** Sales Operator, Inventory Operator, Purchasing Operator y Customer Service Operator son especializaciones de Branch Operator; Cash Supervisor es especialización de Branch Supervisor, sujetas a validación del equipo.
+- **Brand Owner:** se conserva como rol del nivel Marca; no equivale a Organization Owner ni hereda automáticamente poderes fuera de la marca.
+- **Fuente de contraste:** último reporte PDF disponible en esta sesión (versión 11) y reglas de negocio PDF aportadas previamente, además de 14 diagramas ajustados del 22-12-2026. Cambios posteriores del reporte que aún no estén compartidos deberán reconciliarse antes de cerrar el diseño.
+
+### Interpretación de criterios de aceptación durante el prototipo
+
+Los CA originales **se conservan íntegros como especificación funcional**. Para validar en Figma un CA técnico, bastará representar visualmente la secuencia y sus estados principales usando datos simulados, sin afirmar autenticación, escritura, emisión, cobro, aislamiento real ni integración. Toda operación irreversible tendrá al menos estado inicial, confirmación, resultado exitoso y error/rechazo, cuando corresponda.
+
+**Regla de alcance del prototipo:** una historia documentada no implica su inclusión automática en los sprints de diseño. Los sprints seleccionan las rutas demostrables, no pretenden entregar las 134 historias funcionando.
+
 ## Product Goal y alcance
 
-**Product Goal.** Que un almacén de barrio en Chile pueda operar su negocio completo —ventas, caja, inventario, compras, clientes y reportes— desde un mismo lugar, con alcance por sucursal y trazabilidad de cada excepción, para que sus responsables decidan con datos confiables sin depender de planillas paralelas.
+**Product Goal.** Diseñar y validar una experiencia reutilizable para que un almacén de barrio en Chile pueda gestionar su negocio completo —ventas, caja, inventario, compras, clientes y reportes— desde un mismo lugar, con alcance por sucursal y trazabilidad de cada excepción, para que sus responsables decidan con datos confiables sin depender de planillas paralelas.
 
-**Qué incluye.** Las 126 historias de las 14 épicas, la regla transversal del Superadministrador y las pruebas de integración. El producto contempla autenticación y gestión de identidades reales, cobros reales por los medios habilitados, emisión tributaria y seguimiento de sus documentos con la modalidad que corresponda al contribuyente, invitaciones y recuperación de acceso, y las integraciones de catálogo y otros servicios que se aprueben.
+**Qué incluye el backlog funcional.** Capacidades de acceso, administración, inventario, compras, POS, caja, fiados, autorizaciones, devoluciones, reportes, soporte y configuraciones. Estas historias expresan el producto objetivo, no el alcance de software implementado durante la práctica.
 
-**Entrega por incrementos.** La elección de proveedores, la modalidad de integración con el SII, la habilitación por contribuyente, los canales de identidad y los criterios de conciliación se refinan antes de comprometer el incremento que los necesita. El prototipo documenta el avance de la demostración. El alcance de producción se define en este backlog.
+**Entrega actual.** Prototipo navegable en Figma con recorridos clave y estados simulados, apoyado en las reglas de negocio y los diagramas de flujo por nivel/rol. Las integraciones reales y el almacenamiento se difieren a una etapa de ingeniería posterior.
 
-**Fuera de esta versión.** Estimación, asignación de Sprints y responsables. El equipo dimensiona cada historia al seleccionarla para un Sprint.
+**Planificación.** Consultar [PLAN_COMPLETO_SPRINTS_BLUEPRINT.md](PLAN_COMPLETO_SPRINTS_BLUEPRINT.md); los sprints son una **propuesta de diseño** que debe validar el equipo.
+
 
 ## Personas y roles
 
-| Rol | Objetivo principal | Ámbito típico |
-|---|---|---|
-| Propietario | Responder por el negocio completo y delegar acceso | Organización, marcas y sucursales |
-| Administrador General | Operar y supervisar las marcas asignadas | Marcas asignadas y sus sucursales |
-| Administrador de Sucursal | Coordinar la operación diaria de sus locales | Sucursales asignadas |
-| Supervisor de Caja | Supervisar turnos, cajas, incidencias y autorizaciones | Cajas y sucursales asignadas |
-| Cajero | Vender, cobrar y cerrar turno | Caja y turno habilitados |
-| Encargado de Inventario | Mantener el stock confiable y abastecer | Bodegas y sucursales asignadas |
-| Superadministrador | Operar la plataforma y dar soporte acotado | Plataforma; sin operación comercial |
+Los roles transversales se agrupan por alcance; se conservan todos los perfiles aprobados y **Brand Owner**. La siguiente tabla no sustituye la matriz de permisos del reporte.
+
+| Nivel | Roles administrativos transversales |
+|---|---|
+| Blueprint | Blueprint Owner, Blueprint Admin, Blueprint Developer, Blueprint Editor, Blueprint Operator, Blueprint Support Agent, Blueprint Auditor, Blueprint Viewer |
+| Organización | Organization Owner, Organization Admin, Organization Manager, Organization Finance Manager, Organization Operations Manager, Organization Staff Manager, Organization Auditor (por confirmar), Organization Viewer |
+| Marca | Brand Owner, Brand Admin, Brand Manager, Brand Editor, Brand Finance Manager, Brand Operations Manager, Brand Staff Manager, Brand Inventory Manager, Brand Auditor, Brand Viewer |
+| Sucursal | Branch Admin, Branch Manager, Branch Supervisor, Branch Operator, Branch Editor, Branch Auditor, Branch Viewer |
+
+**Especializaciones propuestas para almacenes:** Sales Operator (cajero/vendedor), Inventory Operator (inventario/bodega), Purchasing Operator (compras), Cash Supervisor (supervisor de caja) y Customer Service Operator (atención a clientes). Su asignación nunca implica permisos de gestión general.
+
+**Precaución sobre roles de origen:** el backlog v3.3 se redactó con siete cargos anteriores. En v4.0 se normalizan sus nombres, pero una equivalencia terminológica no constituye concesión de permisos. En especial, las acciones de Brand Admin, Branch Admin, Blueprint Admin y Organization Owner dependen de la matriz actualizada.
 
 ## Glosario
 
 | Término | Definición |
 |---|---|
-| Organización | Negocio propietario del conjunto de marcas y sucursales. |
+| Organización | Negocio Organization Owner del conjunto de marcas y sucursales. |
 | Marca comercial | Nombre e identidad con que opera un conjunto de sucursales. |
 | Sucursal | Punto de venta con stock, caja y equipo propios. |
 | Ámbito | Organización, marca, sucursal, caja o bodega sobre la que una persona tiene autoridad. |
@@ -73,13 +98,13 @@
 
 ## Orden del backlog
 
-El orden es una propuesta basada en valor operativo, riesgo y dependencias. Los cortes orientan la conversación del equipo; no fijan Sprints.
+El orden es una referencia del **producto funcional futuro** y sus dependencias. Para la etapa vigente de Figma prevalece el plan de sprints de prototipado; no se compromete desarrollo de backend.
 
 | Orden | Resultado verificable | Valor | Riesgo si falta | Historias que abren el trabajo |
 |---|---|---|---|---|
 | 1 | Una persona autenticada entra al espacio de trabajo permitido y queda fuera del ámbito ajeno, incluso por acceso directo. | Base de confianza | No hay control de acceso | `HU-ACC-08` → `HU-ACC-01/02/03/04`, con `HU-USR-10` para verificar la revocación de una asignación existente. |
-| 2 | Un Propietario registra el contribuyente y abre una sucursal con su identidad legal y catálogo inicial. | Operación habilitada | No existen locales para operar | `HU-ORG-04/03` → `HU-INV-01/03` y configuración de cajas en `HU-ORG-08`. |
-| 3 | Un Cajero abre un turno, cobra una venta en efectivo y puede cuadrar el dinero con la venta y la salida de stock. | Primer ingreso real | No hay ventas ni caja | `HU-CAJ-01` → `HU-POS-01/02/03` → `HU-CAJ-04/05`, con `PRUEBA-TRV-01`. Si la política exige cierre supervisado, se incorpora HU-CAJ-10 → HU-CAJ-11 en este corte. |
+| 2 | Un Organization Owner registra el contribuyente y abre una sucursal con su identidad legal y catálogo inicial. | Operación habilitada | No existen locales para operar | `HU-ORG-04/03` → `HU-INV-01/03` y configuración de cajas en `HU-ORG-08`. |
+| 3 | Un Sales Operator abre un turno, cobra una venta en efectivo y puede cuadrar el dinero con la venta y la salida de stock. | Primer ingreso real | No hay ventas ni caja | `HU-CAJ-01` → `HU-POS-01/02/03` → `HU-CAJ-04/05`, con `PRUEBA-TRV-01`. Si la política exige cierre supervisado, se incorpora HU-CAJ-10 → HU-CAJ-11 en este corte. |
 | 4 | El comercio puede reponer existencias y rastrear recepciones, diferencias y ajustes. | Stock confiable | Quiebres y descuadres silenciosos | `HU-COM-03/04/05/06`, `HU-INV-05/06/18`, con HU-AUT-01 → HU-AUT-02 → HU-AUT-07 para el ajuste, y `HU-INV-10/11/12`, con `PRUEBA-TRV-02/03`. |
 | 5 | La venta puede confirmarse por otros medios, acreditar deuda cuando corresponda y dar seguimiento al documento. | Cobertura de cobro | Ventas limitadas a efectivo | `HU-POS-04/05/07/10/15`, `HU-CAJ-08`, `HU-FIA-02/03` y `HU-CFG-01/02`, con `PRUEBA-TRV-04`. |
 | 6 | Los responsables pueden resolver excepciones, corregir ventas, consultar resultados y dar soporte con alcance controlado. | Control y mejora | Excepciones sin trazabilidad | `HU-AUT-05`, `HU-CAJ-10/11`, `HU-DEV-02/03/04`, HU-DEV-05 con HU-DEV-07 si aplica autorización, `HU-REP-02/03` y `HU-SUP-03`, con `PRUEBA-TRV-05/06`. |
@@ -87,13 +112,224 @@ El orden es una propuesta basada en valor operativo, riesgo y dependencias. Los 
 ### Decisiones de alcance
 
 - **POS del Supervisor.** El Supervisor puede registrar ventas en una de sus cajas asignadas con un turno habilitado; su identidad y función quedan registradas en la venta.
-- **Edición de sucursales.** El Administrador General puede administrar las sucursales de las marcas asignadas. Administrar la marca como entidad y los datos tributarios requiere una facultad limitada.
-- **Consulta y acceso limitado.** Cajero y Supervisor pueden consultar su calendario. Consolidar una marca como Administrador de Sucursal o una organización como Administrador General requiere una facultad definida y concedida.
+- **Edición de sucursales.** El Brand Admin puede administrar las sucursales de las marcas asignadas. Administrar la marca como entidad y los datos tributarios requiere una facultad limitada.
+- **Consulta y acceso limitado.** Sales Operator y Supervisor pueden consultar su calendario. Consolidar una marca como Branch Admin o una organización como Brand Admin requiere una facultad definida y concedida.
 - **Inicio por identidad.** Una persona autenticada elige entre las funciones y ámbitos que tiene asignados; su destino inicial depende de la combinación vigente.
 
 ## Catálogo de historias
 
 Cada épica presenta su objetivo y una tabla de sus historias; a continuación se detalla cada tarjeta. Las prioridades son Alta, Media y Baja; las historias están sin estimar todavía.
+
+### Roles transversales y especializaciones de Almacenes — historias nuevas (v4.0)
+
+Estas ocho historias amplían el catálogo anterior sin borrar ninguna de las 126 tarjetas existentes. En etapa Figma se evalúan con **estados simulados**.
+
+#### HU-BLP-01 · Administrar capacidades propias del Blueprint
+**Épica:** Roles transversales y especializaciones · **Prioridad:** Alta · **Etapa:** prototipo visual
+
+**Como** Blueprint Owner, **quiero** administrar las opciones generales del blueprint y delegar capacidades a Blueprint Admin, **para** mantener separado el control del blueprint de las operaciones comerciales.
+
+**Criterios de aceptación para el prototipo**
+
+CA-01 — Ruta principal
+
+Dado que el usuario dispone de un rol y alcance autorizado,
+
+Cuando utiliza la ruta correspondiente del prototipo,
+
+Entonces muestra opciones globales y los ámbitos administrativos previstos.
+
+CA-02 — Restricción y separación de funciones
+
+Dado que el usuario no tiene permiso para una función del ámbito consultado,
+
+Cuando intenta acceder a ella desde el recorrido,
+
+Entonces bloquea visualmente las acciones fuera del perfil y ofrece un estado de restricción.
+
+**Referencias:** diagramas macro por nivel/rol, matriz de permisos, RN-USR-02/03/04/09 como propuesta para validación.
+
+
+#### HU-ORG-15 · Consultar y delegar gestión especializada de Organización
+**Épica:** Roles transversales y especializaciones · **Prioridad:** Alta · **Etapa:** prototipo visual
+
+**Como** Organization Owner, **quiero** asignar perfiles de finanzas, operaciones y personal dentro de mi organización, **para** delegar sin entregar el control total de la organización.
+
+**Criterios de aceptación para el prototipo**
+
+CA-01 — Ruta principal
+
+Dado que el usuario dispone de un rol y alcance autorizado,
+
+Cuando utiliza la ruta correspondiente del prototipo,
+
+Entonces la vista ofrece roles Organization Finance Manager, Operations Manager y Staff Manager.
+
+CA-02 — Restricción y separación de funciones
+
+Dado que el usuario no tiene permiso para una función del ámbito consultado,
+
+Cuando intenta acceder a ella desde el recorrido,
+
+Entonces al escoger un rol, muestra el ámbito y las acciones autorizadas; no permite conceder permisos superiores.
+
+**Referencias:** diagramas macro por nivel/rol, matriz de permisos, RN-USR-02/03/04/09 como propuesta para validación.
+
+
+#### HU-BRD-01 · Administración superior de Marca
+**Épica:** Roles transversales y especializaciones · **Prioridad:** Alta · **Etapa:** prototipo visual
+
+**Como** Brand Owner, **quiero** administrar responsables y ajustes de mi marca, **para** mantener su control sin intervenir otras organizaciones ni marcas.
+
+**Criterios de aceptación para el prototipo**
+
+CA-01 — Ruta principal
+
+Dado que el usuario dispone de un rol y alcance autorizado,
+
+Cuando utiliza la ruta correspondiente del prototipo,
+
+Entonces la pantalla identifica la marca y las funciones exclusivas de Brand Owner.
+
+CA-02 — Restricción y separación de funciones
+
+Dado que el usuario no tiene permiso para una función del ámbito consultado,
+
+Cuando intenta acceder a ella desde el recorrido,
+
+Entonces la asignación de Brand Admin o Manager exige selección de marca y permisos vigentes.
+
+**Referencias:** diagramas macro por nivel/rol, matriz de permisos, RN-USR-02/03/04/09 como propuesta para validación.
+
+
+#### HU-BRD-02 · Gestionar perfiles especializados por Marca
+**Épica:** Roles transversales y especializaciones · **Prioridad:** Alta · **Etapa:** prototipo visual
+
+**Como** Brand Admin, **quiero** consultar y gestionar responsables de finanzas, operaciones, inventario y personal de la marca, **para** separar cada responsabilidad por función.
+
+**Criterios de aceptación para el prototipo**
+
+CA-01 — Ruta principal
+
+Dado que el usuario dispone de un rol y alcance autorizado,
+
+Cuando utiliza la ruta correspondiente del prototipo,
+
+Entonces permite seleccionar Brand Finance, Operations, Staff e Inventory Manager según el ámbito.
+
+CA-02 — Restricción y separación de funciones
+
+Dado que el usuario no tiene permiso para una función del ámbito consultado,
+
+Cuando intenta acceder a ella desde el recorrido,
+
+Entonces viewer y Auditor presentan solamente pantallas de consulta y trazabilidad.
+
+**Referencias:** diagramas macro por nivel/rol, matriz de permisos, RN-USR-02/03/04/09 como propuesta para validación.
+
+
+#### HU-BRH-01 · Distinguir administración y supervisión de Sucursal
+**Épica:** Roles transversales y especializaciones · **Prioridad:** Alta · **Etapa:** prototipo visual
+
+**Como** Branch Admin, **quiero** administrar recursos de la sucursal y asignar supervisores con permisos limitados, **para** evitar que la supervisión herede toda la administración local.
+
+**Criterios de aceptación para el prototipo**
+
+CA-01 — Ruta principal
+
+Dado que el usuario dispone de un rol y alcance autorizado,
+
+Cuando utiliza la ruta correspondiente del prototipo,
+
+Entonces diferencia rutas de Branch Admin, Manager, Supervisor, Editor, Auditor y Viewer.
+
+CA-02 — Restricción y separación de funciones
+
+Dado que el usuario no tiene permiso para una función del ámbito consultado,
+
+Cuando intenta acceder a ella desde el recorrido,
+
+Entonces una opción restringida muestra denegación o solicitud de autorización; no concede acceso por jerarquía.
+
+**Referencias:** diagramas macro por nivel/rol, matriz de permisos, RN-USR-02/03/04/09 como propuesta para validación.
+
+
+#### HU-OPS-01 · Asignar perfiles operativos específicos de Almacenes
+**Épica:** Roles transversales y especializaciones · **Prioridad:** Alta · **Etapa:** prototipo visual
+
+**Como** Branch Admin, **quiero** asignar Sales, Inventory, Purchasing y Customer Service Operator a un trabajador, **para** habilitar solo las funciones que realmente desempeña.
+
+**Criterios de aceptación para el prototipo**
+
+CA-01 — Ruta principal
+
+Dado que el usuario dispone de un rol y alcance autorizado,
+
+Cuando utiliza la ruta correspondiente del prototipo,
+
+Entonces la ficha permite asociar múltiples perfiles a una identidad y sucursal autorizada.
+
+CA-02 — Restricción y separación de funciones
+
+Dado que el usuario no tiene permiso para una función del ámbito consultado,
+
+Cuando intenta acceder a ella desde el recorrido,
+
+Entonces el menú y las acciones del perfil activo no muestran operaciones de otro perfil no asignado.
+
+**Referencias:** diagramas macro por nivel/rol, matriz de permisos, RN-USR-02/03/04/09 como propuesta para validación.
+
+
+#### HU-OPS-02 · Gestionar compras mediante Purchasing Operator
+**Épica:** Roles transversales y especializaciones · **Prioridad:** Alta · **Etapa:** prototipo visual
+
+**Como** Purchasing Operator, **quiero** consultar proveedores y gestionar solicitudes, órdenes y recepciones dentro de mi sucursal, **para** reponer productos con trazabilidad.
+
+**Criterios de aceptación para el prototipo**
+
+CA-01 — Ruta principal
+
+Dado que el usuario dispone de un rol y alcance autorizado,
+
+Cuando utiliza la ruta correspondiente del prototipo,
+
+Entonces muestra opciones de proveedor, solicitud, orden, seguimiento y recepción.
+
+CA-02 — Restricción y separación de funciones
+
+Dado que el usuario no tiene permiso para una función del ámbito consultado,
+
+Cuando intenta acceder a ella desde el recorrido,
+
+Entonces distingue orden creada de recepción confirmada y contempla recepción parcial sin actualizar stock antes de tiempo.
+
+**Referencias:** diagramas macro por nivel/rol, matriz de permisos, RN-USR-02/03/04/09 como propuesta para validación.
+
+
+#### HU-OPS-03 · Atender solicitudes sin permiso comercial adicional
+**Épica:** Roles transversales y especializaciones · **Prioridad:** Alta · **Etapa:** prototipo visual
+
+**Como** Customer Service Operator, **quiero** consultar clientes y productos y derivar solicitudes, **para** atender al cliente sin poder vender, cobrar ni ajustar inventario sin otro perfil.
+
+**Criterios de aceptación para el prototipo**
+
+CA-01 — Ruta principal
+
+Dado que el usuario dispone de un rol y alcance autorizado,
+
+Cuando utiliza la ruta correspondiente del prototipo,
+
+Entonces muestra consulta de información autorizada y registro o derivación de solicitudes cuando se concedan.
+
+CA-02 — Restricción y separación de funciones
+
+Dado que el usuario no tiene permiso para una función del ámbito consultado,
+
+Cuando intenta acceder a ella desde el recorrido,
+
+Entonces los botones de POS, modificación de fiado o stock muestran restricción si no hay un perfil adicional.
+
+**Referencias:** diagramas macro por nivel/rol, matriz de permisos, RN-USR-02/03/04/09 como propuesta para validación.
 
 ### Acceso, identidad y contextos
 
@@ -107,7 +343,7 @@ Que cada persona entre con su identidad, elija una función y un ámbito autoriz
 | HU-ACC-04 | Acceso restringido a recursos fuera del ámbito | Alta | Sí |
 | HU-ACC-05 | Salida segura con operaciones pendientes | Media | Sí |
 | HU-ACC-06 | Cuenta sin asignaciones, desactivada o suspendida | Alta | No |
-| HU-ACC-07 | Registro de cuenta del propietario | Alta | Sí |
+| HU-ACC-07 | Registro de cuenta del Organization Owner | Alta | Sí |
 | HU-ACC-08 | Inicio de sesión por credenciales | Alta | No |
 | HU-ACC-09 | Recuperación de acceso | Media | Sí |
 | HU-ACC-10 | Cambio de rol activo de una misma persona | Media | Sí |
@@ -162,13 +398,13 @@ Cuando abre su espacio de trabajo,
 
 Entonces el sistema abre la pantalla de su rol:
 
-- Cajero: Punto de Venta (POS).
-- Supervisor de Caja: Caja y Turnos.
-- Encargado de Inventario: Productos e Inventario.
-- Administrador de Sucursal: resumen de la sucursal.
-- Administrador General: resumen de la marca.
-- Propietario: resumen de la organización.
-- Superadministrador: Administración de Plataforma.
+- Sales Operator: Punto de Venta (POS).
+- Cash Supervisor: Caja y Turnos.
+- Inventory Operator: Productos e Inventario.
+- Branch Admin: resumen de la sucursal.
+- Brand Admin: resumen de la marca.
+- Organization Owner: resumen de la organización.
+- Blueprint Admin: Administración de Blueprint.
 
 CA-02 — Entrar sin un ámbito vigente
 
@@ -190,7 +426,7 @@ Entonces el sistema indica que le falta una asignación y no carga datos comerci
 
 CA-01 — Consultar el inventario de otra sucursal
 
-Dado que un Encargado de Inventario tiene acceso a dos sucursales:
+Dado que un Inventory Operator tiene acceso a dos sucursales:
 
 - La sucursal A tiene 8 unidades de un producto.
 - La sucursal B tiene 20 unidades del mismo producto.
@@ -201,7 +437,7 @@ Entonces el sistema identifica la sucursal B y muestra sus 20 unidades. El cambi
 
 CA-02 — Volver a la sucursal anterior
 
-Dado que el Encargado de Inventario está consultando la sucursal B y puede volver a la sucursal A:
+Dado que el Inventory Operator está consultando la sucursal B y puede volver a la sucursal A:
 
 - La sucursal B tiene 20 unidades del producto.
 - La sucursal A tiene 8 unidades del mismo producto.
@@ -339,16 +575,16 @@ Entonces el sistema solo habilita las asignaciones que siguen vigentes y conserv
 **Bloqueada por:** HU-ACC-08
 **Relacionada con:** HU-ACC-11, HU-USR-10, HU-USR-11
 
-#### HU-ACC-07 · Registro de cuenta del propietario
+#### HU-ACC-07 · Registro de cuenta del Organization Owner
 **Épica:** Acceso, identidad y contextos · **Prioridad:** Alta · **Decisión abierta:** sí
 
-**Como** Propietario, **quiero** registrar y verificar mi cuenta, **para** identificarme y continuar a la configuración inicial del almacén.
+**Como** Organization Owner, **quiero** registrar y verificar mi cuenta, **para** identificarme y continuar a la configuración inicial del almacén.
 
 **Criterios de aceptación**
 
 CA-01 — Completar el registro de la cuenta
 
-Dado que el Propietario usa un identificador nuevo y cumple la verificación exigida,
+Dado que el Organization Owner usa un identificador nuevo y cumple la verificación exigida,
 
 Cuando completa el registro,
 
@@ -358,13 +594,13 @@ CA-02 — Intentar registrar un identificador que no puede reutilizarse
 
 Dado que el identificador ingresado no puede usarse para otra cuenta,
 
-Cuando el Propietario envía el formulario de registro,
+Cuando el Organization Owner envía el formulario de registro,
 
 Entonces el sistema evita crear una cuenta duplicada y orienta al ingreso o a la recuperación de acceso sin divulgar información sensible.
 
 CA-03 — Intentar operar con una cuenta pendiente
 
-Dado que la cuenta del Propietario está pendiente de verificación,
+Dado que la cuenta del Organization Owner está pendiente de verificación,
 
 Cuando intenta administrar el negocio,
 
@@ -376,7 +612,7 @@ Entonces el sistema mantiene la cuenta pendiente y deniega el acceso a la operac
 #### HU-ACC-08 · Inicio de sesión por credenciales
 **Épica:** Acceso, identidad y contextos · **Prioridad:** Alta
 
-**Como** persona con una cuenta en la plataforma, **quiero** iniciar sesión con mis credenciales, **para** identificarme y acceder a mis asignaciones vigentes.
+**Como** persona con una cuenta en la blueprint, **quiero** iniciar sesión con mis credenciales, **para** identificarme y acceder a mis asignaciones vigentes.
 
 **Criterios de aceptación**
 
@@ -410,7 +646,7 @@ Entonces cada persona obtiene solo sus propias asignaciones.
 #### HU-ACC-09 · Recuperación de acceso
 **Épica:** Acceso, identidad y contextos · **Prioridad:** Media · **Decisión abierta:** sí
 
-**Como** persona que olvidó su contraseña, **quiero** recuperar el acceso a mi cuenta, **para** volver a usar la plataforma.
+**Como** persona que olvidó su contraseña, **quiero** recuperar el acceso a mi cuenta, **para** volver a usar la blueprint.
 
 **Criterios de aceptación**
 
@@ -456,11 +692,11 @@ Entonces la respuesta no revela a terceros si la cuenta existe.
 
 **Criterios de aceptación**
 
-CA-01 — Cambiar de Cajero a Encargado de Inventario
+CA-01 — Cambiar de Sales Operator a Inventory Operator
 
-Dado que la misma persona es Cajero en la sucursal A y Encargado de Inventario en la sucursal B,
+Dado que la misma persona es Sales Operator en la sucursal A y Inventory Operator en la sucursal B,
 
-Cuando activa su función de Encargado de Inventario,
+Cuando activa su función de Inventory Operator,
 
 Entonces el sistema abre la sucursal B con las funciones de Inventario y bloquea el POS de la sucursal A, incluso si intenta acceder desde un enlace directo.
 
@@ -494,7 +730,7 @@ CA-01 — Reanudar una sesión con acceso vigente
 
 Dado que la sesión sigue vigente y la asignación de la persona permanece activa,
 
-Cuando la persona vuelve a la plataforma,
+Cuando la persona vuelve a la blueprint,
 
 Entonces el sistema comprueba la cuenta y la asignación y deja que la persona continúe sin volver a ingresar sus credenciales.
 
@@ -511,7 +747,7 @@ Entonces el sistema impide el acceso al ámbito anterior. Ofrece iniciar sesión
 
 ### Organización, marcas y sucursales
 
-Que el Propietario y los administradores modelen el negocio en organización, marcas y sucursales con sus datos legales.
+Que el Organization Owner y los administradores modelen el negocio en organización, marcas y sucursales con sus datos legales.
 
 | ID | Historia | Prioridad | Decisión abierta |
 |---|---|---|---|
@@ -521,25 +757,25 @@ Que el Propietario y los administradores modelen el negocio en organización, ma
 | HU-ORG-04 | Registrar y editar Empresa/Contribuyente | Alta | No |
 | HU-ORG-05 | Editar y consultar marca o sucursal | Alta | No |
 | HU-ORG-06 | Cambiar entre vistas consolidadas y operativas | Media | No |
-| HU-ORG-07 | Suspender o reactivar organización desde plataforma | Media | No |
+| HU-ORG-07 | Suspender o reactivar organización desde blueprint | Media | No |
 | HU-ORG-08 | Configurar cajas de una sucursal | Alta | Sí |
 | HU-ORG-09 | Configurar políticas comerciales por marca o sucursal | Media | Sí |
 | HU-ORG-10 | Revisar y cambiar responsable de sucursal | Media | Sí |
 | HU-ORG-11 | Administración delegada: crear sucursal con permiso excepcional | Baja | Sí |
-| HU-ORG-12 | Configuración comercial delegada del Administrador General | Baja | Sí |
+| HU-ORG-12 | Configuración comercial delegada del Brand Admin | Baja | Sí |
 | HU-ORG-13 | Crear una marca mediante delegación específica | Baja | Sí |
 | HU-ORG-14 | Configurar bodegas de una sucursal | Alta | No |
 
 #### HU-ORG-01 · Registro inicial de almacén único y configuración mínima
 **Épica:** Organización, marcas y sucursales · **Prioridad:** Alta
 
-**Como** Propietario, **quiero** configurar mi primer almacén en un flujo simple, **para** empezar a operar sin administrar jerarquías innecesarias.
+**Como** Organization Owner, **quiero** configurar mi primer almacén en un flujo simple, **para** empezar a operar sin administrar jerarquías innecesarias.
 
 **Criterios de aceptación**
 
 CA-01 — Configurar el primer almacén
 
-Dado que el Propietario inició sesión y tiene los datos comerciales, la dirección y el contribuyente requeridos,
+Dado que el Organization Owner inició sesión y tiene los datos comerciales, la dirección y el contribuyente requeridos,
 
 Cuando confirma la configuración inicial,
 
@@ -549,7 +785,7 @@ CA-02 — Rechazar un alta incompleta o un vínculo inválido
 
 Dado que falta un dato obligatorio o el vínculo con el contribuyente no es válido,
 
-Cuando el Propietario confirma la configuración inicial,
+Cuando el Organization Owner confirma la configuración inicial,
 
 Entonces el sistema indica qué dato debe corregir. No crea registros parciales ni emite documentos durante el alta.
 
@@ -559,13 +795,13 @@ Entonces el sistema indica qué dato debe corregir. No crea registros parciales 
 #### HU-ORG-02 · Crear marca comercial
 **Épica:** Organización, marcas y sucursales · **Prioridad:** Alta
 
-**Como** Propietario, **quiero** crear una marca comercial dentro de mi organización, **para** administrar distintas marcas sin mezclar sus datos.
+**Como** Organization Owner, **quiero** crear una marca comercial dentro de mi organización, **para** administrar distintas marcas sin mezclar sus datos.
 
 **Criterios de aceptación**
 
 CA-01 — Crear una marca en la organización autorizada
 
-Dado que el Propietario tiene permiso para crear marcas en la organización A,
+Dado que el Organization Owner tiene permiso para crear marcas en la organización A,
 
 Cuando registra una marca comercial en esa organización,
 
@@ -573,15 +809,15 @@ Entonces la marca aparece en la organización A con identidad comercial propia. 
 
 CA-02 — Intentar crear una marca en otra organización
 
-Dado que la organización elegida está fuera de los permisos del Propietario,
+Dado que la organización elegida está fuera de los permisos del Organization Owner,
 
-Cuando el Propietario intenta registrar una marca,
+Cuando el Organization Owner intenta registrar una marca,
 
 Entonces el sistema deniega el alta y las marcas existentes quedan intactas.
 
 CA-03 — Reenviar un alta ya confirmada
 
-Dado que la marca se creó, pero el Propietario no recibió la confirmación,
+Dado que la marca se creó, pero el Organization Owner no recibió la confirmación,
 
 Cuando vuelve a enviar la misma solicitud,
 
@@ -593,7 +829,7 @@ Entonces el sistema devuelve la referencia de la marca creada sin generar otra.
 #### HU-ORG-03 · Crear sucursal y asociar contribuyente
 **Épica:** Organización, marcas y sucursales · **Prioridad:** Alta
 
-**Como** Propietario, **quiero** crear una sucursal y asociar su contribuyente, **para** operar un nuevo local con responsabilidad legal identificada.
+**Como** Organization Owner, **quiero** crear una sucursal y asociar su contribuyente, **para** operar un nuevo local con responsabilidad legal identificada.
 
 **Criterios de aceptación**
 
@@ -601,7 +837,7 @@ CA-01 — Crear una sucursal con su contribuyente
 
 Dado que la marca y el contribuyente pertenecen a la organización A,
 
-Cuando el Propietario registra una sucursal para esa marca,
+Cuando el Organization Owner registra una sucursal para esa marca,
 
 Entonces la ficha muestra la marca, la dirección y la identidad legal registrada. La sucursal inicia sin existencias ni turnos heredados.
 
@@ -609,7 +845,7 @@ CA-02 — Rechazar un contribuyente de otra organización
 
 Dado que el contribuyente pertenece a la organización B,
 
-Cuando el Propietario intenta asociarlo al dar de alta una sucursal en la organización A,
+Cuando el Organization Owner intenta asociarlo al dar de alta una sucursal en la organización A,
 
 Entonces el sistema rechaza el vínculo y no deja una sucursal creada a medias.
 
@@ -617,7 +853,7 @@ CA-03 — Conservar el acceso limitado al local anterior
 
 Dado que una persona solo está asignada a una sucursal existente,
 
-Cuando el Propietario crea otra sucursal,
+Cuando el Organization Owner crea otra sucursal,
 
 Entonces la asignación de la persona sigue limitada a la sucursal original.
 
@@ -627,13 +863,13 @@ Entonces la asignación de la persona sigue limitada a la sucursal original.
 #### HU-ORG-04 · Registrar y editar Empresa/Contribuyente
 **Épica:** Organización, marcas y sucursales · **Prioridad:** Alta
 
-**Como** Propietario, **quiero** registrar y editar los datos de un contribuyente, **para** separar la identidad legal del nombre comercial.
+**Como** Organization Owner, **quiero** registrar y editar los datos de un contribuyente, **para** separar la identidad legal del nombre comercial.
 
 **Criterios de aceptación**
 
 CA-01 — Vincular un contribuyente válido a una sucursal
 
-Dado que el Propietario administra la organización A,
+Dado que el Organization Owner administra la organización A,
 
 Cuando registra un contribuyente válido y lo vincula a una sucursal de esa organización,
 
@@ -643,13 +879,13 @@ CA-02 — Señalar un RUT inválido o una razón social vacía
 
 Dado que el RUT tiene un formato inválido o la razón social está vacía,
 
-Cuando el Propietario intenta guardar la ficha,
+Cuando el Organization Owner intenta guardar la ficha,
 
 Entonces el sistema indica qué campo debe corregir y conserva los datos ya guardados.
 
 CA-03 — Impedir la edición de datos legales sin permiso
 
-Dado que el Administrador de Sucursal solo tiene permiso de consulta, o el Administrador General no tiene una facultad legal vigente,
+Dado que el Branch Admin solo tiene permiso de consulta, o el Brand Admin no tiene una facultad legal vigente,
 
 Cuando intenta editar la ficha del contribuyente,
 
@@ -661,13 +897,13 @@ Entonces el sistema rechaza el cambio y los documentos anteriores mantienen sus 
 #### HU-ORG-05 · Editar y consultar marca o sucursal
 **Épica:** Organización, marcas y sucursales · **Prioridad:** Alta
 
-**Como** Propietario o Administrador General, **quiero** actualizar los datos de las marcas o sucursales que puedo administrar, **para** mantener la información comercial de mi ámbito al día.
+**Como** Organization Owner o Brand Admin, **quiero** actualizar los datos de las marcas o sucursales que puedo administrar, **para** mantener la información comercial de mi ámbito al día.
 
 **Criterios de aceptación**
 
 CA-01 — Guardar un cambio permitido
 
-Dado que el Propietario administra una marca, o el Administrador General administra una sucursal dentro de su ámbito,
+Dado que el Organization Owner administra una marca, o el Brand Admin administra una sucursal dentro de su ámbito,
 
 Cuando guarda un cambio permitido en la ficha que administra,
 
@@ -675,7 +911,7 @@ Entonces el sistema actualiza solo esa marca o sucursal. La bitácora muestra qu
 
 CA-02 — Consultar la estructura después de renombrar una marca
 
-Dado que el Propietario cambió el nombre de la marca A y existe otra marca B,
+Dado que el Organization Owner cambió el nombre de la marca A y existe otra marca B,
 
 Cuando consulta las marcas y sus sucursales,
 
@@ -683,7 +919,7 @@ Entonces la marca A conserva sus sucursales bajo el nombre nuevo y la marca B ma
 
 CA-03 — Rechazar una edición fuera de los permisos
 
-Dado que un Administrador General carece de permiso para editar la marca, o un Administrador de Sucursal está fuera de su ámbito,
+Dado que un Brand Admin carece de permiso para editar la marca, o un Branch Admin está fuera de su ámbito,
 
 Cuando intenta guardar una modificación, incluido un cambio de titularidad desde la edición común,
 
@@ -695,13 +931,13 @@ Entonces el sistema deniega la edición y conserva los datos registrados.
 #### HU-ORG-06 · Cambiar entre vistas consolidadas y operativas
 **Épica:** Organización, marcas y sucursales · **Prioridad:** Media
 
-**Como** Propietario, **quiero** consultar indicadores de organización, marca o sucursal, **para** distinguir el consolidado de la operación de cada local.
+**Como** Organization Owner, **quiero** consultar indicadores de organización, marca o sucursal, **para** distinguir el consolidado de la operación de cada local.
 
 **Criterios de aceptación**
 
 CA-01 — Pasar del resumen de la organización al de una marca
 
-Dado que el Propietario tiene dos marcas y eligió un período en el resumen de su organización,
+Dado que el Organization Owner tiene dos marcas y eligió un período en el resumen de su organización,
 
 Cuando abre el resumen de una de sus marcas,
 
@@ -709,7 +945,7 @@ Entonces la vista identifica la marca y muestra solo las cifras de esa marca. Ma
 
 CA-02 — Abrir el resumen de una sucursal
 
-Dado que el Propietario está viendo el resumen de una marca y tiene un período seleccionado,
+Dado que el Organization Owner está viendo el resumen de una marca y tiene un período seleccionado,
 
 Cuando abre una sucursal de esa marca,
 
@@ -717,7 +953,7 @@ Entonces la vista identifica la sucursal y muestra solo sus cifras. Mantiene el 
 
 CA-03 — Regresar a un resumen general
 
-Dado que el Propietario está consultando los datos de una sucursal,
+Dado que el Organization Owner está consultando los datos de una sucursal,
 
 Cuando regresa al resumen de la marca o de la organización,
 
@@ -727,25 +963,25 @@ CA-04 — Excluir las ventas de otra organización
 
 Dado que otra organización registró ventas durante el mismo período,
 
-Cuando el Propietario consulta el total de su organización,
+Cuando el Organization Owner consulta el total de su organización,
 
 Entonces el total excluye las ventas ajenas y la vista permite distinguir las cifras de cada local de las cifras consolidadas.
 
 **Bloqueada por:** HU-ORG-03
 **Relacionada con:** HU-ACC-03, HU-REP-02, HU-REP-03
 
-#### HU-ORG-07 · Suspender o reactivar organización desde plataforma
+#### HU-ORG-07 · Suspender o reactivar organización desde blueprint
 **Épica:** Organización, marcas y sucursales · **Prioridad:** Media
 
-**Como** superadministrador, **quiero** suspender o reactivar una organización vinculada a una cuenta, **para** administrar el servicio sin borrar sus movimientos.
+**Como** Blueprint Admin, **quiero** suspender o reactivar una organización vinculada a una cuenta, **para** administrar el servicio sin borrar sus movimientos.
 
 **Criterios de aceptación**
 
 CA-01 — Suspender el acceso de una organización
 
-Dado que la cuenta de la plataforma está vinculada claramente a la organización A,
+Dado que la cuenta de la blueprint está vinculada claramente a la organización A,
 
-Cuando el Superadministrador confirma la suspensión,
+Cuando el Blueprint Admin confirma la suspensión,
 
 Entonces el sistema registra el cambio en la bitácora. Las sesiones nuevas y las que ya estaban abiertas pierden acceso para operar en la organización A. Las demás organizaciones y el historial quedan intactos.
 
@@ -753,7 +989,7 @@ CA-02 — Reactivar el acceso de una organización
 
 Dado que la cuenta de la organización está suspendida,
 
-Cuando un Superadministrador autorizado confirma la reactivación,
+Cuando un Blueprint Admin autorizado confirma la reactivación,
 
 Entonces las personas recuperan solo el acceso de sus asignaciones vigentes. Las ventas, las existencias y los turnos conservan su historial.
 
@@ -761,7 +997,7 @@ CA-03 — Detener la suspensión si la organización no está identificada
 
 Dado que la cuenta no está vinculada claramente a una organización,
 
-Cuando el Superadministrador intenta confirmar la suspensión,
+Cuando el Blueprint Admin intenta confirmar la suspensión,
 
 Entonces el sistema pide identificar la organización y mantiene las cuentas en su estado anterior.
 
@@ -771,7 +1007,7 @@ Entonces el sistema pide identificar la organización y mantiene las cuentas en 
 #### HU-ORG-08 · Configurar cajas de una sucursal
 **Épica:** Organización, marcas y sucursales · **Prioridad:** Alta · **Decisión abierta:** sí
 
-**Como** Propietario, **quiero** configurar las cajas de mi sucursal, **para** identificar dónde opera el personal y consultar por separado sus turnos y movimientos.
+**Como** Organization Owner, **quiero** configurar las cajas de mi sucursal, **para** identificar dónde opera el personal y consultar por separado sus turnos y movimientos.
 
 **Criterios de aceptación**
 
@@ -779,7 +1015,7 @@ CA-01 — Registrar dos cajas en un local
 
 Dado que la sucursal está habilitada,
 
-Cuando el Propietario autorizado registra dos cajas,
+Cuando el Organization Owner autorizado registra dos cajas,
 
 Entonces el sistema identifica cada caja por separado y permite consultar sus turnos, asignaciones y movimientos.
 
@@ -787,7 +1023,7 @@ CA-02 — Impedir la baja de una caja con turno abierto
 
 Dado que la caja tiene un turno abierto,
 
-Cuando el Propietario solicita desactivarla,
+Cuando el Organization Owner solicita desactivarla,
 
 Entonces el sistema rechaza la baja y conserva la caja, su turno y sus movimientos.
 
@@ -805,13 +1041,13 @@ Entonces el sistema deniega el acceso a esa caja.
 #### HU-ORG-09 · Configurar políticas comerciales por marca o sucursal
 **Épica:** Organización, marcas y sucursales · **Prioridad:** Media · **Decisión abierta:** sí
 
-**Como** Propietario, **quiero** definir políticas comerciales con un ámbito explícito de marca o sucursal, **para** que cada operación aplique la regla vigente de su establecimiento.
+**Como** Organization Owner, **quiero** definir políticas comerciales con un ámbito explícito de marca o sucursal, **para** que cada operación aplique la regla vigente de su establecimiento.
 
 **Criterios de aceptación**
 
 CA-01 — Aplicar un cambio solo a operaciones nuevas de la marca
 
-Dado que el Propietario dispone de un nuevo valor para un parámetro de la marca A y ya hay operaciones registradas con el valor anterior,
+Dado que el Organization Owner dispone de un nuevo valor para un parámetro de la marca A y ya hay operaciones registradas con el valor anterior,
 
 Cuando guarda el cambio y después se registra una operación nueva,
 
@@ -819,7 +1055,7 @@ Entonces la nueva operación de la marca A usa el valor vigente. La marca B cons
 
 CA-02 — Denegar cambios y aprobaciones fuera de la delegación
 
-Dado que un Administrador General solo tiene permiso para editar un parámetro comercial concreto,
+Dado que un Brand Admin solo tiene permiso para editar un parámetro comercial concreto,
 
 Cuando intenta modificar otro parámetro o aprobar una excepción sin autorización,
 
@@ -831,13 +1067,13 @@ Entonces el sistema rechaza la acción que excede su permiso.
 #### HU-ORG-10 · Revisar y cambiar responsable de sucursal
 **Épica:** Organización, marcas y sucursales · **Prioridad:** Media · **Decisión abierta:** sí
 
-**Como** Propietario, **quiero** cambiar el administrador responsable de un local, **para** mantener una responsabilidad operativa clara.
+**Como** Organization Owner, **quiero** cambiar el administrador responsable de un local, **para** mantener una responsabilidad operativa clara.
 
 **Criterios de aceptación**
 
 CA-01 — Cambiar al responsable de una sucursal
 
-Dado que el Propietario puede reasignar la sucursal A y la persona candidata cumple las condiciones,
+Dado que el Organization Owner puede reasignar la sucursal A y la persona candidata cumple las condiciones,
 
 Cuando confirma el cambio de responsable,
 
@@ -857,13 +1093,13 @@ Entonces el sistema bloquea el acceso retirado y conserva sus otras asignaciones
 #### HU-ORG-11 · Administración delegada: crear sucursal con permiso excepcional
 **Épica:** Organización, marcas y sucursales · **Prioridad:** Baja · **Decisión abierta:** sí
 
-**Como** Administrador General, **quiero** solicitar crear una sucursal usando delegación autorizada, **para** ampliar la operación de la marca sin exceder mis facultades.
+**Como** Brand Admin, **quiero** solicitar crear una sucursal usando delegación autorizada, **para** ampliar la operación de la marca sin exceder mis facultades.
 
 **Criterios de aceptación**
 
 CA-01 — Crear una sucursal con una delegación vigente
 
-Dado que el Administrador General tiene una delegación vigente para la marca A y el contribuyente pertenece a su organización,
+Dado que el Brand Admin tiene una delegación vigente para la marca A y el contribuyente pertenece a su organización,
 
 Cuando registra una sucursal dentro del ámbito autorizado,
 
@@ -873,13 +1109,13 @@ CA-02 — Rechazar un alta con una delegación que no autoriza la acción
 
 Dado que la delegación venció, fue revocada o corresponde a otra acción o a otro ámbito,
 
-Cuando el Administrador General intenta crear la sucursal,
+Cuando el Brand Admin intenta crear la sucursal,
 
 Entonces el sistema rechaza el alta sin crear una sucursal ni otros registros.
 
 CA-03 — Consultar el historial de una delegación
 
-Dado que el Propietario concedió o revocó una delegación,
+Dado que el Organization Owner concedió o revocó una delegación,
 
 Cuando consulta su historial,
 
@@ -888,16 +1124,16 @@ Entonces la bitácora muestra quién la concedió, quién la recibió, qué acci
 **Bloqueada por:** HU-ORG-03, HU-USR-02
 **Relacionada con:** HU-ORG-12, HU-ORG-13, HU-USR-06
 
-#### HU-ORG-12 · Configuración comercial delegada del Administrador General
+#### HU-ORG-12 · Configuración comercial delegada del Brand Admin
 **Épica:** Organización, marcas y sucursales · **Prioridad:** Baja · **Decisión abierta:** sí
 
-**Como** Administrador General, **quiero** modificar parámetros comerciales delegados, **para** atender necesidades de la marca sin asumir permisos de propietario.
+**Como** Brand Admin, **quiero** modificar parámetros comerciales delegados, **para** atender necesidades de la marca sin asumir permisos de Organization Owner.
 
 **Criterios de aceptación**
 
 CA-01 — Editar un parámetro delegado
 
-Dado que el Administrador General tiene una delegación vigente para un parámetro comercial de la marca A,
+Dado que el Brand Admin tiene una delegación vigente para un parámetro comercial de la marca A,
 
 Cuando guarda un nuevo valor para ese parámetro,
 
@@ -905,9 +1141,9 @@ Entonces el sistema cambia el valor solo en el ámbito autorizado y registra qu�
 
 CA-02 — Rechazar un cambio con una delegación revocada
 
-Dado que el Propietario revocó la delegación comercial,
+Dado que el Organization Owner revocó la delegación comercial,
 
-Cuando el Administrador General intenta guardar el cambio,
+Cuando el Brand Admin intenta guardar el cambio,
 
 Entonces el sistema rechaza la edición y conserva el valor anterior.
 
@@ -915,7 +1151,7 @@ CA-03 — Rechazar un cambio fuera de la delegación
 
 Dado que la delegación comercial no cubre el cambio de titularidad, RUT u otro parámetro que se intenta editar,
 
-Cuando el Administrador General intenta guardar el cambio,
+Cuando el Brand Admin intenta guardar el cambio,
 
 Entonces el sistema rechaza la edición y conserva los datos registrados.
 
@@ -925,21 +1161,21 @@ Entonces el sistema rechaza la edición y conserva los datos registrados.
 #### HU-ORG-13 · Crear una marca mediante delegación específica
 **Épica:** Organización, marcas y sucursales · **Prioridad:** Baja · **Decisión abierta:** sí
 
-**Como** Administrador General, **quiero** crear una marca cuando el Propietario me delegue expresamente esa acción, **para** organizar negocios bajo la organización autorizada.
+**Como** Brand Admin, **quiero** crear una marca cuando el Organization Owner me delegue expresamente esa acción, **para** organizar negocios bajo la organización autorizada.
 
 **Criterios de aceptación**
 
 CA-01 — Crear una marca con permiso delegado
 
-Dado que el Propietario autorizó expresamente al Administrador General a crear marcas en la organización A y el permiso sigue vigente,
+Dado que el Organization Owner autorizó expresamente al Brand Admin a crear marcas en la organización A y el permiso sigue vigente,
 
-Cuando el Administrador General registra una marca en esa organización,
+Cuando el Brand Admin registra una marca en esa organización,
 
 Entonces la marca queda vinculada a la organización A y la bitácora identifica el permiso utilizado.
 
 CA-02 — Intentar crear una marca sin autorización vigente
 
-Dado que el Administrador General carece de una delegación vigente para esa organización o solo tiene permiso de consulta,
+Dado que el Brand Admin carece de una delegación vigente para esa organización o solo tiene permiso de consulta,
 
 Cuando intenta crear una marca,
 
@@ -951,7 +1187,7 @@ Entonces el sistema rechaza el alta sin crear registros ni ampliar permisos lega
 #### HU-ORG-14 · Configurar bodegas de una sucursal
 **Épica:** Organización, marcas y sucursales · **Prioridad:** Alta
 
-**Como** Propietario, **quiero** configurar las bodegas de mi sucursal, **para** identificar las ubicaciones donde el personal controla existencias.
+**Como** Organization Owner, **quiero** configurar las bodegas de mi sucursal, **para** identificar las ubicaciones donde el personal controla existencias.
 
 **Criterios de aceptación**
 
@@ -959,7 +1195,7 @@ CA-01 — Registrar una bodega en una sucursal
 
 Dado que la sucursal está habilitada,
 
-Cuando el Propietario autorizado registra una bodega,
+Cuando el Organization Owner autorizado registra una bodega,
 
 Entonces el sistema vincula la bodega a la sucursal con un identificador propio. Sus asignaciones y movimientos se distinguen de los de otras ubicaciones.
 
@@ -981,7 +1217,7 @@ Que cada persona reciba solo las asignaciones y tareas que le corresponden, con 
 | ID | Historia | Prioridad | Decisión abierta |
 |---|---|---|---|
 | HU-USR-01 | Registrar e invitar a un trabajador | Alta | Sí |
-| HU-USR-02 | Asignar Administrador General por persona y marca | Alta | No |
+| HU-USR-02 | Asignar Brand Admin por persona y marca | Alta | No |
 | HU-USR-03 | Asignar Admin. de Sucursal y colaboradores a locales | Alta | No |
 | HU-USR-04 | Editar una asignación individual | Alta | No |
 | HU-USR-05 | Usuario con dos funciones operativas | Media | No |
@@ -1034,24 +1270,24 @@ Entonces el sistema rechaza la concesión.
 **Bloqueada por:** HU-ACC-08
 **Relacionada con:** HU-ACC-07, HU-USR-02, HU-USR-03
 
-#### HU-USR-02 · Asignar Administrador General por persona y marca
+#### HU-USR-02 · Asignar Brand Admin por persona y marca
 **Épica:** Equipo, roles y asignaciones · **Prioridad:** Alta
 
-**Como** Propietario, **quiero** asignar administradores generales a marcas concretas, **para** separar las responsabilidades entre gestores.
+**Como** Organization Owner, **quiero** asignar administradores generales a marcas concretas, **para** separar las responsabilidades entre gestores.
 
 **Criterios de aceptación**
 
 CA-01 — Separar la administración de dos marcas
 
-Dado que las marcas A y B pertenecen al Propietario,
+Dado que las marcas A y B pertenecen al Organization Owner,
 
-Cuando asigna un Administrador General distinto a cada marca,
+Cuando asigna un Brand Admin distinto a cada marca,
 
 Entonces cada administrador puede gestionar los registros permitidos de su marca y no puede acceder a la otra.
 
 CA-02 — Verificar el acceso a una marca nueva
 
-Dado que el Propietario creó la marca C,
+Dado que el Organization Owner creó la marca C,
 
 Cuando los Administradores Generales consultan las marcas que pueden administrar,
 
@@ -1059,15 +1295,15 @@ Entonces la marca C solo está disponible para quien recibió una asignación ex
 
 CA-03 — Conservar el acceso a la otra marca tras una revocación
 
-Dado que el Propietario retiró la asignación para la marca A,
+Dado que el Organization Owner retiró la asignación para la marca A,
 
 Cuando los Administradores Generales consultan sus marcas autorizadas,
 
 Entonces el acceso retirado a la marca A deja de estar disponible y la asignación para la marca B queda intacta.
 
-CA-04 — Impedir que un Administrador General conceda su propio rol
+CA-04 — Impedir que un Brand Admin conceda su propio rol
 
-Dado que un Administrador General intenta asignar ese mismo rol a otra persona,
+Dado que un Brand Admin intenta asignar ese mismo rol a otra persona,
 
 Cuando envía la solicitud de asignación,
 
@@ -1079,21 +1315,21 @@ Entonces el sistema rechaza la solicitud y mantiene las asignaciones existentes.
 #### HU-USR-03 · Asignar Admin. de Sucursal y colaboradores a locales
 **Épica:** Equipo, roles y asignaciones · **Prioridad:** Alta
 
-**Como** Propietario, **quiero** asignar trabajadores y responsables a sucursales específicas, **para** evitar que un cargo conceda acceso a locales ajenos.
+**Como** Organization Owner, **quiero** asignar trabajadores y responsables a sucursales específicas, **para** evitar que un cargo conceda acceso a locales ajenos.
 
 **Criterios de aceptación**
 
-CA-01 — Consultar los recursos asignados al Cajero
+CA-01 — Consultar los recursos asignados al Sales Operator
 
-Dado que un gestor autorizado asignó al Cajero a la sucursal A, con una caja y un turno específicos,
+Dado que un gestor autorizado asignó al Sales Operator a la sucursal A, con una caja y un turno específicos,
 
-Cuando el Cajero inicia sesión y consulta sus recursos,
+Cuando el Sales Operator inicia sesión y consulta sus recursos,
 
 Entonces el sistema permite acceder a los recursos de la sucursal A que figuran en su asignación y bloquea los demás, incluso los del mismo local o los de otra marca.
 
 CA-02 — Bloquear movimientos en una bodega no asignada
 
-Dado que el Encargado de Inventario está asignado a una bodega concreta,
+Dado que el Inventory Operator está asignado a una bodega concreta,
 
 Cuando intenta registrar un movimiento en otra bodega,
 
@@ -1105,7 +1341,7 @@ Entonces el sistema rechaza el movimiento y conserva las existencias.
 #### HU-USR-04 · Editar una asignación individual
 **Épica:** Equipo, roles y asignaciones · **Prioridad:** Alta
 
-**Como** Propietario o gestor autorizado, **quiero** editar el rol o alcance de una asignación concreta, **para** corregir el acceso sin alterar otras funciones de la persona.
+**Como** Organization Owner o gestor autorizado, **quiero** editar el rol o alcance de una asignación concreta, **para** corregir el acceso sin alterar otras funciones de la persona.
 
 **Criterios de aceptación**
 
@@ -1131,7 +1367,7 @@ Entonces el sistema rechaza el cambio y todas las asignaciones conservan sus dat
 #### HU-USR-05 · Usuario con dos funciones operativas
 **Épica:** Equipo, roles y asignaciones · **Prioridad:** Media
 
-**Como** Propietario, **quiero** asignar más de una función a una persona, **para** evitar duplicar identidades y mantener separados los permisos.
+**Como** Organization Owner, **quiero** asignar más de una función a una persona, **para** evitar duplicar identidades y mantener separados los permisos.
 
 **Criterios de aceptación**
 
@@ -1139,7 +1375,7 @@ CA-01 — Asignar dos funciones a la misma persona
 
 Dado que el trabajador ya tiene una cuenta registrada,
 
-Cuando el Propietario le asigna Cajero en la sucursal A y Encargado de Inventario en la sucursal B,
+Cuando el Organization Owner le asigna Sales Operator en la sucursal A y Inventory Operator en la sucursal B,
 
 Entonces el sistema registra dos asignaciones para la misma identidad, cada una con su rol y su sucursal.
 
@@ -1191,13 +1427,13 @@ Entonces el sistema comprueba quién hizo la solicitud, qué acción pidió y so
 #### HU-USR-07 · Asignar tareas y seguimiento del personal de sucursal
 **Épica:** Equipo, roles y asignaciones · **Prioridad:** Media · **Decisión abierta:** sí
 
-**Como** Administrador de Sucursal, **quiero** asignar tareas al personal de mi sucursal, **para** coordinar responsabilidades y seguir su avance.
+**Como** Branch Admin, **quiero** asignar tareas al personal de mi sucursal, **para** coordinar responsabilidades y seguir su avance.
 
 **Criterios de aceptación**
 
 CA-01 — Asignar una tarea con vencimiento
 
-Dado que el Administrador de Sucursal coordina a un trabajador de su local,
+Dado que el Branch Admin coordina a un trabajador de su local,
 
 Cuando le asigna una tarea con fecha de vencimiento,
 
@@ -1233,7 +1469,7 @@ Entonces el sistema rechaza la asignación.
 #### HU-USR-08 · Consultar y coordinar turnos operativos del equipo
 **Épica:** Equipo, roles y asignaciones · **Prioridad:** Media · **Decisión abierta:** sí
 
-**Como** Administrador de Sucursal, **quiero** coordinar turnos de trabajadores y cajas, **para** saber quién está a cargo durante cada jornada.
+**Como** Branch Admin, **quiero** coordinar turnos de trabajadores y cajas, **para** saber quién está a cargo durante cada jornada.
 
 **Criterios de aceptación**
 
@@ -1267,7 +1503,7 @@ Entonces el sistema deniega la asignación y deja la planificación sin cambios.
 #### HU-USR-09 · Consultar historial de acciones y delegaciones
 **Épica:** Equipo, roles y asignaciones · **Prioridad:** Media
 
-**Como** Propietario, **quiero** consultar los cambios de asignaciones y delegaciones, **para** identificar responsables y antecedentes de acceso.
+**Como** Organization Owner, **quiero** consultar los cambios de asignaciones y delegaciones, **para** identificar responsables y antecedentes de acceso.
 
 **Criterios de aceptación**
 
@@ -1275,7 +1511,7 @@ CA-01 — Consultar la concesión y la revocación de un permiso
 
 Dado que primero se concedió y después se revocó una facultad,
 
-Cuando el Propietario abre la bitácora,
+Cuando el Organization Owner abre la bitácora,
 
 Entonces puede ver ambos registros con la persona, la fecha, la acción y el ámbito.
 
@@ -1301,7 +1537,7 @@ Entonces la ficha no permite eliminar esos eventos.
 #### HU-USR-10 · Revocar una asignación concreta
 **Épica:** Equipo, roles y asignaciones · **Prioridad:** Alta
 
-**Como** Propietario o gestor autorizado, **quiero** revocar una asignación específica, **para** retirar ese acceso sin afectar las otras funciones de la persona.
+**Como** Organization Owner o gestor autorizado, **quiero** revocar una asignación específica, **para** retirar ese acceso sin afectar las otras funciones de la persona.
 
 **Criterios de aceptación**
 
@@ -1327,7 +1563,7 @@ Entonces el historial conserva una sola revocación y las demás asignaciones co
 #### HU-USR-11 · Desactivar una persona sin borrar su historial
 **Épica:** Equipo, roles y asignaciones · **Prioridad:** Media
 
-**Como** Propietario o gestor con facultad expresa, **quiero** desactivar a una persona, **para** bloquear todas sus funciones conservando las operaciones históricas.
+**Como** Organization Owner o gestor con facultad expresa, **quiero** desactivar a una persona, **para** bloquear todas sus funciones conservando las operaciones históricas.
 
 **Criterios de aceptación**
 
@@ -1378,7 +1614,7 @@ Que el stock sea confiable por sucursal, con trazabilidad de conteos, lotes, aju
 #### HU-INV-01 · Consultar inventario de sucursal
 **Épica:** Catálogo, inventario y traslados · **Prioridad:** Alta
 
-**Como** Encargado de Inventario, **quiero** consultar las existencias de una sucursal, **para** conocer el stock realmente disponible en ese local.
+**Como** Inventory Operator, **quiero** consultar las existencias de una sucursal, **para** conocer el stock realmente disponible en ese local.
 
 **Criterios de aceptación**
 
@@ -1386,7 +1622,7 @@ CA-01 — Consultar existencias de un local
 
 Dado que de un mismo artículo hay 12 unidades físicas y 3 comprometidas en la sucursal A, y 20 unidades físicas en la sucursal B,
 
-Cuando el Encargado de Inventario consulta el artículo en la sucursal A,
+Cuando el Inventory Operator consulta el artículo en la sucursal A,
 
 Entonces la ficha identifica la sucursal A y muestra 12 unidades físicas, 3 comprometidas y 9 disponibles.
 
@@ -1412,7 +1648,7 @@ Entonces el sistema rechaza el ajuste y conserva las cantidades y los movimiento
 #### HU-INV-02 · Buscar producto por código de barras local
 **Épica:** Catálogo, inventario y traslados · **Prioridad:** Alta
 
-**Como** Encargado de Inventario, **quiero** identificar un producto por código o nombre, **para** consultar su ficha y decidir si debo incorporarlo a mi sucursal.
+**Como** Inventory Operator, **quiero** identificar un producto por código o nombre, **para** consultar su ficha y decidir si debo incorporarlo a mi sucursal.
 
 **Criterios de aceptación**
 
@@ -1420,7 +1656,7 @@ CA-01 — Abrir una ficha existente desde su código
 
 Dado que el producto y su código existen en el catálogo, pero la sucursal activa no tiene unidades,
 
-Cuando el Encargado de Inventario escanea el código o lo escribe,
+Cuando el Inventory Operator escanea el código o lo escribe,
 
 Entonces el sistema abre la ficha existente y muestra cero unidades disponibles en la sucursal. No crea otra ficha ni deduce el precio a partir del código.
 
@@ -1438,13 +1674,13 @@ Entonces el sistema indica que no encontró coincidencias y también permite bus
 #### HU-INV-03 · Registro asistido de producto nuevo
 **Épica:** Catálogo, inventario y traslados · **Prioridad:** Alta · **Decisión abierta:** sí
 
-**Como** Encargado de Inventario autorizado, **quiero** registrar un producto nuevo con datos verificables, **para** incorporarlo al catálogo sin duplicarlo ni alterar precios fuera de mis facultades.
+**Como** Inventory Operator autorizado, **quiero** registrar un producto nuevo con datos verificables, **para** incorporarlo al catálogo sin duplicarlo ni alterar precios fuera de mis facultades.
 
 **Criterios de aceptación**
 
 CA-01 — Revisar sugerencias para una ficha nueva
 
-Dado que el Encargado de Inventario puede registrar productos y el código aún no existe en el catálogo de su ámbito,
+Dado que el Inventory Operator puede registrar productos y el código aún no existe en el catálogo de su ámbito,
 
 Cuando consulta la fuente configurada,
 
@@ -1454,7 +1690,7 @@ CA-02 — Completar la ficha sin datos externos
 
 Dado que la fuente no responde, no identifica el artículo o el producto no tiene código,
 
-Cuando el Encargado de Inventario completa los datos a mano,
+Cuando el Inventory Operator completa los datos a mano,
 
 Entonces puede registrar una sola ficha dentro de sus permisos. El precio solo se guarda si tiene permiso para editarlo.
 
@@ -1462,7 +1698,7 @@ CA-03 — Evitar una ficha duplicada
 
 Dado que otra persona ya registró un producto con el mismo identificador,
 
-Cuando el Encargado de Inventario confirma el alta,
+Cuando el Inventory Operator confirma el alta,
 
 Entonces el sistema abre o señala la ficha existente sin duplicarla.
 
@@ -1472,7 +1708,7 @@ Entonces el sistema abre o señala la ficha existente sin duplicarla.
 #### HU-INV-04 · Incorporar producto existente a otra sucursal
 **Épica:** Catálogo, inventario y traslados · **Prioridad:** Alta
 
-**Como** Encargado de Inventario autorizado, **quiero** habilitar en mi sucursal una ficha existente del catálogo, **para** operar con el mismo producto y su stock local.
+**Como** Inventory Operator autorizado, **quiero** habilitar en mi sucursal una ficha existente del catálogo, **para** operar con el mismo producto y su stock local.
 
 **Criterios de aceptación**
 
@@ -1498,13 +1734,13 @@ Entonces el sistema conserva una sola ficha vinculada y no registra un movimient
 #### HU-INV-05 · Conteo físico sin diferencia
 **Épica:** Catálogo, inventario y traslados · **Prioridad:** Alta
 
-**Como** Encargado de Inventario, **quiero** registrar un conteo físico que coincide con el sistema, **para** dejar evidencia de la revisión sin ajustar existencias.
+**Como** Inventory Operator, **quiero** registrar un conteo físico que coincide con el sistema, **para** dejar evidencia de la revisión sin ajustar existencias.
 
 **Criterios de aceptación**
 
 CA-01 — Registrar un conteo que coincide
 
-Dado que el sistema registra 8 unidades en la ubicación y el Encargado de Inventario cuenta 8,
+Dado que el sistema registra 8 unidades en la ubicación y el Inventory Operator cuenta 8,
 
 Cuando el encargado confirma el conteo,
 
@@ -1514,7 +1750,7 @@ CA-02 — Consultar otra bodega tras el conteo
 
 Dado que el mismo producto existe en otra bodega distinta de la que se contó,
 
-Cuando el Encargado de Inventario consulta el historial de movimientos de esa otra bodega,
+Cuando el Inventory Operator consulta el historial de movimientos de esa otra bodega,
 
 Entonces no aparecen conteos ni ajustes atribuidos a esa bodega por la operación anterior.
 
@@ -1524,13 +1760,13 @@ Entonces no aparecen conteos ni ajustes atribuidos a esa bodega por la operació
 #### HU-INV-06 · Registrar diferencia y solicitar ajuste
 **Épica:** Catálogo, inventario y traslados · **Prioridad:** Alta
 
-**Como** Encargado de Inventario, **quiero** registrar una diferencia de conteo y solicitar su ajuste, **para** que un responsable la evalúe antes de cambiar existencias.
+**Como** Inventory Operator, **quiero** registrar una diferencia de conteo y solicitar su ajuste, **para** que un responsable la evalúe antes de cambiar existencias.
 
 **Criterios de aceptación**
 
 CA-01 — Solicitar un ajuste por diferencia
 
-Dado que el sistema registra 8 unidades del producto en la ubicación y el Encargado de Inventario cuenta 6,
+Dado que el sistema registra 8 unidades del producto en la ubicación y el Inventory Operator cuenta 6,
 
 Cuando el encargado solicita un ajuste,
 
@@ -1540,7 +1776,7 @@ CA-02 — Consultar un ajuste rechazado
 
 Dado que la solicitud de ajuste fue rechazada,
 
-Cuando el Encargado de Inventario consulta la solicitud y el historial del producto,
+Cuando el Inventory Operator consulta la solicitud y el historial del producto,
 
 Entonces el sistema muestra el rechazo. El historial no registra una salida por esa solicitud y la cantidad permanece igual.
 
@@ -1550,7 +1786,7 @@ Entonces el sistema muestra el rechazo. El historial no registra una salida por 
 #### HU-INV-07 · Registrar merma por daño o pérdida
 **Épica:** Catálogo, inventario y traslados · **Prioridad:** Alta · **Decisión abierta:** sí
 
-**Como** Encargado de Inventario, **quiero** registrar mermas de productos, **para** explicar pérdidas sin contabilizarlas como ventas.
+**Como** Inventory Operator, **quiero** registrar mermas de productos, **para** explicar pérdidas sin contabilizarlas como ventas.
 
 **Criterios de aceptación**
 
@@ -1566,7 +1802,7 @@ CA-02 — Rechazar una cantidad superior a la permitida
 
 Dado que la cantidad de la merma supera lo que permite la política,
 
-Cuando el Encargado de Inventario intenta confirmarla,
+Cuando el Inventory Operator intenta confirmarla,
 
 Entonces el sistema rechaza la salida y conserva la cantidad registrada.
 
@@ -1574,7 +1810,7 @@ CA-03 — Reenviar una merma ya registrada
 
 Dado que el sistema ya descontó las unidades de esa merma,
 
-Cuando el Encargado de Inventario vuelve a enviar la confirmación,
+Cuando el Inventory Operator vuelve a enviar la confirmación,
 
 Entonces el sistema conserva un solo movimiento y no vuelve a descontar las unidades.
 
@@ -1584,7 +1820,7 @@ Entonces el sistema conserva un solo movimiento y no vuelve a descontar las unid
 #### HU-INV-08 · Registro y consulta de lote y vencimiento
 **Épica:** Catálogo, inventario y traslados · **Prioridad:** Media · **Decisión abierta:** sí
 
-**Como** Encargado de Inventario, **quiero** registrar existencias por lote y vencimiento, **para** rastrear unidades y detectar productos vencidos.
+**Como** Inventory Operator, **quiero** registrar existencias por lote y vencimiento, **para** rastrear unidades y detectar productos vencidos.
 
 **Criterios de aceptación**
 
@@ -1592,7 +1828,7 @@ CA-01 — Consultar cantidades y fechas por lote
 
 Dado que el producto tiene dos lotes con fechas de vencimiento distintas y unidades sin lote,
 
-Cuando el Encargado de Inventario abre la ficha,
+Cuando el Inventory Operator abre la ficha,
 
 Entonces la ficha muestra las unidades y la fecha por lote. El total coincide con la suma de las unidades registradas, incluidas las que no tienen lote.
 
@@ -1600,7 +1836,7 @@ CA-02 — Distinguir lotes vencidos y próximos a vencer
 
 Dado que un lote ya venció y el otro vence fuera del plazo definido para alertas,
 
-Cuando el Encargado de Inventario consulta las alertas en la fecha actual,
+Cuando el Inventory Operator consulta las alertas en la fecha actual,
 
 Entonces el sistema identifica el primer lote como vencido y excluye el segundo de las alertas de próximo vencimiento.
 
@@ -1608,7 +1844,7 @@ CA-03 — Registrar una salida del lote identificado
 
 Dado que hay una regla vigente para elegir el lote del que salen las unidades,
 
-Cuando el Encargado de Inventario confirma una salida,
+Cuando el Inventory Operator confirma una salida,
 
 Entonces el sistema identifica el lote afectado y solo descuenta de ese lote las unidades confirmadas una vez.
 
@@ -1618,7 +1854,7 @@ Entonces el sistema identifica el lote afectado y solo descuenta de ese lote las
 #### HU-INV-09 · Alertas de stock bajo y vencimiento
 **Épica:** Catálogo, inventario y traslados · **Prioridad:** Media
 
-**Como** Encargado de Inventario, **quiero** recibir alertas de mínimos y vencimientos, **para** reponer y revisar productos a tiempo.
+**Como** Inventory Operator, **quiero** recibir alertas de mínimos y vencimientos, **para** reponer y revisar productos a tiempo.
 
 **Criterios de aceptación**
 
@@ -1626,7 +1862,7 @@ CA-01 — Mostrar alertas de cantidad y vencimiento
 
 Dado que el producto tiene 4 unidades frente a un mínimo de 12 y uno de sus lotes está próximo a vencer según el plazo vigente,
 
-Cuando el Encargado de Inventario consulta las alertas,
+Cuando el Inventory Operator consulta las alertas,
 
 Entonces cada alerta identifica el motivo, el producto y la sucursal. La alerta de existencias muestra las cantidades y la de vencimiento muestra la fecha.
 
@@ -1644,7 +1880,7 @@ Entonces el sistema indica que cambió a la sucursal B y muestra la ficha de ese
 #### HU-INV-10 · Solicitar transferencia entre sucursales
 **Épica:** Catálogo, inventario y traslados · **Prioridad:** Alta · **Decisión abierta:** sí
 
-**Como** Encargado de Inventario, **quiero** solicitar una transferencia entre sucursales, **para** reubicar existencias sin alterar saldos prematuramente.
+**Como** Inventory Operator, **quiero** solicitar una transferencia entre sucursales, **para** reubicar existencias sin alterar saldos prematuramente.
 
 **Criterios de aceptación**
 
@@ -1678,7 +1914,7 @@ Entonces el sistema informa la restricción de acceso y no genera un despacho ni
 #### HU-INV-11 · Despachar transferencia y mantener en tránsito
 **Épica:** Catálogo, inventario y traslados · **Prioridad:** Alta
 
-**Como** Encargado de Inventario, **quiero** confirmar el despacho de una transferencia, **para** identificar las unidades que están en tránsito.
+**Como** Inventory Operator, **quiero** confirmar el despacho de una transferencia, **para** identificar las unidades que están en tránsito.
 
 **Criterios de aceptación**
 
@@ -1686,7 +1922,7 @@ CA-01 — Dejar unidades en tránsito al despachar
 
 Dado que el origen tiene 15 unidades y el traslado de 10 está aprobado,
 
-Cuando el Encargado de Inventario confirma el despacho,
+Cuando el Inventory Operator confirma el despacho,
 
 Entonces el origen queda con 5 unidades y el traslado registra 10 en tránsito. Las existencias físicas del destino permanecen iguales.
 
@@ -1694,7 +1930,7 @@ CA-02 — Repetir un despacho ya confirmado
 
 Dado que el despacho ya está confirmado,
 
-Cuando el Encargado de Inventario vuelve a enviar la confirmación,
+Cuando el Inventory Operator vuelve a enviar la confirmación,
 
 Entonces el sistema conserva un solo despacho y mantiene las existencias del destino.
 
@@ -1702,7 +1938,7 @@ CA-03 — Rechazar un despacho sin autorización vigente
 
 Dado que la autorización de despacho dejó de estar vigente,
 
-Cuando el Encargado de Inventario intenta confirmarlo,
+Cuando el Inventory Operator intenta confirmarlo,
 
 Entonces el sistema rechaza el despacho y no aumenta las existencias del destino.
 
@@ -1712,7 +1948,7 @@ Entonces el sistema rechaza el despacho y no aumenta las existencias del destino
 #### HU-INV-12 · Recibir transferencia parcial y conciliar diferencias
 **Épica:** Catálogo, inventario y traslados · **Prioridad:** Alta · **Decisión abierta:** sí
 
-**Como** Encargado de Inventario del local de destino, **quiero** recibir parcialmente una transferencia, **para** registrar solo lo recibido y mantener pendientes las diferencias.
+**Como** Inventory Operator del local de destino, **quiero** recibir parcialmente una transferencia, **para** registrar solo lo recibido y mantener pendientes las diferencias.
 
 **Criterios de aceptación**
 
@@ -1754,7 +1990,7 @@ Entonces el historial del traslado muestra un despacho de 10 unidades y dos rece
 #### HU-INV-13 · Devolución de mercadería al proveedor
 **Épica:** Catálogo, inventario y traslados · **Prioridad:** Media
 
-**Como** Encargado de Inventario, **quiero** devolver mercadería a un proveedor, **para** ajustar existencias conservando el motivo y la referencia de compra.
+**Como** Inventory Operator, **quiero** devolver mercadería a un proveedor, **para** ajustar existencias conservando el motivo y la referencia de compra.
 
 **Criterios de aceptación**
 
@@ -1762,7 +1998,7 @@ CA-01 — Descontar mercancía al devolverla al proveedor
 
 Dado que la recepción está vinculada al proveedor, hay unidades disponibles en el lote y la devolución fue solicitada y autorizada,
 
-Cuando el Encargado de Inventario confirma la salida física,
+Cuando el Inventory Operator confirma la salida física,
 
 Entonces las existencias disminuyen una sola vez al despachar. La salida queda vinculada al proveedor, la recepción y el lote.
 
@@ -1770,7 +2006,7 @@ CA-02 — Impedir una devolución superior a la cantidad disponible
 
 Dado que la devolución al proveedor supera las unidades disponibles del lote,
 
-Cuando el Encargado de Inventario intenta registrarla,
+Cuando el Inventory Operator intenta registrarla,
 
 Entonces el sistema rechaza la cantidad excedente.
 
@@ -1788,13 +2024,13 @@ Entonces el sistema no confirma ese crédito.
 #### HU-INV-14 · Encargado consulta indicadores logísticos de su ámbito
 **Épica:** Catálogo, inventario y traslados · **Prioridad:** Media · **Decisión abierta:** sí
 
-**Como** Encargado de Inventario autorizado a consultar indicadores, **quiero** ver existencias, vencimientos y movimientos de mi ámbito, **para** identificar necesidades de reposición y diferencias.
+**Como** Inventory Operator autorizado a consultar indicadores, **quiero** ver existencias, vencimientos y movimientos de mi ámbito, **para** identificar necesidades de reposición y diferencias.
 
 **Criterios de aceptación**
 
 CA-01 — Consultar indicadores de inventario autorizados
 
-Dado que el Encargado de Inventario tiene permiso limitado para consultar indicadores de la sucursal A y esa sucursal registra movimientos y vencimientos,
+Dado que el Inventory Operator tiene permiso limitado para consultar indicadores de la sucursal A y esa sucursal registra movimientos y vencimientos,
 
 Cuando consulta los indicadores de la sucursal A,
 
@@ -1814,7 +2050,7 @@ Entonces el sistema deniega el acceso a esos datos y no muestra los costos, los 
 #### HU-INV-15 · Recepción con discrepancias ligada a orden y lote
 **Épica:** Catálogo, inventario y traslados · **Prioridad:** Media · **Decisión abierta:** sí
 
-**Como** Encargado de Inventario, **quiero** registrar discrepancias y lotes durante una recepción, **para** aceptar existencias reales y dejar evidencia de diferencias.
+**Como** Inventory Operator, **quiero** registrar discrepancias y lotes durante una recepción, **para** aceptar existencias reales y dejar evidencia de diferencias.
 
 **Criterios de aceptación**
 
@@ -1822,7 +2058,7 @@ CA-01 — Recibir seis unidades de un lote identificado
 
 Dado que la orden pide 10 unidades en una línea y llegan 6 aptas de un lote identificado,
 
-Cuando el Encargado de Inventario confirma la primera recepción,
+Cuando el Inventory Operator confirma la primera recepción,
 
 Entonces se suman 6 unidades al lote y quedan 4 pendientes. La recepción identifica la línea, el proveedor, la fecha, el lote y la persona responsable.
 
@@ -1830,7 +2066,7 @@ CA-02 — Completar una recepción con las unidades pendientes
 
 Dado que las 4 unidades restantes llegaron,
 
-Cuando el Encargado de Inventario confirma la segunda recepción,
+Cuando el Inventory Operator confirma la segunda recepción,
 
 Entonces la línea queda sin unidades pendientes. El historial conserva las dos recepciones y el sistema no vuelve a sumar las primeras 6.
 
@@ -1838,7 +2074,7 @@ CA-03 — Cancelar una recepción en borrador
 
 Dado que la recepción todavía no se confirmó,
 
-Cuando el Encargado de Inventario cancela el borrador,
+Cuando el Inventory Operator cancela el borrador,
 
 Entonces las existencias y las cantidades recibidas de la orden mantienen los valores anteriores.
 
@@ -1848,7 +2084,7 @@ Entonces las existencias y las cantidades recibidas de la orden mantienen los va
 #### HU-INV-16 · Conteo y ajuste por ubicación autorizada
 **Épica:** Catálogo, inventario y traslados · **Prioridad:** Media
 
-**Como** Encargado de Inventario, **quiero** contar y ajustar stock de ubicaciones asignadas, **para** mantener existencias precisas por bodega.
+**Como** Inventory Operator, **quiero** contar y ajustar stock de ubicaciones asignadas, **para** mantener existencias precisas por bodega.
 
 **Criterios de aceptación**
 
@@ -1856,7 +2092,7 @@ CA-01 — Ajustar solo la bodega aprobada
 
 Dado que dos bodegas tienen el mismo producto y la aprobación permite ajustarlo solo en la primera,
 
-Cuando el Encargado de Inventario confirma el ajuste,
+Cuando el Inventory Operator confirma el ajuste,
 
 Entonces el sistema registra en la primera bodega las cantidades anterior y nueva, el motivo y quién hizo el ajuste. Las existencias de la otra bodega permanecen iguales.
 
@@ -1864,7 +2100,7 @@ CA-02 — Rechazar una aprobación para otro producto o bodega
 
 Dado que la aprobación corresponde a otro producto o a otra bodega,
 
-Cuando el Encargado de Inventario intenta confirmar el ajuste,
+Cuando el Inventory Operator intenta confirmar el ajuste,
 
 Entonces el sistema lo rechaza sin cambiar las existencias ni consumir la aprobación.
 
@@ -1872,7 +2108,7 @@ CA-03 — Rechazar un saldo negativo fuera de la política
 
 Dado que el ajuste dejaría una cantidad negativa que la política no admite,
 
-Cuando el Encargado de Inventario intenta confirmarlo,
+Cuando el Inventory Operator intenta confirmarlo,
 
 Entonces el sistema rechaza el cambio, conserva las existencias y no consume una aprobación ajena.
 
@@ -1882,13 +2118,13 @@ Entonces el sistema rechaza el cambio, conserva las existencias y no consume una
 #### HU-INV-17 · Producto ya registrado: abrir ficha y recepcionar unidades
 **Épica:** Catálogo, inventario y traslados · **Prioridad:** Media
 
-**Como** Encargado de Inventario / bodega, **quiero** abrir una ficha existente y registrar su recepción, **para** evitar productos duplicados al ingresar mercadería.
+**Como** Inventory Operator, **quiero** abrir una ficha existente y registrar su recepción, **para** evitar productos duplicados al ingresar mercadería.
 
 **Criterios de aceptación**
 
 CA-01 — Recibir contra una orden con una ficha existente
 
-Dado que el Encargado de Inventario abrió la ficha por su código. El local cuenta con 8 unidades y la orden tiene 24 unidades pendientes,
+Dado que el Inventory Operator abrió la ficha por su código. El local cuenta con 8 unidades y la orden tiene 24 unidades pendientes,
 
 Cuando el Encargado confirma la recepción de 5 unidades contra la orden,
 
@@ -1908,7 +2144,7 @@ Entonces el local conserva las 8 unidades originales y las existencias de los de
 #### HU-INV-18 · Ejecutar un ajuste de inventario aprobado
 **Épica:** Catálogo, inventario y traslados · **Prioridad:** Media
 
-**Como** Encargado de Inventario autorizado, **quiero** aplicar una aprobación al conteo que la originó, **para** corregir existencias una sola vez.
+**Como** Inventory Operator autorizado, **quiero** aplicar una aprobación al conteo que la originó, **para** corregir existencias una sola vez.
 
 **Criterios de aceptación**
 
@@ -1916,7 +2152,7 @@ CA-01 — Aplicar un ajuste con autorización vigente
 
 Dado que hay 8 unidades registradas y una aprobación vigente para dejar 6 en el producto y la ubicación indicados,
 
-Cuando el Encargado de Inventario confirma el ajuste,
+Cuando el Inventory Operator confirma el ajuste,
 
 Entonces el saldo queda en 6. El sistema registra un movimiento con las cantidades anterior y nueva, el motivo y las personas responsables.
 
@@ -1924,7 +2160,7 @@ CA-02 — Reenviar un ajuste aplicado
 
 Dado que el ajuste autorizado de 8 a 6 unidades ya quedó registrado,
 
-Cuando el Encargado de Inventario reenvía la confirmación,
+Cuando el Inventory Operator reenvía la confirmación,
 
 Entonces el saldo sigue en 6 y el historial conserva un solo movimiento con las cantidades, el motivo y las personas responsables.
 
@@ -1932,7 +2168,7 @@ CA-03 — Intentar usar una autorización para otro ajuste
 
 Dado que hay 8 unidades registradas y la autorización corresponde a otro producto, ubicación o cantidad,
 
-Cuando el Encargado de Inventario intenta usarla,
+Cuando el Inventory Operator intenta usarla,
 
 Entonces el sistema rechaza el ajuste, conserva las 8 unidades y no consume la aprobación.
 
@@ -1957,13 +2193,13 @@ Que el comercio reponga existencias con órdenes, autorizaciones y recepciones t
 #### HU-COM-01 · Crear y editar proveedor
 **Épica:** Proveedores, compras y recepción · **Prioridad:** Alta · **Decisión abierta:** sí
 
-**Como** Administrador de Sucursal, **quiero** registrar y mantener proveedores, **para** organizar las compras conservando su historial.
+**Como** Branch Admin, **quiero** registrar y mantener proveedores, **para** organizar las compras conservando su historial.
 
 **Criterios de aceptación**
 
 CA-01 — Registrar un proveedor
 
-Dado que el Administrador de Sucursal tiene permiso para gestionar proveedores en su ámbito y completó los datos obligatorios,
+Dado que el Branch Admin tiene permiso para gestionar proveedores en su ámbito y completó los datos obligatorios,
 
 Cuando guarda la ficha nueva,
 
@@ -1999,7 +2235,7 @@ Entonces el proveedor deja de aparecer como opción en nuevas órdenes del ámbi
 #### HU-COM-02 · Generar propuesta de reposición desde mínimos
 **Épica:** Proveedores, compras y recepción · **Prioridad:** Media
 
-**Como** Encargado de Inventario, **quiero** obtener una propuesta de reposición por mínimos, **para** pedir solo las unidades que realmente faltan.
+**Como** Inventory Operator, **quiero** obtener una propuesta de reposición por mínimos, **para** pedir solo las unidades que realmente faltan.
 
 **Criterios de aceptación**
 
@@ -2033,7 +2269,7 @@ Entonces el sistema no crea una segunda orden.
 #### HU-COM-03 · Crear orden de compra manual
 **Épica:** Proveedores, compras y recepción · **Prioridad:** Alta
 
-**Como** Encargado de Inventario autorizado, **quiero** crear una orden de compra manual, **para** formalizar las cantidades y costos esperados.
+**Como** Inventory Operator autorizado, **quiero** crear una orden de compra manual, **para** formalizar las cantidades y costos esperados.
 
 **Criterios de aceptación**
 
@@ -2067,7 +2303,7 @@ Entonces el sistema rechaza esa línea e indica qué debe corregir.
 #### HU-COM-04 · Autorizar, rechazar o escalar compra
 **Épica:** Proveedores, compras y recepción · **Prioridad:** Media · **Decisión abierta:** sí
 
-**Como** Administrador de Sucursal, **quiero** decidir sobre compras dentro de mis facultades y escalar las restantes, **para** controlar el abastecimiento sin exceder mi alcance.
+**Como** Branch Admin, **quiero** decidir sobre compras dentro de mis facultades y escalar las restantes, **para** controlar el abastecimiento sin exceder mi alcance.
 
 **Criterios de aceptación**
 
@@ -2109,13 +2345,13 @@ Entonces el sistema la asigna a quien tiene permiso para resolverla y conserva e
 #### HU-COM-05 · Registrar recepción completa
 **Épica:** Proveedores, compras y recepción · **Prioridad:** Alta · **Decisión abierta:** sí
 
-**Como** Encargado de Inventario, **quiero** registrar la recepción de una compra, **para** incorporar a inventario solamente la mercadería recibida.
+**Como** Inventory Operator, **quiero** registrar la recepción de una compra, **para** incorporar a inventario solamente la mercadería recibida.
 
 **Criterios de aceptación**
 
 CA-01 — Confirmar la recepción completa
 
-Dado que el Encargado de Inventario autorizado recibió todas las unidades de la orden en condiciones aceptables,
+Dado que el Inventory Operator autorizado recibió todas las unidades de la orden en condiciones aceptables,
 
 Cuando confirma la recepción,
 
@@ -2135,7 +2371,7 @@ Entonces el saldo y la orden reflejan un solo movimiento de entrada.
 #### HU-COM-06 · Registrar recepción parcial y diferencias
 **Épica:** Proveedores, compras y recepción · **Prioridad:** Alta · **Decisión abierta:** sí
 
-**Como** Encargado de Inventario, **quiero** registrar recepciones parciales y diferencias, **para** mantener pendientes verificables para el proveedor.
+**Como** Inventory Operator, **quiero** registrar recepciones parciales y diferencias, **para** mantener pendientes verificables para el proveedor.
 
 **Criterios de aceptación**
 
@@ -2143,7 +2379,7 @@ CA-01 — Registrar unidades aptas, dañadas y faltantes
 
 Dado que la orden pide 10 unidades: llegaron 6 aptas, se detectaron 2 dañadas y faltan 2,
 
-Cuando el Encargado de Inventario confirma la recepción parcial,
+Cuando el Inventory Operator confirma la recepción parcial,
 
 Entonces las existencias disponibles para venta aumentan en 6 y quedan 4 unidades por resolver. El daño y el faltante quedan vinculados a la línea, al proveedor y a la incidencia.
 
@@ -2169,7 +2405,7 @@ Entonces las unidades pendientes y las existencias mantienen sus cantidades sin 
 #### HU-COM-07 · Seguimiento de orden y entrega atrasada
 **Épica:** Proveedores, compras y recepción · **Prioridad:** Media
 
-**Como** Administrador de Sucursal, **quiero** consultar órdenes de compra atrasadas, **para** hacer seguimiento a las entregas pendientes.
+**Como** Branch Admin, **quiero** consultar órdenes de compra atrasadas, **para** hacer seguimiento a las entregas pendientes.
 
 **Criterios de aceptación**
 
@@ -2195,7 +2431,7 @@ Entonces el historial muestra la fecha nueva, la anterior, quién hizo el cambio
 #### HU-COM-08 · Repetir pedido anterior sin duplicar stock
 **Épica:** Proveedores, compras y recepción · **Prioridad:** Media
 
-**Como** Administrador de Sucursal, **quiero** repetir una orden anterior como nueva propuesta, **para** agilizar un pedido sin alterar su historial.
+**Como** Branch Admin, **quiero** repetir una orden anterior como nueva propuesta, **para** agilizar un pedido sin alterar su historial.
 
 **Criterios de aceptación**
 
@@ -2220,7 +2456,7 @@ Entonces el sistema identifica el producto o proveedor que debe corregir y no em
 
 ### Punto de venta y cobros
 
-Que el Cajero y el Supervisor registren ventas correctas, cobren por cualquier medio y conserven venta, pago y documento separados.
+Que el Sales Operator y el Supervisor registren ventas correctas, cobren por cualquier medio y conserven venta, pago y documento separados.
 
 | ID | Historia | Prioridad | Decisión abierta |
 |---|---|---|---|
@@ -2236,20 +2472,20 @@ Que el Cajero y el Supervisor registren ventas correctas, cobren por cualquier m
 | HU-POS-10 | Estados independientes de venta, cobro y documento | Alta | No |
 | HU-POS-11 | Consulta de historial y detalle de venta | Alta | No |
 | HU-POS-12 | Supervisor registra una venta en una caja asignada | Media | No |
-| HU-POS-13 | Cajero consulta productos y precios sin iniciar venta | Media | No |
-| HU-POS-14 | Cajero consulta ventas propias autorizadas | Media | No |
+| HU-POS-13 | Sales Operator consulta productos y precios sin iniciar venta | Media | No |
+| HU-POS-14 | Sales Operator consulta ventas propias autorizadas | Media | No |
 | HU-POS-15 | Documento de venta pendiente y seguimiento | Media | Sí |
 
 #### HU-POS-01 · Iniciar venta en caja autorizada
 **Épica:** Punto de venta y cobros · **Prioridad:** Alta
 
-**Como** Cajero, **quiero** abrir el punto de venta de mi caja autorizada, **para** atender clientes desde el turno correcto.
+**Como** Sales Operator, **quiero** abrir el punto de venta de mi caja autorizada, **para** atender clientes desde el turno correcto.
 
 **Criterios de aceptación**
 
 CA-01 — Preparar una venta con caja abierta
 
-Dado que el Cajero tiene una sucursal, un terminal y un turno autorizados y la caja está abierta,
+Dado que el Sales Operator tiene una sucursal, un terminal y un turno autorizados y la caja está abierta,
 
 Cuando abre el Punto de Venta (POS),
 
@@ -2259,15 +2495,15 @@ CA-02 — Impedir una venta con la caja cerrada o el turno inactivo
 
 Dado que la caja requerida está cerrada o el turno no está habilitado,
 
-Cuando el Cajero intenta confirmar la venta,
+Cuando el Sales Operator intenta confirmar la venta,
 
 Entonces el sistema indica qué requisito falta y no registra la operación.
 
 CA-03 — Impedir una venta en una caja ajena
 
-Dado que la caja no está asignada al Cajero,
+Dado que la caja no está asignada al Sales Operator,
 
-Cuando el Cajero intenta confirmar la venta,
+Cuando el Sales Operator intenta confirmar la venta,
 
 Entonces el sistema informa que carece de acceso a esa caja y no registra la operación.
 
@@ -2277,7 +2513,7 @@ Entonces el sistema informa que carece de acceso a esa caja y no registra la ope
 #### HU-POS-02 · Añadir productos y validar stock/precio
 **Épica:** Punto de venta y cobros · **Prioridad:** Alta · **Decisión abierta:** sí
 
-**Como** Cajero, **quiero** buscar productos y modificar cantidades en el carrito, **para** preparar una venta con precio y stock correctos.
+**Como** Sales Operator, **quiero** buscar productos y modificar cantidades en el carrito, **para** preparar una venta con precio y stock correctos.
 
 **Criterios de aceptación**
 
@@ -2285,7 +2521,7 @@ CA-01 — Añadir un producto con el precio de la sucursal
 
 Dado que el precio final por unidad es $1.500 en la sucursal A y $1.700 en la sucursal B. La sucursal A tiene al menos tres unidades,
 
-Cuando el Cajero de la sucursal A busca el artículo por nombre o código y añade dos unidades,
+Cuando el Sales Operator de la sucursal A busca el artículo por nombre o código y añade dos unidades,
 
 Entonces el carrito usa el precio de $1.500 de la sucursal A y muestra un total de $3.000. Las existencias aún no disminuyen.
 
@@ -2293,7 +2529,7 @@ CA-02 — Recalcular el total al cambiar la cantidad
 
 Dado que el carrito tiene dos unidades de $1.500 de la sucursal A por un total de $3.000 y queda al menos una unidad más disponible,
 
-Cuando el Cajero aumenta la cantidad a tres,
+Cuando el Sales Operator aumenta la cantidad a tres,
 
 Entonces el carrito mantiene el precio unitario de la sucursal A y cambia el total a $4.500 sin registrar una salida de inventario.
 
@@ -2301,21 +2537,21 @@ CA-03 — Recalcular una venta con descuento o impuestos
 
 Dado que la venta tiene un descuento autorizado o está sujeta a un tratamiento tributario vigente,
 
-Cuando el Cajero cambia la cantidad de un artículo,
+Cuando el Sales Operator cambia la cantidad de un artículo,
 
-Entonces el carrito vuelve a calcular el importe de cada línea y el total con el descuento o tratamiento tributario vigente. El Cajero ve el nuevo importe antes de cobrar.
+Entonces el carrito vuelve a calcular el importe de cada línea y el total con el descuento o tratamiento tributario vigente. El Sales Operator ve el nuevo importe antes de cobrar.
 
 CA-04 — Avisar que la cantidad supera las existencias
 
 Dado que el carrito pide más unidades de las que hay disponibles en la sucursal,
 
-Cuando el Cajero valida el carrito,
+Cuando el Sales Operator valida el carrito,
 
-Entonces el sistema identifica el artículo y muestra cuántas unidades están disponibles. El Cajero puede corregir la cantidad. HU-POS-08 describe la excepción de stock.
+Entonces el sistema identifica el artículo y muestra cuántas unidades están disponibles. El Sales Operator puede corregir la cantidad. HU-POS-08 describe la excepción de stock.
 
-CA-05 — Impedir que el Cajero cambie un precio sin permiso
+CA-05 — Impedir que el Sales Operator cambie un precio sin permiso
 
-Dado que el Cajero carece de permiso para modificar precios,
+Dado que el Sales Operator carece de permiso para modificar precios,
 
 Cuando intenta reemplazar el precio de un artículo del carrito,
 
@@ -2325,7 +2561,7 @@ CA-06 — Mostrar el importe actualizado antes de cobrar
 
 Dado que el precio del carrito difiere del que determina la política vigente para esa venta,
 
-Cuando el Cajero intenta confirmar el cobro,
+Cuando el Sales Operator intenta confirmar el cobro,
 
 Entonces el sistema muestra el importe que debe revisar y no cobra el importe desactualizado sin confirmación.
 
@@ -2335,7 +2571,7 @@ Entonces el sistema muestra el importe que debe revisar y no cobra el importe de
 #### HU-POS-03 · Venta en efectivo y cálculo de vuelto
 **Épica:** Punto de venta y cobros · **Prioridad:** Alta
 
-**Como** Cajero, **quiero** cobrar una venta en efectivo y calcular vuelto, **para** registrar venta, efectivo y descuento de stock una sola vez.
+**Como** Sales Operator, **quiero** cobrar una venta en efectivo y calcular vuelto, **para** registrar venta, efectivo y descuento de stock una sola vez.
 
 **Criterios de aceptación**
 
@@ -2343,7 +2579,7 @@ CA-01 — Cobrar en efectivo y mostrar el vuelto
 
 Dado que la venta cuesta $1.300 y el turno está habilitado,
 
-Cuando el Cajero confirma que recibió $2.000 en efectivo,
+Cuando el Sales Operator confirma que recibió $2.000 en efectivo,
 
 Entonces el sistema muestra $700 de vuelto y suma $1.300 al efectivo del turno. Registra la venta y la salida de inventario una sola vez.
 
@@ -2351,13 +2587,13 @@ CA-02 — Avisar que el efectivo no alcanza
 
 Dado que el cliente entrega $1.200 para pagar por completo una venta de $1.300,
 
-Cuando el Cajero intenta confirmar el cobro,
+Cuando el Sales Operator intenta confirmar el cobro,
 
 Entonces el sistema avisa que faltan $100 y no registra el cobro, la venta ni la salida de inventario.
 
 CA-03 — Recuperar la referencia de un cobro confirmado
 
-Dado que el cobro fue confirmado, pero el Cajero no recibió la respuesta,
+Dado que el cobro fue confirmado, pero el Sales Operator no recibió la respuesta,
 
 Cuando vuelve a enviar la misma operación,
 
@@ -2369,7 +2605,7 @@ Entonces el sistema devuelve la referencia original sin duplicar el cobro ni el 
 #### HU-POS-04 · Pago con tarjeta aprobado o rechazado
 **Épica:** Punto de venta y cobros · **Prioridad:** Alta · **Decisión abierta:** sí
 
-**Como** Cajero, **quiero** registrar el resultado de un pago con tarjeta, **para** evitar declarar cobrada una transacción rechazada.
+**Como** Sales Operator, **quiero** registrar el resultado de un pago con tarjeta, **para** evitar declarar cobrada una transacción rechazada.
 
 **Criterios de aceptación**
 
@@ -2401,7 +2637,7 @@ CA-04 — Consultar un pago aún pendiente
 
 Dado que el medio de pago todavía no confirma el resultado,
 
-Cuando el Cajero consulta la operación,
+Cuando el Sales Operator consulta la operación,
 
 Entonces el cobro aparece pendiente hasta que se compruebe su resultado.
 
@@ -2411,7 +2647,7 @@ Entonces el cobro aparece pendiente hasta que se compruebe su resultado.
 #### HU-POS-05 · Pago mixto o transferencia
 **Épica:** Punto de venta y cobros · **Prioridad:** Alta · **Decisión abierta:** sí
 
-**Como** Cajero, **quiero** combinar medios de pago en una venta, **para** cuadrar cada cobro sin confundirlo con efectivo.
+**Como** Sales Operator, **quiero** combinar medios de pago en una venta, **para** cuadrar cada cobro sin confundirlo con efectivo.
 
 **Criterios de aceptación**
 
@@ -2419,7 +2655,7 @@ CA-01 — Confirmar un pago con efectivo y transferencia
 
 Dado que una venta de $10.000 se paga con $4.000 netos en efectivo y $6.000 por un medio de transferencia habilitado,
 
-Cuando el Cajero confirma ambos pagos con la evidencia exigida para cada medio,
+Cuando el Sales Operator confirma ambos pagos con la evidencia exigida para cada medio,
 
 Entonces la venta queda pagada y muestra cuánto se recibió por cada medio. El efectivo del turno aumenta solo en $4.000.
 
@@ -2427,7 +2663,7 @@ CA-02 — Impedir el cierre con un pago incompleto o sin verificar
 
 Dado que la transferencia aún no se verificó o las cantidades confirmadas no cubren el total,
 
-Cuando el Cajero intenta marcar la venta como pagada,
+Cuando el Sales Operator intenta marcar la venta como pagada,
 
 Entonces el sistema conserva el importe y el estado registrados para cada medio y no muestra la venta como pagada.
 
@@ -2437,7 +2673,7 @@ Entonces el sistema conserva el importe y el estado registrados para cada medio 
 #### HU-POS-06 · Descuento autorizado vinculado al carrito
 **Épica:** Punto de venta y cobros · **Prioridad:** Media · **Decisión abierta:** sí
 
-**Como** Cajero, **quiero** solicitar y aplicar un descuento autorizado, **para** ofrecer excepciones sin exceder los límites de mi caja.
+**Como** Sales Operator, **quiero** solicitar y aplicar un descuento autorizado, **para** ofrecer excepciones sin exceder los límites de mi caja.
 
 **Criterios de aceptación**
 
@@ -2445,7 +2681,7 @@ CA-01 — Solicitar autorización para un descuento
 
 Dado que la política exige aprobar el descuento y el carrito está identificado,
 
-Cuando el Cajero envía la solicitud,
+Cuando el Sales Operator envía la solicitud,
 
 Entonces la persona autorizada puede revisar el ámbito, el carrito y el descuento solicitado. El carrito conserva su total anterior hasta la aprobación.
 
@@ -2453,7 +2689,7 @@ CA-02 — Aplicar un descuento aprobado al carrito original
 
 Dado que la aprobación para ese carrito está vigente y la venta conserva los datos aprobados,
 
-Cuando el Cajero confirma la venta con el descuento,
+Cuando el Sales Operator confirma la venta con el descuento,
 
 Entonces el sistema registra una sola aplicación del descuento e identifica quién lo aprobó.
 
@@ -2461,7 +2697,7 @@ CA-03 — Bloquear un descuento que ya no está autorizado
 
 Dado que el descuento fue rechazado, la aprobación venció o cambiaron los productos, las cantidades o el total aprobado,
 
-Cuando el Cajero intenta aplicar la decisión anterior,
+Cuando el Sales Operator intenta aplicar la decisión anterior,
 
 Entonces el sistema bloquea el descuento y exige una nueva validación.
 
@@ -2471,7 +2707,7 @@ Entonces el sistema bloquea el descuento y exige una nueva validación.
 #### HU-POS-07 · Venta a fiado con autorización
 **Épica:** Punto de venta y cobros · **Prioridad:** Media
 
-**Como** Cajero, **quiero** vender a fiado a un cliente autorizado, **para** registrar deuda sin confundirla con dinero cobrado.
+**Como** Sales Operator, **quiero** vender a fiado a un cliente autorizado, **para** registrar deuda sin confundirla con dinero cobrado.
 
 **Criterios de aceptación**
 
@@ -2479,7 +2715,7 @@ CA-01 — Registrar una venta a fiado dentro del límite
 
 Dado que el cliente debe $3.000, su límite es $10.000 y la compra de $5.000 cumple la política de fiado,
 
-Cuando el Cajero confirma la venta a crédito,
+Cuando el Sales Operator confirma la venta a crédito,
 
 Entonces el sistema registra la venta y un cargo en la cuenta del cliente. La deuda sube a $8.000 y la caja no recibe efectivo.
 
@@ -2487,7 +2723,7 @@ CA-02 — Impedir un fiado que no cumple las condiciones
 
 Dado que el cliente no está identificado, el importe supera el límite autorizado o la aprobación pertenece a otra venta,
 
-Cuando el Cajero intenta confirmar la venta a fiado,
+Cuando el Sales Operator intenta confirmar la venta a fiado,
 
 Entonces el sistema no registra la venta a crédito y la deuda no cambia.
 
@@ -2497,7 +2733,7 @@ Entonces el sistema no registra la venta a crédito y la deuda no cambia.
 #### HU-POS-08 · Venta con producto sin stock
 **Épica:** Punto de venta y cobros · **Prioridad:** Media · **Decisión abierta:** sí
 
-**Como** Cajero, **quiero** corregir un carrito con stock insuficiente, **para** evitar ventas de unidades inexistentes.
+**Como** Sales Operator, **quiero** corregir un carrito con stock insuficiente, **para** evitar ventas de unidades inexistentes.
 
 **Criterios de aceptación**
 
@@ -2505,7 +2741,7 @@ CA-01 — Avisar que faltan unidades al confirmar la venta
 
 Dado que el carrito pide 3 unidades, pero la sucursal solo tiene 2 disponibles y no hay una excepción autorizada,
 
-Cuando el Cajero intenta confirmar la venta,
+Cuando el Sales Operator intenta confirmar la venta,
 
 Entonces el sistema identifica el artículo, muestra las 2 unidades disponibles y conserva el carrito para corregirlo. No genera un cobro ni deja existencias negativas.
 
@@ -2515,7 +2751,7 @@ Dado que dos carritos incluyen la última unidad disponible y ninguno tiene una 
 
 Cuando los Cajeros confirman las dos ventas,
 
-Entonces solo una venta puede descontar la unidad. El otro Cajero recibe un aviso de existencias insuficientes.
+Entonces solo una venta puede descontar la unidad. El otro Sales Operator recibe un aviso de existencias insuficientes.
 
 **Bloqueada por:** HU-POS-02
 **Relacionada con:** HU-INV-01, HU-POS-09
@@ -2523,23 +2759,23 @@ Entonces solo una venta puede descontar la unidad. El otro Cajero recibe un avis
 #### HU-POS-09 · Cancelar venta pendiente o abandonar carrito
 **Épica:** Punto de venta y cobros · **Prioridad:** Alta · **Decisión abierta:** sí
 
-**Como** Cajero, **quiero** cancelar una venta aún no confirmada, **para** dejar sin efecto su preparación sin registrar movimientos comerciales.
+**Como** Sales Operator, **quiero** cancelar una venta aún no confirmada, **para** dejar sin efecto su preparación sin registrar movimientos comerciales.
 
 **Criterios de aceptación**
 
 CA-01 — Descartar un carrito sin pago
 
-Dado que el carrito no tiene cobros ni una venta confirmada y el Cajero ya recibió la advertencia de cancelación,
+Dado que el carrito no tiene cobros ni una venta confirmada y el Sales Operator ya recibió la advertencia de cancelación,
 
-Cuando el Cajero confirma que quiere descartarlo,
+Cuando el Sales Operator confirma que quiere descartarlo,
 
 Entonces el sistema elimina el carrito pendiente y permite iniciar otro. No registra una venta, anulación, documento ni deuda.
 
-CA-02 — Mantener el carrito si el Cajero decide continuar
+CA-02 — Mantener el carrito si el Sales Operator decide continuar
 
 Dado que el sistema advierte que el carrito está por descartarse,
 
-Cuando el Cajero cancela la salida,
+Cuando el Sales Operator cancela la salida,
 
 Entonces el carrito se mantiene disponible.
 
@@ -2547,7 +2783,7 @@ CA-03 — Revisar el pago antes de descartar una operación
 
 Dado que ya se inició un pago para el carrito,
 
-Cuando el Cajero intenta abandonar la operación,
+Cuando el Sales Operator intenta abandonar la operación,
 
 Entonces el sistema tramita el pago según su estado antes de presentar la operación como descartada.
 
@@ -2557,7 +2793,7 @@ Entonces el sistema tramita el pago según su estado antes de presentar la opera
 #### HU-POS-10 · Estados independientes de venta, cobro y documento
 **Épica:** Punto de venta y cobros · **Prioridad:** Alta
 
-**Como** Cajero, **quiero** distinguir el estado de la venta, del pago y del documento, **para** saber qué acción corresponde ante una incidencia sin duplicar cobros.
+**Como** Sales Operator, **quiero** distinguir el estado de la venta, del pago y del documento, **para** saber qué acción corresponde ante una incidencia sin duplicar cobros.
 
 **Criterios de aceptación**
 
@@ -2591,7 +2827,7 @@ Entonces el sistema identifica al contribuyente de la sucursal y no muestra el d
 #### HU-POS-11 · Consulta de historial y detalle de venta
 **Épica:** Punto de venta y cobros · **Prioridad:** Alta
 
-**Como** Cajero, **quiero** consultar el historial de ventas autorizado, **para** revisar operaciones y sus ajustes anteriores.
+**Como** Sales Operator, **quiero** consultar el historial de ventas autorizado, **para** revisar operaciones y sus ajustes anteriores.
 
 **Criterios de aceptación**
 
@@ -2625,7 +2861,7 @@ Entonces la consulta no cambia sus datos ni su estado.
 #### HU-POS-12 · Supervisor registra una venta en una caja asignada
 **Épica:** Punto de venta y cobros · **Prioridad:** Media
 
-**Como** Supervisor de Caja, **quiero** registrar una venta con mi propia identidad en una caja de mi ámbito, **para** atender una operación sin perder la trazabilidad.
+**Como** Cash Supervisor, **quiero** registrar una venta con mi propia identidad en una caja de mi ámbito, **para** atender una operación sin perder la trazabilidad.
 
 **Criterios de aceptación**
 
@@ -2656,42 +2892,42 @@ Entonces el sistema indica que falta autorización y no registra una venta ni un
 **Bloqueada por:** HU-POS-03
 **Relacionada con:** HU-CAJ-07, HU-CAJ-08
 
-#### HU-POS-13 · Cajero consulta productos y precios sin iniciar venta
+#### HU-POS-13 · Sales Operator consulta productos y precios sin iniciar venta
 **Épica:** Punto de venta y cobros · **Prioridad:** Media
 
-**Como** Cajero, **quiero** consultar productos y precios sin confirmar una venta, **para** informar al cliente sin mover inventario.
+**Como** Sales Operator, **quiero** consultar productos y precios sin confirmar una venta, **para** informar al cliente sin mover inventario.
 
 **Criterios de aceptación**
 
 CA-01 — Consultar precio y existencias sin abrir una venta
 
-Dado que el Cajero puede consultar productos de su sucursal,
+Dado que el Sales Operator puede consultar productos de su sucursal,
 
 Cuando busca un artículo por código o nombre sin abrir una venta,
 
-Entonces el sistema muestra la disponibilidad y el precio que el Cajero puede consultar en su local. No muestra costos fuera de su permiso ni cambia el carrito o las existencias.
+Entonces el sistema muestra la disponibilidad y el precio que el Sales Operator puede consultar en su local. No muestra costos fuera de su permiso ni cambia el carrito o las existencias.
 
-CA-02 — Buscar un producto que no está en el catálogo del Cajero
+CA-02 — Buscar un producto que no está en el catálogo del Sales Operator
 
-Dado que el producto no está en el catálogo que el Cajero tiene autorizado,
+Dado que el producto no está en el catálogo que el Sales Operator tiene autorizado,
 
-Cuando el Cajero realiza la búsqueda,
+Cuando el Sales Operator realiza la búsqueda,
 
 Entonces el sistema informa que no encontró coincidencias y no crea un producto.
 
 **Bloqueada por:** HU-INV-01
 **Relacionada con:** HU-POS-02, HU-POS-14
 
-#### HU-POS-14 · Cajero consulta ventas propias autorizadas
+#### HU-POS-14 · Sales Operator consulta ventas propias autorizadas
 **Épica:** Punto de venta y cobros · **Prioridad:** Media
 
-**Como** Cajero, **quiero** ver mis propias ventas autorizadas, **para** dar seguimiento a mis operaciones sin acceder a otras personas.
+**Como** Sales Operator, **quiero** ver mis propias ventas autorizadas, **para** dar seguimiento a mis operaciones sin acceder a otras personas.
 
 **Criterios de aceptación**
 
 CA-01 — Consultar el historial de ventas propias
 
-Dado que el Cajero tiene ventas propias y existen ventas de otras personas fuera de su alcance,
+Dado que el Sales Operator tiene ventas propias y existen ventas de otras personas fuera de su alcance,
 
 Cuando consulta su historial,
 
@@ -2699,7 +2935,7 @@ Entonces el sistema muestra solo los registros que tiene autorizados. Permite di
 
 CA-02 — Intentar consultar una venta ajena
 
-Dado que el Cajero carece de acceso a una venta de otra persona,
+Dado que el Sales Operator carece de acceso a una venta de otra persona,
 
 Cuando intenta abrir su detalle,
 
@@ -2707,7 +2943,7 @@ Entonces el sistema deniega el acceso y no muestra el registro ajeno.
 
 CA-03 — Impedir una devolución con permiso de consulta
 
-Dado que el Cajero solo tiene permiso para consultar sus ventas,
+Dado que el Sales Operator solo tiene permiso para consultar sus ventas,
 
 Cuando intenta devolver o corregir una de ellas,
 
@@ -2719,7 +2955,7 @@ Entonces el sistema deniega la modificación y conserva el estado de la operaci�
 #### HU-POS-15 · Documento de venta pendiente y seguimiento
 **Épica:** Punto de venta y cobros · **Prioridad:** Media · **Decisión abierta:** sí
 
-**Como** Cajero, **quiero** consultar y dar seguimiento a documentos de venta pendientes, **para** informar su estado y resolver incidencias sin repetir el cobro.
+**Como** Sales Operator, **quiero** consultar y dar seguimiento a documentos de venta pendientes, **para** informar su estado y resolver incidencias sin repetir el cobro.
 
 **Criterios de aceptación**
 
@@ -2727,7 +2963,7 @@ CA-01 — Dar seguimiento a un documento pendiente
 
 Dado que la venta está registrada y aún falta confirmar la emisión del documento,
 
-Cuando el Cajero consulta el documento,
+Cuando el Sales Operator consulta el documento,
 
 Entonces el sistema muestra el seguimiento vinculado a la venta. No muestra un folio oficial antes de la confirmación ni repite el cobro.
 
@@ -2767,13 +3003,13 @@ Que una venta pueda corregirse con autorización, reintegro y efecto exacto sobr
 #### HU-DEV-01 · Solicitud de devolución de venta existente
 **Épica:** Devoluciones y anulaciones · **Prioridad:** Alta
 
-**Como** Cajero, **quiero** solicitar devolución sobre una venta existente, **para** iniciar un reintegro verificable.
+**Como** Sales Operator, **quiero** solicitar devolución sobre una venta existente, **para** iniciar un reintegro verificable.
 
 **Criterios de aceptación**
 
 CA-01 — Solicitar una devolución sin ejecutarla
 
-Dado que el Cajero tiene acceso a una venta original que puede identificarse,
+Dado que el Sales Operator tiene acceso a una venta original que puede identificarse,
 
 Cuando indica las líneas o unidades que quiere devolver y envía la solicitud con un motivo,
 
@@ -2783,7 +3019,7 @@ CA-02 — Rechazar una solicitud sin una venta válida o por exceso de unidades
 
 Dado que no hay una venta original válida o la cantidad solicitada supera las unidades que se pueden devolver,
 
-Cuando el Cajero envía la solicitud,
+Cuando el Sales Operator envía la solicitud,
 
 Entonces el sistema indica qué debe corregir y no registra un reintegro.
 
@@ -2793,7 +3029,7 @@ Entonces el sistema indica qué debe corregir y no registra un reintegro.
 #### HU-DEV-02 · Aprobar, rechazar o escalar devolución
 **Épica:** Devoluciones y anulaciones · **Prioridad:** Alta · **Decisión abierta:** sí
 
-**Como** Supervisor de Caja, **quiero** revisar solicitudes de devolución y decidir las que están dentro de mis facultades, **para** controlar los reintegros y escalar las excepciones.
+**Como** Cash Supervisor, **quiero** revisar solicitudes de devolución y decidir las que están dentro de mis facultades, **para** controlar los reintegros y escalar las excepciones.
 
 **Criterios de aceptación**
 
@@ -2835,7 +3071,7 @@ Entonces el sistema rechaza la aprobación y la solicitud conserva su estado ant
 #### HU-DEV-03 · Devolución total
 **Épica:** Devoluciones y anulaciones · **Prioridad:** Alta
 
-**Como** Cajero autorizado, **quiero** registrar una devolución total aprobada, **para** reintegrar lo pagado y tratar correctamente las unidades devueltas.
+**Como** Sales Operator autorizado, **quiero** registrar una devolución total aprobada, **para** reintegrar lo pagado y tratar correctamente las unidades devueltas.
 
 **Criterios de aceptación**
 
@@ -2861,7 +3097,7 @@ Entonces puede ver el vínculo con el documento original. La emisión figura con
 #### HU-DEV-04 · Devolución parcial
 **Épica:** Devoluciones y anulaciones · **Prioridad:** Alta
 
-**Como** Cajero, **quiero** registrar una devolución parcial, **para** reembolsar solo las unidades aceptadas.
+**Como** Sales Operator, **quiero** registrar una devolución parcial, **para** reembolsar solo las unidades aceptadas.
 
 **Criterios de aceptación**
 
@@ -2895,7 +3131,7 @@ Entonces el sistema no vuelve a registrar el reintegro ni la reposición.
 #### HU-DEV-05 · Anulación diferenciada de devolución
 **Épica:** Devoluciones y anulaciones · **Prioridad:** Alta · **Decisión abierta:** sí
 
-**Como** Supervisor de Caja, **quiero** anular una venta conforme a su estado y política, **para** diferenciar anulación de devolución.
+**Como** Cash Supervisor, **quiero** anular una venta conforme a su estado y política, **para** diferenciar anulación de devolución.
 
 **Criterios de aceptación**
 
@@ -2945,7 +3181,7 @@ Entonces el sistema explica qué condición lo impide, conserva la venta y no la
 #### HU-DEV-06 · Supervisor verifica venta original y reintegro
 **Épica:** Devoluciones y anulaciones · **Prioridad:** Media
 
-**Como** Supervisor de Caja, **quiero** verificar la venta original y el reintegro, **para** evitar que una devolución exceda lo cobrado.
+**Como** Cash Supervisor, **quiero** verificar la venta original y el reintegro, **para** evitar que una devolución exceda lo cobrado.
 
 **Criterios de aceptación**
 
@@ -2979,7 +3215,7 @@ Entonces el sistema rechaza la repetición y mantiene fuera del inventario vendi
 #### HU-DEV-07 · Resolver autorización de anulación
 **Épica:** Devoluciones y anulaciones · **Prioridad:** Media · **Decisión abierta:** sí
 
-**Como** Supervisor de Caja, **quiero** revisar la venta y el motivo de una anulación solicitada, **para** aprobarla o rechazarla dentro de mis facultades sin confundirla con una devolución.
+**Como** Cash Supervisor, **quiero** revisar la venta y el motivo de una anulación solicitada, **para** aprobarla o rechazarla dentro de mis facultades sin confundirla con una devolución.
 
 **Criterios de aceptación**
 
@@ -3025,19 +3261,19 @@ Que la caja de cada sucursal cuadre, conserve sus turnos y resuelva diferencias 
 | HU-CAJ-07 | Supervisor gestiona múltiples cajas asignadas | Media | No |
 | HU-CAJ-08 | Supervisor gestiona incidencia de pago rechazado o incierto | Media | Sí |
 | HU-CAJ-09 | Entrega de turno con incidencias pendientes | Media | Sí |
-| HU-CAJ-10 | Cajero realiza arqueo y solicita cierre supervisor | Alta | Sí |
+| HU-CAJ-10 | Sales Operator realiza arqueo y solicita cierre supervisor | Alta | Sí |
 | HU-CAJ-11 | Resolver una solicitud de cierre de turno | Media | Sí |
 
 #### HU-CAJ-01 · Apertura de caja con fondo inicial
 **Épica:** Caja y turnos · **Prioridad:** Alta · **Decisión abierta:** sí
 
-**Como** Cajero autorizado, **quiero** abrir mi caja con un fondo inicial, **para** comenzar un turno con saldo identificable.
+**Como** Sales Operator autorizado, **quiero** abrir mi caja con un fondo inicial, **para** comenzar un turno con saldo identificable.
 
 **Criterios de aceptación**
 
 CA-01 — Abrir una caja con fondo inicial
 
-Dado que la caja está cerrada y el Cajero tiene la asignación y la autorización de apertura exigidas,
+Dado que la caja está cerrada y el Sales Operator tiene la asignación y la autorización de apertura exigidas,
 
 Cuando confirma la apertura con un fondo de $20.000,
 
@@ -3057,7 +3293,7 @@ Entonces solo una crea un turno. La otra recibe el aviso de que la caja ya está
 #### HU-CAJ-02 · Registrar ingreso o retiro de efectivo
 **Épica:** Caja y turnos · **Prioridad:** Alta
 
-**Como** Cajero, **quiero** registrar ingresos y retiros de efectivo, **para** mantener correcto el saldo esperado del turno.
+**Como** Sales Operator, **quiero** registrar ingresos y retiros de efectivo, **para** mantener correcto el saldo esperado del turno.
 
 **Criterios de aceptación**
 
@@ -3099,7 +3335,7 @@ Entonces el sistema lo rechaza sin cambiar los saldos.
 #### HU-CAJ-03 · Clasificar gasto operativo y retiro personal
 **Épica:** Caja y turnos · **Prioridad:** Alta
 
-**Como** Propietario, **quiero** separar gastos operativos de retiros del propietario, **para** presentar resultados financieros sin clasificaciones erróneas.
+**Como** Organization Owner, **quiero** separar gastos operativos de retiros del Organization Owner, **para** presentar resultados financieros sin clasificaciones erróneas.
 
 **Criterios de aceptación**
 
@@ -3125,7 +3361,7 @@ Entonces el sistema permite consultar el vínculo sin generar otra venta ni dupl
 #### HU-CAJ-04 · Cierre de turno sin descuadre
 **Épica:** Caja y turnos · **Prioridad:** Alta · **Decisión abierta:** sí
 
-**Como** Cajero, **quiero** cerrar un turno sin descuadre, **para** dejar constancia de los importes contados y esperados.
+**Como** Sales Operator, **quiero** cerrar un turno sin descuadre, **para** dejar constancia de los importes contados y esperados.
 
 **Criterios de aceptación**
 
@@ -3159,17 +3395,17 @@ Entonces el sistema rechaza el cierre y mantiene el turno abierto.
 #### HU-CAJ-05 · Cierre con diferencia de caja
 **Épica:** Caja y turnos · **Prioridad:** Alta · **Decisión abierta:** sí
 
-**Como** Cajero, **quiero** registrar y gestionar un descuadre, **para** explicar diferencias sin alterar el historial.
+**Como** Sales Operator, **quiero** registrar y gestionar un descuadre, **para** explicar diferencias sin alterar el historial.
 
 **Criterios de aceptación**
 
 CA-01 — Registrar un faltante de caja
 
-Dado que el turno tiene $30.000 esperados y el Cajero cuenta $28.000,
+Dado que el turno tiene $30.000 esperados y el Sales Operator cuenta $28.000,
 
 Cuando guarda el arqueo,
 
-Entonces el sistema registra un faltante de $2.000 y lo vincula al Cajero y al turno. El faltante se ve al revisar el arqueo y en el cierre con observaciones, si se autoriza.
+Entonces el sistema registra un faltante de $2.000 y lo vincula al Sales Operator y al turno. El faltante se ve al revisar el arqueo y en el cierre con observaciones, si se autoriza.
 
 CA-02 — Conservar el descuadre ante una corrección de movimientos
 
@@ -3193,7 +3429,7 @@ Entonces el historial del turno anterior conserva el cálculo original y la evid
 #### HU-CAJ-06 · Consultar historial de múltiples turnos
 **Épica:** Caja y turnos · **Prioridad:** Alta
 
-**Como** Supervisor de Caja, **quiero** consultar el historial de turnos, **para** revisar movimientos de jornadas anteriores.
+**Como** Cash Supervisor, **quiero** consultar el historial de turnos, **para** revisar movimientos de jornadas anteriores.
 
 **Criterios de aceptación**
 
@@ -3235,7 +3471,7 @@ Entonces el sistema no muestra los movimientos de esa caja.
 #### HU-CAJ-07 · Supervisor gestiona múltiples cajas asignadas
 **Épica:** Caja y turnos · **Prioridad:** Media
 
-**Como** Supervisor de Caja, **quiero** supervisar varias cajas asignadas, **para** resolver incidencias sin mezclar turnos.
+**Como** Cash Supervisor, **quiero** supervisar varias cajas asignadas, **para** resolver incidencias sin mezclar turnos.
 
 **Criterios de aceptación**
 
@@ -3261,7 +3497,7 @@ Entonces el registro muestra quién ejecutó la acción, en qué caja y en qué 
 #### HU-CAJ-08 · Supervisor gestiona incidencia de pago rechazado o incierto
 **Épica:** Caja y turnos · **Prioridad:** Media · **Decisión abierta:** sí
 
-**Como** Supervisor de Caja, **quiero** gestionar un cobro rechazado o incierto, **para** evitar duplicar ingresos durante la conciliación.
+**Como** Cash Supervisor, **quiero** gestionar un cobro rechazado o incierto, **para** evitar duplicar ingresos durante la conciliación.
 
 **Criterios de aceptación**
 
@@ -3303,7 +3539,7 @@ Entonces el sistema conserva el registro previo sin duplicar el cobro.
 #### HU-CAJ-09 · Entrega de turno con incidencias pendientes
 **Épica:** Caja y turnos · **Prioridad:** Media · **Decisión abierta:** sí
 
-**Como** Supervisor de Caja, **quiero** entregar el turno con incidencias registradas, **para** permitir continuidad y seguimiento del siguiente responsable.
+**Como** Cash Supervisor, **quiero** entregar el turno con incidencias registradas, **para** permitir continuidad y seguimiento del siguiente responsable.
 
 **Criterios de aceptación**
 
@@ -3326,22 +3562,22 @@ Entonces las incidencias continúan abiertas y el turno no figura cerrado solo p
 **Bloqueada por:** HU-CAJ-08
 **Relacionada con:** HU-CAJ-04, HU-CAJ-07, HU-CAJ-10, HU-CAJ-11
 
-#### HU-CAJ-10 · Cajero realiza arqueo y solicita cierre supervisor
+#### HU-CAJ-10 · Sales Operator realiza arqueo y solicita cierre supervisor
 **Épica:** Caja y turnos · **Prioridad:** Alta · **Decisión abierta:** sí
 
-**Como** Cajero, **quiero** realizar el arqueo y solicitar cierre al supervisor, **para** cerrar la jornada con control de diferencias.
+**Como** Sales Operator, **quiero** realizar el arqueo y solicitar cierre al supervisor, **para** cerrar la jornada con control de diferencias.
 
 **Criterios de aceptación**
 
 CA-01 — Registrar el arqueo y solicitar el cierre
 
-Dado que el Cajero contó el efectivo y la política exige autorización del Supervisor,
+Dado que el Sales Operator contó el efectivo y la política exige autorización del Supervisor,
 
 Cuando registra el arqueo y envía la solicitud de cierre,
 
-Entonces el turno sigue abierto. La solicitud queda pendiente e identifica al Cajero, la caja, el turno, los importes esperado y contado, y la diferencia.
+Entonces el turno sigue abierto. La solicitud queda pendiente e identifica al Sales Operator, la caja, el turno, los importes esperado y contado, y la diferencia.
 
-CA-02 — Consultar un faltante registrado por el Cajero
+CA-02 — Consultar un faltante registrado por el Sales Operator
 
 Dado que el arqueo enviado muestra un faltante,
 
@@ -3355,7 +3591,7 @@ Entonces puede ver el faltante sin cambiar el conteo ni atribuirlo a su propio n
 #### HU-CAJ-11 · Resolver una solicitud de cierre de turno
 **Épica:** Caja y turnos · **Prioridad:** Media · **Decisión abierta:** sí
 
-**Como** Supervisor de Caja, **quiero** aprobar o rechazar el arqueo presentado por un Cajero, **para** cerrar el turno solo con una decisión atribuible.
+**Como** Cash Supervisor, **quiero** aprobar o rechazar el arqueo presentado por un Sales Operator, **para** cerrar el turno solo con una decisión atribuible.
 
 **Criterios de aceptación**
 
@@ -3365,7 +3601,7 @@ Dado que hay una solicitud con un arqueo válido de una caja asignada al Supervi
 
 Cuando el Supervisor aprueba la solicitud de cierre,
 
-Entonces el sistema cierra el turno y el historial distingue al Cajero que hizo el conteo del Supervisor que aprobó.
+Entonces el sistema cierra el turno y el historial distingue al Sales Operator que hizo el conteo del Supervisor que aprobó.
 
 CA-02 — Registrar un rechazo y mantener el turno abierto
 
@@ -3402,7 +3638,7 @@ Que el cliente tenga una cuenta confiable de su deuda, con cargos, abonos y segu
 #### HU-FIA-01 · Crear y consultar ficha de cliente
 **Épica:** Clientes y fiados · **Prioridad:** Alta
 
-**Como** Cajero, **quiero** crear y consultar fichas de clientes, **para** asociar cada deuda a una persona correcta.
+**Como** Sales Operator, **quiero** crear y consultar fichas de clientes, **para** asociar cada deuda a una persona correcta.
 
 **Criterios de aceptación**
 
@@ -3444,7 +3680,7 @@ Entonces el sistema deniega el envío y no expone datos de otros negocios.
 #### HU-FIA-02 · Registrar cargo por venta a fiado
 **Épica:** Clientes y fiados · **Prioridad:** Alta
 
-**Como** Cajero, **quiero** que una venta a fiado genere un cargo en la cuenta del cliente, **para** conocer la deuda pendiente sin registrarla como efectivo cobrado.
+**Como** Sales Operator, **quiero** que una venta a fiado genere un cargo en la cuenta del cliente, **para** conocer la deuda pendiente sin registrarla como efectivo cobrado.
 
 **Criterios de aceptación**
 
@@ -3452,15 +3688,15 @@ CA-01 — Registrar un cargo junto con la venta a fiado
 
 Dado que la venta a crédito es válida y está vinculada a un cliente autorizado,
 
-Cuando el Cajero confirma la venta,
+Cuando el Sales Operator confirma la venta,
 
-Entonces la cuenta del cliente muestra un solo cargo con importe, venta, fecha y Cajero. El saldo de la deuda aumenta y el efectivo de caja no cambia.
+Entonces la cuenta del cliente muestra un solo cargo con importe, venta, fecha y Sales Operator. El saldo de la deuda aumenta y el efectivo de caja no cambia.
 
 CA-02 — Impedir que se complete un fiado sin cargo o sin autorización
 
 Dado que el cargo no se puede registrar o el cliente no tiene autorización vigente,
 
-Cuando el Cajero intenta confirmar la venta a fiado,
+Cuando el Sales Operator intenta confirmar la venta a fiado,
 
 Entonces la venta no figura como completada. No se registra una deuda sin su venta ni se suma efectivo a la caja.
 
@@ -3470,15 +3706,15 @@ Entonces la venta no figura como completada. No se registra una deuda sin su ven
 #### HU-FIA-03 · Registrar abono parcial
 **Épica:** Clientes y fiados · **Prioridad:** Alta · **Decisión abierta:** sí
 
-**Como** Cajero, **quiero** registrar abonos parciales a una deuda, **para** reducir el saldo y registrar el cobro una sola vez.
+**Como** Sales Operator, **quiero** registrar abonos parciales a una deuda, **para** reducir el saldo y registrar el cobro una sola vez.
 
 **Criterios de aceptación**
 
 CA-01 — Registrar un abono parcial en efectivo
 
-Dado que el cliente debe $10.000 y el turno del Cajero está habilitado,
+Dado que el cliente debe $10.000 y el turno del Sales Operator está habilitado,
 
-Cuando el Cajero confirma un abono de $4.000 en efectivo,
+Cuando el Sales Operator confirma un abono de $4.000 en efectivo,
 
 Entonces la deuda baja a $6.000. La caja y los reportes muestran el cobro de $4.000 sin registrar una venta nueva.
 
@@ -3486,7 +3722,7 @@ CA-02 — Reenviar un abono parcial ya confirmado
 
 Dado que el abono de $4.000 ya redujo la deuda de $10.000 a $6.000,
 
-Cuando el Cajero reenvía la confirmación,
+Cuando el Sales Operator reenvía la confirmación,
 
 Entonces la deuda sigue en $6.000. La caja y los reportes mantienen un solo cobro de $4.000 y no se registra otra venta.
 
@@ -3494,7 +3730,7 @@ CA-03 — Rechazar un abono inválido o de otro cliente
 
 Dado que el importe es negativo, supera el saldo permitido o corresponde a otro cliente,
 
-Cuando el Cajero intenta confirmar el abono,
+Cuando el Sales Operator intenta confirmar el abono,
 
 Entonces el sistema rechaza el abono y conserva el saldo de la deuda, su historial y el efectivo de caja.
 
@@ -3504,7 +3740,7 @@ Entonces el sistema rechaza el abono y conserva el saldo de la deuda, su histori
 #### HU-FIA-04 · Liquidar saldo y conservar historial
 **Épica:** Clientes y fiados · **Prioridad:** Alta
 
-**Como** Cajero, **quiero** liquidar una deuda y consultar su historial, **para** mostrar saldo cero conservando los movimientos.
+**Como** Sales Operator, **quiero** liquidar una deuda y consultar su historial, **para** mostrar saldo cero conservando los movimientos.
 
 **Criterios de aceptación**
 
@@ -3520,7 +3756,7 @@ CA-02 — Evitar un cargo o cobro repetido sobre una deuda saldada
 
 Dado que la deuda ya quedó saldada,
 
-Cuando el Cajero reenvía el mismo abono o intenta cobrar otra vez esa deuda,
+Cuando el Sales Operator reenvía el mismo abono o intenta cobrar otra vez esa deuda,
 
 Entonces el sistema no registra un cargo nuevo ni un cobro duplicado. El saldo permanece en cero.
 
@@ -3530,7 +3766,7 @@ Entonces el sistema no registra un cargo nuevo ni un cobro duplicado. El saldo p
 #### HU-FIA-05 · Límite de fiado y aprobación extraordinaria
 **Épica:** Clientes y fiados · **Prioridad:** Media · **Decisión abierta:** sí
 
-**Como** Cajero, **quiero** solicitar autorización para exceder un límite de fiado, **para** ofrecer una excepción controlada al cliente.
+**Como** Sales Operator, **quiero** solicitar autorización para exceder un límite de fiado, **para** ofrecer una excepción controlada al cliente.
 
 **Criterios de aceptación**
 
@@ -3538,7 +3774,7 @@ CA-01 — Bloquear el fiado que supera el crédito disponible
 
 Dado que el importe de la compra supera el crédito disponible del cliente,
 
-Cuando el Cajero intenta confirmarla a fiado,
+Cuando el Sales Operator intenta confirmarla a fiado,
 
 Entonces el sistema bloquea la venta a crédito y permite solicitar una excepción indicando el cliente, la operación, la sucursal y el importe.
 
@@ -3546,7 +3782,7 @@ CA-02 — Aplicar una aprobación extraordinaria a una sola compra
 
 Dado que la persona responsable concedió una excepción vigente para un cliente, una compra y un importe concretos,
 
-Cuando el Cajero confirma esa compra,
+Cuando el Sales Operator confirma esa compra,
 
 Entonces la venta consume la aprobación una vez. La aprobación no se puede usar en otra compra.
 
@@ -3554,7 +3790,7 @@ CA-03 — Bloquear un fiado cuya excepción fue rechazada
 
 Dado que la persona responsable rechazó la excepción,
 
-Cuando el Cajero intenta confirmar la compra a fiado,
+Cuando el Sales Operator intenta confirmar la compra a fiado,
 
 Entonces la venta no se confirma a crédito y la deuda del cliente no cambia.
 
@@ -3564,7 +3800,7 @@ Entonces la venta no se confirma a crédito y la deuda del cliente no cambia.
 #### HU-FIA-06 · Seguimiento de deuda y antigüedad
 **Épica:** Clientes y fiados · **Prioridad:** Media · **Decisión abierta:** sí
 
-**Como** Administrador de Sucursal, **quiero** consultar la antigüedad de las deudas, **para** priorizar el seguimiento de clientes pendientes.
+**Como** Branch Admin, **quiero** consultar la antigüedad de las deudas, **para** priorizar el seguimiento de clientes pendientes.
 
 **Criterios de aceptación**
 
@@ -3611,7 +3847,7 @@ Que los responsables consulten resultados confiables por sucursal, marca u organ
 #### HU-REP-01 · Reportes por sucursal y rango de fechas
 **Épica:** Reportes y estadísticas · **Prioridad:** Alta
 
-**Como** Administrador de Sucursal, **quiero** filtrar reportes por sucursal y período, **para** analizar ventas y cobros del intervalo correcto.
+**Como** Branch Admin, **quiero** filtrar reportes por sucursal y período, **para** analizar ventas y cobros del intervalo correcto.
 
 **Criterios de aceptación**
 
@@ -3643,7 +3879,7 @@ Entonces el total de ventas muestra $0 y la vista indica que no hay ventas para 
 
 CA-01 — Consultar el consolidado de una marca autorizada
 
-Dado que el Administrador General está asignado a la marca A y existe otra marca B,
+Dado que el Brand Admin está asignado a la marca A y existe otra marca B,
 
 Cuando consulta el consolidado de la marca A,
 
@@ -3651,7 +3887,7 @@ Entonces el total coincide con el desglose de las sucursales autorizadas. El rep
 
 CA-02 — Denegar un consolidado sin permiso de marca
 
-Dado que el Administrador de Sucursal solo puede consultar su reporte de sucursal y carece del permiso limitado para el consolidado,
+Dado que el Branch Admin solo puede consultar su reporte de sucursal y carece del permiso limitado para el consolidado,
 
 Cuando solicita el reporte de marca,
 
@@ -3663,13 +3899,13 @@ Entonces el sistema deniega el consolidado y mantiene disponible el reporte de s
 #### HU-REP-03 · Resumen consolidado por organización
 **Épica:** Reportes y estadísticas · **Prioridad:** Alta · **Decisión abierta:** sí
 
-**Como** Propietario, **quiero** consultar los resultados de mi organización y de sus marcas, **para** entender el desempeño conjunto de mis negocios.
+**Como** Organization Owner, **quiero** consultar los resultados de mi organización y de sus marcas, **para** entender el desempeño conjunto de mis negocios.
 
 **Criterios de aceptación**
 
 CA-01 — Consultar los totales de una organización
 
-Dado que el Propietario tiene acceso a una organización con varias marcas,
+Dado que el Organization Owner tiene acceso a una organización con varias marcas,
 
 Cuando abre el reporte consolidado de la organización,
 
@@ -3677,7 +3913,7 @@ Entonces el reporte desglosa los totales por marca autorizada y distingue ventas
 
 CA-02 — Abrir el detalle de una marca autorizada
 
-Dado que el Propietario está consultando el consolidado de su organización,
+Dado que el Organization Owner está consultando el consolidado de su organización,
 
 Cuando abre una de sus marcas autorizadas,
 
@@ -3685,7 +3921,7 @@ Entonces el detalle muestra las cifras de esa marca y distingue sus ventas, cobr
 
 CA-03 — Impedir la consulta de un consolidado fuera del ámbito
 
-Dado que el Administrador General solo tiene acceso a su marca, o la organización solicitada está fuera del ámbito de la persona,
+Dado que el Brand Admin solo tiene acceso a su marca, o la organización solicitada está fuera del ámbito de la persona,
 
 Cuando la persona solicita el consolidado de esa organización,
 
@@ -3697,7 +3933,7 @@ Entonces el sistema deniega el acceso y no muestra cifras consolidadas de ese á
 #### HU-REP-04 · Cálculo de margen estimado y movimientos
 **Épica:** Reportes y estadísticas · **Prioridad:** Media · **Decisión abierta:** sí
 
-**Como** Propietario, **quiero** consultar márgenes estimados y movimientos, **para** distinguir ventas, costos y retiros.
+**Como** Organization Owner, **quiero** consultar márgenes estimados y movimientos, **para** distinguir ventas, costos y retiros.
 
 **Criterios de aceptación**
 
@@ -3708,7 +3944,7 @@ Dado que el ámbito y el período seleccionados tienen estos movimientos registr
 - Ventas y costos de los productos vendidos.
 - Gastos operativos y retiros personales.
 
-Cuando el Propietario consulta el reporte,
+Cuando el Organization Owner consulta el reporte,
 
 Entonces el reporte identifica los valores que se usaron para calcular el margen con la fórmula acordada. Los gastos operativos y los retiros personales se muestran por separado. Los retiros no se incluyen en el margen ni en los gastos operativos.
 
@@ -3716,7 +3952,7 @@ CA-02 — Advertir si faltan costos para calcular el margen
 
 Dado que uno o más productos vendidos no tienen un costo disponible para el cálculo,
 
-Cuando el Propietario consulta el reporte,
+Cuando el Organization Owner consulta el reporte,
 
 Entonces el sistema identifica los productos o líneas sin costo y explica qué parte del resultado se ve afectada. El monto se muestra como una estimación incompleta.
 
@@ -3726,13 +3962,13 @@ Entonces el sistema identifica los productos o líneas sin costo y explica qué 
 #### HU-REP-05 · Exportación de reportes autorizados
 **Épica:** Reportes y estadísticas · **Prioridad:** Media
 
-**Como** Propietario, **quiero** exportar reportes de mi ámbito, **para** compartir información sin exponer otros negocios.
+**Como** Organization Owner, **quiero** exportar reportes de mi ámbito, **para** compartir información sin exponer otros negocios.
 
 **Criterios de aceptación**
 
 CA-01 — Exportar los datos autorizados del reporte filtrado
 
-Dado que el Propietario filtró el reporte por sucursal y período y tiene permiso para exportarlo,
+Dado que el Organization Owner filtró el reporte por sucursal y período y tiene permiso para exportarlo,
 
 Cuando descarga el archivo,
 
@@ -3760,7 +3996,7 @@ Entonces el archivo incluye los totales permitidos y omite los datos personales.
 #### HU-REP-06 · Comparar ventas y cobros por período sin doble contabilización
 **Épica:** Reportes y estadísticas · **Prioridad:** Media
 
-**Como** Propietario, **quiero** comparar ventas y cobros por período, **para** evitar duplicar abonos y devoluciones en los indicadores.
+**Como** Organization Owner, **quiero** comparar ventas y cobros por período, **para** evitar duplicar abonos y devoluciones en los indicadores.
 
 **Criterios de aceptación**
 
@@ -3800,7 +4036,7 @@ Que las tareas y recordatorios del negocio tengan responsable y fecha visibles e
 #### HU-CAL-01 · Crear recordatorio de entrega o actividad
 **Épica:** Calendario y actividades · **Prioridad:** Media
 
-**Como** Administrador de Sucursal, **quiero** crear recordatorios y actividades de la sucursal, **para** organizar entregas y tareas próximas.
+**Como** Branch Admin, **quiero** crear recordatorios y actividades de la sucursal, **para** organizar entregas y tareas próximas.
 
 **Criterios de aceptación**
 
@@ -3834,13 +4070,13 @@ Entonces el sistema rechaza la creación en esa sucursal.
 #### HU-CAL-02 · Vista consolidada de actividades de marca
 **Épica:** Calendario y actividades · **Prioridad:** Baja
 
-**Como** Administrador General, **quiero** ver un calendario consolidado de la marca, **para** coordinar actividades de varias sucursales.
+**Como** Brand Admin, **quiero** ver un calendario consolidado de la marca, **para** coordinar actividades de varias sucursales.
 
 **Criterios de aceptación**
 
 CA-01 — Consultar el calendario de las sucursales autorizadas
 
-Dado que el Administrador General puede consultar dos locales de una marca y hay un tercero fuera de su alcance,
+Dado que el Brand Admin puede consultar dos locales de una marca y hay un tercero fuera de su alcance,
 
 Cuando abre la agenda consolidada y filtra por fecha,
 
@@ -3848,7 +4084,7 @@ Entonces cada actividad autorizada aparece una sola vez, con su sucursal y respo
 
 CA-02 — Bloquear la edición de un evento desde el consolidado
 
-Dado que el Administrador General puede ver un evento, pero no tiene permiso para editarlo,
+Dado que el Brand Admin puede ver un evento, pero no tiene permiso para editarlo,
 
 Cuando intenta modificarlo desde el calendario consolidado,
 
@@ -3860,7 +4096,7 @@ Entonces el sistema deniega el cambio y el evento mantiene su estado anterior.
 #### HU-CAL-03 · Consultar y marcar actividad de calendario de sucursal
 **Épica:** Calendario y actividades · **Prioridad:** Media
 
-**Como** Administrador de Sucursal, **quiero** consultar y marcar el estado de mis actividades, **para** seguir compromisos sin cambiar los de otras sucursales.
+**Como** Branch Admin, **quiero** consultar y marcar el estado de mis actividades, **para** seguir compromisos sin cambiar los de otras sucursales.
 
 **Criterios de aceptación**
 
@@ -3874,7 +4110,7 @@ Entonces la actividad queda completada con el mismo ámbito y responsable. El ca
 
 CA-02 — Impedir que un usuario de consulta complete una actividad
 
-Dado que el Cajero o el Supervisor solo puede consultar la actividad,
+Dado que el Sales Operator o el Supervisor solo puede consultar la actividad,
 
 Cuando intenta marcarla como completada,
 
@@ -3984,7 +4220,7 @@ Entonces la decisión por sí sola no cambia la caja, la deuda ni las existencia
 #### HU-AUT-03 · Bandeja consolidada de autorizaciones
 **Épica:** Autorizaciones · **Prioridad:** Media · **Decisión abierta:** sí
 
-**Como** Propietario, **quiero** consultar una bandeja consolidada de solicitudes, **para** atender pendientes de todos mis ámbitos autorizados.
+**Como** Organization Owner, **quiero** consultar una bandeja consolidada de solicitudes, **para** atender pendientes de todos mis ámbitos autorizados.
 
 **Criterios de aceptación**
 
@@ -4044,7 +4280,7 @@ Entonces el sistema rechaza el destinatario y conserva la asignación y la decis
 #### HU-AUT-05 · Autorizar descuento o fiado y consumir aprobación una sola vez
 **Épica:** Autorizaciones · **Prioridad:** Alta
 
-**Como** Cajero, **quiero** consumir una autorización para un descuento o fiado específico, **para** evitar reutilizar permisos entre operaciones.
+**Como** Sales Operator, **quiero** consumir una autorización para un descuento o fiado específico, **para** evitar reutilizar permisos entre operaciones.
 
 **Criterios de aceptación**
 
@@ -4052,7 +4288,7 @@ CA-01 — Usar una aprobación en su venta original
 
 Dado que hay una aprobación vigente que identifica el descuento o fiado, la venta, el importe y las condiciones,
 
-Cuando el Cajero confirma esa venta,
+Cuando el Sales Operator confirma esa venta,
 
 Entonces el sistema registra una sola operación autorizada y un solo uso de la aprobación. Conserva quién la pidió y quién la aprobó.
 
@@ -4068,7 +4304,7 @@ CA-03 — Bloquear una aprobación que ya no corresponde
 
 Dado que cambiaron el carrito, el cliente, el importe o la venta, o la aprobación ya se utilizó,
 
-Cuando el Cajero intenta usar la decisión anterior,
+Cuando el Sales Operator intenta usar la decisión anterior,
 
 Entonces el sistema rechaza el uso de esa aprobación y exige una nueva evaluación según la política.
 
@@ -4078,7 +4314,7 @@ Entonces el sistema rechaza el uso de esa aprobación y exige una nueva evaluaci
 #### HU-AUT-06 · Resolver o escalar una incidencia operativa con cierre verificable
 **Épica:** Autorizaciones · **Prioridad:** Media · **Decisión abierta:** sí
 
-**Como** Administrador General, **quiero** resolver incidencias con evidencia de cierre, **para** asegurar seguimiento de cada excepción.
+**Como** Brand Admin, **quiero** resolver incidencias con evidencia de cierre, **para** asegurar seguimiento de cada excepción.
 
 **Criterios de aceptación**
 
@@ -4147,7 +4383,7 @@ Que cada sucursal configure sus medios de pago y la modalidad de emisión tribut
 #### HU-CFG-01 · Configurar medios de pago por sucursal
 **Épica:** Configuración e integraciones · **Prioridad:** Alta · **Decisión abierta:** sí
 
-**Como** Propietario, **quiero** definir los medios de pago permitidos por sucursal, **para** que cada venta use opciones habilitadas para ese establecimiento.
+**Como** Organization Owner, **quiero** definir los medios de pago permitidos por sucursal, **para** que cada venta use opciones habilitadas para ese establecimiento.
 
 **Criterios de aceptación**
 
@@ -4155,7 +4391,7 @@ CA-01 — Deshabilitar un medio de pago para un solo local
 
 Dado que las sucursales A y B tienen configuraciones de pago independientes,
 
-Cuando el Propietario deshabilita un medio de pago en la sucursal A,
+Cuando el Organization Owner deshabilita un medio de pago en la sucursal A,
 
 Entonces el Punto de Venta de la sucursal A deja de ofrecer ese medio. Los medios de la sucursal B se mantienen.
 
@@ -4163,7 +4399,7 @@ CA-02 — Consultar un medio de pago no disponible
 
 Dado que el medio de pago depende de un servicio externo que no está disponible,
 
-Cuando el Cajero consulta los medios de pago,
+Cuando el Sales Operator consulta los medios de pago,
 
 Entonces el sistema indica que ese medio no está disponible.
 
@@ -4171,7 +4407,7 @@ CA-03 — Evitar que la selección de un medio no disponible confirme el cobro
 
 Dado que el servicio externo del medio de pago no está disponible,
 
-Cuando el Cajero intenta confirmar por ese medio,
+Cuando el Sales Operator intenta confirmar por ese medio,
 
 Entonces el sistema indica su estado y no registra un cobro aprobado por el solo hecho de seleccionar el medio.
 
@@ -4181,7 +4417,7 @@ Entonces el sistema indica su estado y no registra un cobro aprobado por el solo
 #### HU-CFG-02 · Configurar documentos de venta por sucursal
 **Épica:** Configuración e integraciones · **Prioridad:** Alta · **Decisión abierta:** sí
 
-**Como** Propietario, **quiero** configurar el tratamiento de documentos de venta para cada sucursal y contribuyente, **para** identificar el documento esperado y conocer su estado.
+**Como** Organization Owner, **quiero** configurar el tratamiento de documentos de venta para cada sucursal y contribuyente, **para** identificar el documento esperado y conocer su estado.
 
 **Criterios de aceptación**
 
@@ -4189,7 +4425,7 @@ CA-01 — Configurar los documentos de venta de una sucursal
 
 Dado que la sucursal tiene un contribuyente vinculado,
 
-Cuando el Propietario guarda los tipos de documento y la modalidad permitida,
+Cuando el Organization Owner guarda los tipos de documento y la modalidad permitida,
 
 Entonces la configuración queda asociada a esa sucursal y a su contribuyente. La vista permite consultar el estado del servicio de emisión por separado del pago.
 
@@ -4206,11 +4442,11 @@ Entonces el sistema muestra el estado que se puede verificar. No inventa un foli
 
 ### Administración técnica y soporte
 
-Que la plataforma se opere con cuentas, planes y soporte acotado, sin acceso comercial del Superadministrador.
+Que la blueprint se opere con cuentas, planes y soporte acotado, sin acceso comercial del Blueprint Admin.
 
 | ID | Historia | Prioridad | Decisión abierta |
 |---|---|---|---|
-| HU-SUP-01 | Superadministrador administra planes y cuentas SaaS | Alta | No |
+| HU-SUP-01 | Blueprint Admin administra planes y cuentas blueprint | Alta | No |
 | HU-SUP-02 | Registrar y seguir incidencia de soporte | Alta | No |
 | HU-SUP-03 | Acceso excepcional temporal de soporte | Media | Sí |
 | HU-SUP-05 | Consultar métricas de disponibilidad y alertas técnicas | Media | No |
@@ -4218,16 +4454,16 @@ Que la plataforma se opere con cuentas, planes y soporte acotado, sin acceso com
 | HU-SUP-07 | Gestión administrativa de usuario global sin acceso comercial | Alta | No |
 | HU-SUP-08 | Atender soporte por metadatos cuando no hay acceso excepcional | Media | No |
 
-#### HU-SUP-01 · Superadministrador administra planes y cuentas SaaS
+#### HU-SUP-01 · Blueprint Admin administra planes y cuentas blueprint
 **Épica:** Administración técnica y soporte · **Prioridad:** Alta
 
-**Como** Superadministrador, **quiero** administrar cuentas y planes de las organizaciones clientes, **para** mantener el servicio contratado sin intervenir en sus operaciones comerciales.
+**Como** Blueprint Admin, **quiero** administrar cuentas y planes de las organizaciones clientes, **para** mantener el servicio contratado sin intervenir en sus operaciones comerciales.
 
 **Criterios de aceptación**
 
-CA-01 — Cambiar el plan o estado de una cuenta de plataforma
+CA-01 — Cambiar el plan o estado de una cuenta de blueprint
 
-Dado que el Superadministrador identificó la cuenta y su organización vinculada,
+Dado que el Blueprint Admin identificó la cuenta y su organización vinculada,
 
 Cuando cambia el plan o el estado de esa cuenta,
 
@@ -4237,7 +4473,7 @@ CA-02 — Consultar las operaciones después de un cambio de plan
 
 Dado que la organización tiene operaciones comerciales registradas y su plan cambió,
 
-Cuando el Superadministrador consulta el estado de la cuenta,
+Cuando el Blueprint Admin consulta el estado de la cuenta,
 
 Entonces las ventas, las existencias y la caja mantienen sus registros. El cambio de plan no se considera un cobro sin confirmación del servicio correspondiente.
 
@@ -4247,7 +4483,7 @@ Entonces las ventas, las existencias y la caja mantienen sus registros. El cambi
 #### HU-SUP-02 · Registrar y seguir incidencia de soporte
 **Épica:** Administración técnica y soporte · **Prioridad:** Alta
 
-**Como** superadministrador, **quiero** crear y seguir tickets de soporte, **para** atender incidencias de manera trazable.
+**Como** Blueprint Admin, **quiero** crear y seguir tickets de soporte, **para** atender incidencias de manera trazable.
 
 **Criterios de aceptación**
 
@@ -4289,7 +4525,7 @@ Entonces la nota queda en el ticket y su estado sigue abierto.
 #### HU-SUP-03 · Acceso excepcional temporal de soporte
 **Épica:** Administración técnica y soporte · **Prioridad:** Media · **Decisión abierta:** sí
 
-**Como** superadministrador, **quiero** solicitar acceso excepcional temporal de soporte, **para** resolver problemas con consentimiento y límites.
+**Como** Blueprint Admin, **quiero** solicitar acceso excepcional temporal de soporte, **para** resolver problemas con consentimiento y límites.
 
 **Criterios de aceptación**
 
@@ -4297,7 +4533,7 @@ CA-01 — Solicitar acceso excepcional sin habilitarlo
 
 Dado que la incidencia justifica pedir acceso a información restringida,
 
-Cuando el Superadministrador envía la solicitud,
+Cuando el Blueprint Admin envía la solicitud,
 
 Entonces la solicitud identifica la organización, el motivo, los recursos, las acciones y el período solicitado. El acceso sigue bloqueado mientras se decide.
 
@@ -4331,15 +4567,15 @@ Entonces el sistema bloquea el acceso y conserva la bitácora con la persona, la
 #### HU-SUP-05 · Consultar métricas de disponibilidad y alertas técnicas
 **Épica:** Administración técnica y soporte · **Prioridad:** Media
 
-**Como** Superadministrador, **quiero** consultar indicadores técnicos y alertas del servicio, **para** detectar incidentes y priorizar su atención.
+**Como** Blueprint Admin, **quiero** consultar indicadores técnicos y alertas del servicio, **para** detectar incidentes y priorizar su atención.
 
 **Criterios de aceptación**
 
-CA-01 — Consultar indicadores y alertas de la plataforma
+CA-01 — Consultar indicadores y alertas de la blueprint
 
 Dado que hay mediciones de disponibilidad y alertas técnicas,
 
-Cuando el Superadministrador abre el monitoreo,
+Cuando el Blueprint Admin abre el monitoreo,
 
 Entonces cada indicador muestra de dónde viene el dato y cuándo se actualizó. Cada alerta muestra su estado y la fecha del último cambio.
 
@@ -4347,7 +4583,7 @@ CA-02 — Avisar que falta una medición
 
 Dado que no hay un dato disponible para un indicador,
 
-Cuando el Superadministrador consulta ese indicador,
+Cuando el Blueprint Admin consulta ese indicador,
 
 Entonces el monitoreo informa que la medición no está disponible.
 
@@ -4355,7 +4591,7 @@ CA-03 — Bloquear datos comerciales desde el monitoreo
 
 Dado que el permiso de monitoreo no cubre información comercial,
 
-Cuando el Superadministrador intenta abrir ventas, clientes, saldos o fiados,
+Cuando el Blueprint Admin intenta abrir ventas, clientes, saldos o fiados,
 
 Entonces el sistema deniega el acceso a los datos fuera de su permiso.
 
@@ -4365,15 +4601,15 @@ Entonces el sistema deniega el acceso a los datos fuera de su permiso.
 #### HU-SUP-06 · Gestionar integración global o incidencia técnica
 **Épica:** Administración técnica y soporte · **Prioridad:** Media
 
-**Como** superadministrador, **quiero** gestionar incidencias e integraciones globales, **para** mantener servicios comunes sin asumir funciones comerciales.
+**Como** Blueprint Admin, **quiero** gestionar incidencias e integraciones globales, **para** mantener servicios comunes sin asumir funciones comerciales.
 
 **Criterios de aceptación**
 
-CA-01 — Registrar una falla de conexión de la plataforma
+CA-01 — Registrar una falla de conexión de la blueprint
 
 Dado que un servicio general presenta una falla de conexión,
 
-Cuando el Superadministrador registra la incidencia,
+Cuando el Blueprint Admin registra la incidencia,
 
 Entonces la ficha muestra el servicio, el entorno, el estado, quién registró la falla y cuándo. No expone información secreta ni cambia pagos, impuestos o datos legales de los comercios.
 
@@ -4381,9 +4617,9 @@ CA-02 — Mostrar una conexión que no se pudo confirmar
 
 Dado que no hay evidencia de que el servicio esté conectado,
 
-Cuando el Superadministrador consulta el estado del servicio,
+Cuando el Blueprint Admin consulta el estado del servicio,
 
-Entonces la plataforma muestra la indisponibilidad observada y no afirma que exista una conexión o certificación sin respaldo.
+Entonces la blueprint muestra la indisponibilidad observada y no afirma que exista una conexión o certificación sin respaldo.
 
 **Bloqueada por:** —
 **Relacionada con:** HU-SUP-02, HU-SUP-05
@@ -4391,7 +4627,7 @@ Entonces la plataforma muestra la indisponibilidad observada y no afirma que exi
 #### HU-SUP-07 · Gestión administrativa de usuario global sin acceso comercial
 **Épica:** Administración técnica y soporte · **Prioridad:** Alta
 
-**Como** superadministrador, **quiero** administrar cuentas globales sin asumir roles comerciales, **para** gestionar usuarios del servicio con separación de funciones.
+**Como** Blueprint Admin, **quiero** administrar cuentas globales sin asumir roles comerciales, **para** gestionar usuarios del servicio con separación de funciones.
 
 **Criterios de aceptación**
 
@@ -4399,9 +4635,9 @@ CA-01 — Modificar una cuenta global y conservar su historial
 
 Dado que la cuenta global tiene registros de auditoría,
 
-Cuando el Superadministrador cambia el estado de la cuenta o le asigna un rol permitido,
+Cuando el Blueprint Admin cambia el estado de la cuenta o le asigna un rol permitido,
 
-Entonces la plataforma registra el cambio y conserva la bitácora de la persona afectada.
+Entonces la blueprint registra el cambio y conserva la bitácora de la persona afectada.
 
 CA-02 — Impedir que una gestión de cuenta conceda acceso comercial
 
@@ -4417,7 +4653,7 @@ Entonces el sistema deniega el acceso comercial.
 #### HU-SUP-08 · Atender soporte por metadatos cuando no hay acceso excepcional
 **Épica:** Administración técnica y soporte · **Prioridad:** Media
 
-**Como** superadministrador, **quiero** consultar metadatos de soporte sin acceso excepcional, **para** diagnosticar incidencias respetando datos comerciales.
+**Como** Blueprint Admin, **quiero** consultar metadatos de soporte sin acceso excepcional, **para** diagnosticar incidencias respetando datos comerciales.
 
 **Criterios de aceptación**
 
@@ -4543,19 +4779,19 @@ Las reglas respaldadas se comprueban en los incrementos que contienen el comport
 
 **Escenarios de verificación**
 
-VER-01 — Bloquear el Punto de Venta para el Superadministrador
+VER-01 — Bloquear el Punto de Venta para el Blueprint Admin
 
-Dado que la sesión corresponde al Superadministrador de plataforma,
+Dado que la sesión corresponde al Blueprint Admin de blueprint,
 
 Cuando intenta acceder a POS o confirmar una venta de un comercio, incluso desde un enlace directo,
 
-Entonces se deniega la operación y Administración de Plataforma sigue disponible.
+Entonces se deniega la operación y Administración de Blueprint sigue disponible.
 
 VER-02 — Restringir el permiso excepcional de diagnóstico
 
 Dado que existe un permiso excepcional de diagnóstico,
 
-Cuando el Superadministrador intenta usarlo para vender o ajustar inventario,
+Cuando el Blueprint Admin intenta usarlo para vender o ajustar inventario,
 
 Entonces se rechaza la acción y los saldos comerciales se conservan.
 ## Verificación del incremento
@@ -4704,204 +4940,42 @@ Un Incremento está terminado cuando cumple todo lo siguiente:
 - [ ] Los textos de interfaz están en español claro y el estado de las operaciones se comunica según la evidencia disponible. En entornos de evaluación se identifican los efectos ficticios.
 - [ ] La historia no amplió permisos ni alcance sin una decisión explícita.
 
-## Planificación
+## Planificación para prototipado
 
-La planificación se hace por cortes verticales: cada Sprint entrega un resultado que una persona puede usar de extremo a extremo. El equipo dimensiona las historias antes de comprometerlas. Una decisión abierta debe resolverse si afecta los criterios del alcance seleccionado. Las capacidades de las historias bloqueantes deben estar disponibles al completar la historia dependiente.
+Los **7 sprints propuestos de diseño** están descritos en [PLAN_COMPLETO_SPRINTS_BLUEPRINT.md](PLAN_COMPLETO_SPRINTS_BLUEPRINT.md). Cada sprint produce un conjunto de pantallas navegables, estados de interfaz y evidencia de revisión, no un incremento de software desplegado. Las historias restantes permanecen en el Product Backlog para implementación futura.
 
-### Dependencias por épica
+## Trazabilidad con diagramas macro
 
-| Épica | Prioridad funcional | Entrega reconocible y dependencias | Preparación |
-|---|---|---|---|
-| Acceso, identidad y contexto | Crítica | La autenticación admite cuentas existentes. El registro de nuevos propietarios habilita el flujo de alta, y la selección de ámbito se usa cuando existe más de uno. `HU-ACC-11` depende de la política de sesión. | Requiere decisión para sesión, recuperación y cambio de función. |
-| Organización y equipo | Crítica | Organización → marca → sucursal con contribuyente; después roles y delegaciones. | Crear marca o sucursal por delegación requiere definir la facultad. |
-| Catálogo e inventario | Crítica | Catálogo local y stock por sucursal → conteo → autorización → ajuste → movimientos. | Lotes, bodegas y salida de stock requieren política. |
-| Caja, POS y pagos | Crítica | Caja y turno autorizados → carrito → cobro confirmado → venta y documento → inventario y reporte. | Pago incierto, documento pendiente y cierre supervisado requieren decisión. |
-| Clientes y fiados | Alta | Cliente y límite → confirmación conjunta de venta a crédito y cargo (HU-POS-07 y HU-FIA-02) → abono y saldo. Los abonos en efectivo requieren turno habilitado. | Límite excepcional y ámbito del crédito requieren decisión. |
-| Compras y proveedores | Alta | Proveedor → propuesta u orden → autorización → recepción y stock. | Límites de compras y discrepancias requieren decisión. |
-| Devoluciones y anulaciones | Alta | Devolución: venta → solicitud y decisión → ejecución. Anulación: comprobar elegibilidad, resolver su autorización cuando corresponda (HU-DEV-07) y ejecutar (HU-DEV-05). | Estados y documentos que admiten anulación requieren decisión. |
-| Transferencias | Alta | Origen → despacho → tránsito → destino parcial → conciliación. Depende de stock por sucursal. | Saldo en tránsito y discrepancias requieren decisión. |
-| Reportes, calendario y configuración | Media | Eventos confiables → filtros por alcance y fecha → análisis y exportación; actividades por entidad. | Configuración delegada y documentos productivos requieren política. |
-| Plataforma y soporte | Alta para seguridad | Administración técnica separada → ticket → acceso excepcional limitado y auditado. | Aprobador, vigencia y alcance de soporte requieren decisión. |
+Se reemplaza la trazabilidad mediante viajes de usuario como entregable independiente. Los diagramas macro organizan las rutas de navegación y las historias especifican capacidades y criterios.
 
-### Cortes verticales sugeridos
-
-| Corte | Sprint Goal | Resultado demostrable |
-|---|---|---|
-| 1 | Que una persona entre con su identidad y vea solo el ámbito que tiene asignado. | Sesión, selección de contexto, restricción por ámbito y revocación de una asignación existente. |
-| 2 | Que el primer local quede operativo con su contribuyente, sucursal, caja y catálogo inicial. | Registro de organización, sucursal, contribuyente, caja y producto. |
-| 3 | Que un Cajero abra turno, venda en efectivo y cuadre la caja con el stock actualizado una sola vez. | Turno, venta, cobro, vuelto, salida de stock y cierre. Incluir arqueo y resolución supervisada cuando lo exija la política. |
-| 4 | Que el comercio reponga existencias y pueda explicar cada diferencia. | Orden de compra, recepción, conteo, ajuste autorizado y transferencia en tránsito. |
-| 5 | Que la venta se cobre por otros medios, acredite deuda cuando corresponda y tenga documento con estado propio. | Tarjeta, pago mixto, fiado, abono y documento pendiente. |
-| 6 | Que los responsables resuelvan excepciones y consulten resultados confiables. | Devoluciones, anulaciones, autorizaciones, reportes consolidados y soporte acotado. |
-
-### Reglas de planificación
-
-- Al planificar, se seleccionan historias listas según la Definition of Ready. Si una capacidad previa se entrega en el mismo Sprint, el equipo acuerda el orden y verifica que ambas entregas quepan.
-- El Product Owner y el equipo resuelven las decisiones que condicionan los criterios de aceptación antes de seleccionar ese alcance.
-- El alcance de un Sprint no se amplía con módulos nuevos sin retirar otro ítem de alcance equivalente.
-- Al cerrar un Sprint se verifica el Definition of Done y se actualizan las decisiones que cambiaron.
-
-### Ajustes de dependencias y tamaño
-
-- **Inventario.** HU-INV-05 y HU-INV-06 parten del mismo conteo y comparan con el stock registrado. La coincidencia se registra sin ajuste. La diferencia puede dar lugar a una solicitud de ajuste. El ajuste (HU-INV-18) se ejecuta con autorización vigente.
-- **Autorizaciones de operación.** HU-AUT-01 crea la solicitud y HU-AUT-02 registra la decisión. HU-AUT-04 puede escalar una solicitud pendiente. HU-AUT-07 comprueba vigencia y alcance antes de la ejecución. HU-AUT-05 aplica esa comprobación al consumo de una aprobación de descuento o fiado. El flujo que exige esa aprobación se verifica junto a la operación correspondiente.
-- **Anulación y caja.** Cuando se exige autorización de anulación, HU-DEV-07 precede a HU-DEV-05. Cuando se exige cierre supervisado, HU-CAJ-10 crea la solicitud con el turno abierto y HU-CAJ-11 la resuelve antes del cierre. HU-CAJ-04 y HU-CAJ-05 son ramas según el resultado del arqueo. HU-CAJ-09 conserva las incidencias de un turno que se entrega abierto.
-
-| Historia evaluada | Decisión de tamaño |
+| Épica / ID | Diagrama(s) de referencia |
 |---|---|
-| HU-ORG-08 | Separar cajas de bodegas. Mantener HU-ORG-08 para cajas, turnos y baja con turno abierto. Crear HU-ORG-14 para registrar y delimitar el acceso a bodegas. Ambas conservan el viaje ORG-08. |
-| HU-COM-01 | Mantener alta, edición y desactivación en una historia de gestión de la ficha. Los escenarios verifican cada acción y sus efectos sobre el historial. |
-| HU-DEV-02 | Mantener la decisión de devolución en una historia. El escalamiento de una solicitud pendiente reutiliza la capacidad de HU-AUT-04 cuando corresponda. |
-| HU-ACC-07 | Mantener registro y verificación de la cuenta en una historia. La configuración inicial del negocio ya se entrega en HU-ORG-01. |
+| HU-ACC | 00 — Acceso general |
+| HU-ORG | 03 — Organización; 05 — Marca; 07 — Sucursal |
+| HU-USR | 01, 03, 05, 07 — administración por alcance |
+| HU-INV | 10 — Inventory Operator; 06 — gestión especializada de Marca |
+| HU-COM | 11 — Purchasing Operator |
+| HU-POS | 09 — Sales Operator |
+| HU-DEV | 09 — Sales Operator; 12 — Cash Supervisor |
+| HU-CAJ | 09 — Sales Operator; 12 — Cash Supervisor |
+| HU-FIA | 09 — Sales Operator; 13 — Customer Service Operator (solo consulta) |
+| HU-AUT | 01, 03, 05, 07, 12 — aprobación según permisos |
+| HU-REP | 04, 05, 06, 07 — vistas por alcance |
+| HU-CAL | 07, 08 — actividades locales |
+| HU-CFG | 01, 03, 05, 07 — configuración según alcance |
+| HU-SUP | 01, 02 — Blueprint |
+| HU-BLP, HU-BRD, HU-BRH, HU-OPS | 01–13 — nuevas historias transversales y perfiles |
 
-## Trazabilidad de viajes
-
-Cada historia conserva el viaje del documento de referencia que le dio origen. La relación con diagramas y otros antecedentes se consulta en ese documento; este backlog no los repite.
-
-| Historia | Viaje |
-|---|---|
-| HU-ACC-01 | ACC-01 |
-| HU-ACC-02 | ACC-02 |
-| HU-ACC-03 | ACC-03 |
-| HU-ACC-04 | ACC-04 |
-| HU-ACC-05 | ACC-05 |
-| HU-ACC-06 | ACC-06 |
-| HU-ACC-07 | ACC-07 |
-| HU-ACC-08 | ACC-08 |
-| HU-ACC-09 | ACC-09 |
-| HU-ACC-10 | ACC-10 |
-| HU-ACC-11 | — |
-| HU-ORG-01 | ORG-01 |
-| HU-ORG-02 | ORG-02 |
-| HU-ORG-03 | ORG-03 |
-| HU-ORG-04 | ORG-04 |
-| HU-ORG-05 | ORG-05 |
-| HU-ORG-06 | ORG-06 |
-| HU-ORG-07 | ORG-07 |
-| HU-ORG-08 | ORG-08 (cajas) |
-| HU-ORG-09 | ORG-09 |
-| HU-ORG-10 | ORG-10 |
-| HU-ORG-11 | ORG-11 |
-| HU-ORG-12 | ORG-12 |
-| HU-ORG-13 | — |
-| HU-ORG-14 | ORG-08 (bodegas) |
-| HU-USR-01 | USR-01 |
-| HU-USR-02 | USR-02 |
-| HU-USR-03 | USR-03 |
-| HU-USR-04 | USR-04 |
-| HU-USR-05 | USR-05 |
-| HU-USR-06 | USR-06 |
-| HU-USR-07 | USR-07 |
-| HU-USR-08 | USR-08 |
-| HU-USR-09 | USR-09 |
-| HU-USR-10 | USR-04 |
-| HU-USR-11 | USR-04 |
-| HU-INV-01 | INV-01 |
-| HU-INV-02 | INV-02 |
-| HU-INV-03 | INV-03 |
-| HU-INV-04 | INV-04 |
-| HU-INV-05 | INV-05 |
-| HU-INV-06 | INV-06 |
-| HU-INV-07 | INV-07 |
-| HU-INV-08 | INV-08 |
-| HU-INV-09 | INV-09 |
-| HU-INV-10 | INV-10 |
-| HU-INV-11 | INV-11 |
-| HU-INV-12 | INV-12 |
-| HU-INV-13 | INV-13 |
-| HU-INV-14 | INV-14 |
-| HU-INV-15 | INV-15 |
-| HU-INV-16 | INV-16 |
-| HU-INV-17 | INV-17 |
-| HU-INV-18 | INV-06 |
-| HU-COM-01 | COM-01 |
-| HU-COM-02 | COM-02 |
-| HU-COM-03 | COM-03 |
-| HU-COM-04 | COM-04 |
-| HU-COM-05 | COM-05 |
-| HU-COM-06 | COM-06 |
-| HU-COM-07 | COM-07 |
-| HU-COM-08 | COM-08 |
-| HU-POS-01 | POS-01 |
-| HU-POS-02 | POS-02 |
-| HU-POS-03 | POS-03 |
-| HU-POS-04 | POS-04 |
-| HU-POS-05 | POS-05 |
-| HU-POS-06 | POS-06 |
-| HU-POS-07 | POS-07 |
-| HU-POS-08 | POS-08 |
-| HU-POS-09 | POS-09 |
-| HU-POS-10 | POS-10 |
-| HU-POS-11 | POS-11 |
-| HU-POS-12 | POS-12 |
-| HU-POS-13 | POS-13 |
-| HU-POS-14 | POS-14 |
-| HU-POS-15 | POS-15 |
-| HU-DEV-01 | DEV-01 |
-| HU-DEV-02 | DEV-02 |
-| HU-DEV-03 | DEV-03 |
-| HU-DEV-04 | DEV-04 |
-| HU-DEV-05 | DEV-05 |
-| HU-DEV-06 | DEV-06 |
-| HU-DEV-07 | — |
-| HU-CAJ-01 | CAJ-01 |
-| HU-CAJ-02 | CAJ-02 |
-| HU-CAJ-03 | CAJ-03 |
-| HU-CAJ-04 | CAJ-04 |
-| HU-CAJ-05 | CAJ-05 |
-| HU-CAJ-06 | CAJ-06 |
-| HU-CAJ-07 | CAJ-07 |
-| HU-CAJ-08 | CAJ-08 |
-| HU-CAJ-09 | CAJ-09 |
-| HU-CAJ-10 | CAJ-10 |
-| HU-CAJ-11 | CAJ-10 |
-| HU-FIA-01 | FIA-01 |
-| HU-FIA-02 | FIA-02 |
-| HU-FIA-03 | FIA-03 |
-| HU-FIA-04 | FIA-04 |
-| HU-FIA-05 | FIA-05 |
-| HU-FIA-06 | FIA-06 |
-| HU-REP-01 | REP-01 |
-| HU-REP-02 | REP-02 |
-| HU-REP-03 | REP-03 |
-| HU-REP-04 | REP-04 |
-| HU-REP-05 | REP-05 |
-| HU-REP-06 | REP-06 |
-| HU-CAL-01 | CAL-01 |
-| HU-CAL-02 | CAL-02 |
-| HU-CAL-03 | CAL-03 |
-| HU-AUT-01 | AUT-01 |
-| HU-AUT-02 | AUT-02 |
-| HU-AUT-03 | AUT-03 |
-| HU-AUT-04 | AUT-04 |
-| HU-AUT-05 | AUT-05 |
-| HU-AUT-06 | AUT-06 |
-| HU-AUT-07 | AUT-02 |
-| HU-CFG-01 | CFG-01 |
-| HU-CFG-02 | CFG-02 |
-| HU-SUP-01 | SUP-01 |
-| HU-SUP-02 | SUP-02 |
-| HU-SUP-03 | SUP-03 |
-| HU-SUP-05 | SUP-05 |
-| HU-SUP-06 | SUP-06 |
-| HU-SUP-07 | SUP-07 |
-| HU-SUP-08 | SUP-08 |
-
-| Elemento | Viaje |
-|---|---|
-| PRUEBA-TRV-01 | TRV-01 |
-| PRUEBA-TRV-02 | TRV-02 |
-| PRUEBA-TRV-03 | TRV-03 |
-| PRUEBA-TRV-04 | TRV-04 |
-| PRUEBA-TRV-05 | TRV-05 |
-| PRUEBA-TRV-06 | TRV-06 |
-| PRUEBA-TRV-07 | TRV-07 |
-| REGLA-SUP-04 | SUP-04 |
+**Archivo:** `diagramas/DiagramasAjustados.drawio` (14 páginas, versión aportada el 22-12-2026). Si aún no se subió a esta ruta del repositorio, el enlace al archivo de ocho páginas anterior se considera histórico.
 
 ## Changelog
 
+- **v4.0 — 22 de diciembre de 2026.** Normalización de roles para Blueprint → Organización → Marca → Sucursal, conservación de Brand Owner, perfiles operativos de almacenes, distinción explícita Figma/implementación, ocho historias complementarias, trazabilidad por 14 diagramas macro y plan de siete sprints visuales. Los criterios de aceptación técnicos originales permanecen como expectativas futuras.
+
+
+
 - **v3.3 — 17 de diciembre de 2026.** Se renombran las prioridades Must/Should/Could a Alta/Media/Baja sin cambiar la asignación de ninguna historia ni el alcance del backlog.
-- **v3.2 — 17 de diciembre de 2026.** Revisión de dependencias de las 125 historias, alcance de producción, criterios ambiguos y requisitos transversales. Se separan cajas y bodegas a partir de HU-ORG-08 y se conserva el viaje de origen en ambas. El backlog queda en 126 historias.
+- **v3.2 — 17 de diciembre de 2026.** Revisión de dependencias de las 125 historias, alcance de producción, criterios ambiguos y requisitos transversales. Se separan cajas y bodegas a partir de HU-ORG-08 y se conserva el viaje de origen en ambas. El backlog queda en 134 historias.
 - **v3.1 — 17 de diciembre de 2026.** Reestructuración Scrum: Product Goal, personas, glosario, decisiones agrupadas, requisitos no funcionales, Definition of Ready y Done, cortes verticales y planificación sin estimación. Se retiraron las referencias a nodos y páginas de diagramas; cada historia declara bloqueos y relaciones mediante IDs; la trazabilidad con viajes quedó al final. Sin cambios de alcance ni de criterios de negocio.
 - **v3.0 — 17 de diciembre de 2026.** 125 historias de producto en formato «Como, quiero, para», criterios «Dado, cuando, entonces», regla transversal y pruebas de integración.
 - **v2.1 — 17 de diciembre de 2026.** Redacción orientada al producto completo.
@@ -4909,7 +4983,10 @@ Cada historia conserva el viaje del documento de referencia que le dio origen. L
 
 ## Fuentes
 
-- *Reporte de Almacenes*, Vicente Ignacio Lopez López, 9 de diciembre de 2026, archivo `Reporte almacenes - Vicente Lopez (9).pdf`: necesidades del rubro, alternativas de integración, entidades y roles, matriz de permisos, alcance funcional y navegación.
-- [Viajes de usuario y criterios de aceptación](VIAJES_USUARIO_Y_CRITERIOS_DE_ACEPTACION.md) (v2.3): 125 viajes de usuario y escenarios de referencia.
-- `docs/diagramas/DiagramasActualizados.drawio`: ocho páginas oficiales de flujo.
-- [Matriz de alcance del prototipo](MATRIZ_ALCANCE_PROTOTIPO.md) y [Decisiones](DECISIONES.md).
+- Reporte de Almacenes (última versión PDF accesible en el contexto: v11; posteriores cambios informados por el usuario).
+- Reglas de negocio del blueprint (PDF accesible; RN-USR-09 es una propuesta incorporada en conversación).
+- [Diagramas ajustados](diagramas/DiagramasAjustados.drawio) (14 páginas recibidas el 22-12-2026).
+- [Plan de sprints de prototipado](PLAN_COMPLETO_SPRINTS_BLUEPRINT.md).
+- [Scrum Guide 2020](https://scrumguides.org/scrum-guide.html).
+
+**Nota de revisión:** los criterios de aceptación existentes que mencionan sistemas reales siguen describiendo el comportamiento esperado del producto futuro y no son pruebas implementadas en Figma.
