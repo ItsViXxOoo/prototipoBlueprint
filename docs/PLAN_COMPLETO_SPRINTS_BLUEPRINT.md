@@ -1,6 +1,6 @@
 # Blueprint de Almacenes · Plan de sprints de diseño
 
-> **Versión 2.1 · 22 de diciembre de 2026 · Propuesta para validación del equipo.** Sustituye la distribución anterior en 22 sprints de implementación funcional por **7 sprints orientativos para prototipado visual en Figma**. Se relaciona con el [Product Backlog v4.0](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md) (144 historias documentadas, incluidas dieciocho complementarias).
+> **Versión 2.1 · 22 de diciembre de 2026 · Propuesta para validación del equipo.** Sustituye la distribución anterior en 22 sprints de implementación funcional por **7 sprints orientativos para prototipado visual en Figma**. Se relaciona con el [Product Backlog v5.1](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md) (144 historias documentadas, incluidas dieciocho complementarias).
 
 ## Alcance y criterios de lectura
 
@@ -165,7 +165,7 @@ Si hay poco tiempo, **priorizar un corte vertical navegable**: selección de org
 
 ## Referencias
 
-- [Product Backlog v4.0](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md).
+- [Product Backlog v5.1](HISTORIAS_DE_USUARIO_BLUEPRINT_COMPLETAS.md).
 - Reporte de Almacenes, última versión PDF disponible en esta sesión (v11).
 - Reglas de negocio del blueprint, versión PDF disponible (v1, con correcciones posteriores comunicadas).
 - `DiagramasAjustados.drawio` aportado en este turno (14 páginas).
